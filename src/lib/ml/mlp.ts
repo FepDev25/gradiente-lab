@@ -291,3 +291,337 @@ export function trainMlpEpochs(
   tempState.losses = losses;
   return tempState;
 }
+
+// ============================================================================
+// PERCEPTRÓN CLÁSICO (Rosenblatt)
+// ============================================================================
+
+export type LogicGateId = "and" | "or" | "nand" | "xor";
+
+export function getLogicGatePoints(gate: LogicGateId): DataPoint[] {
+  const c = 0.55;
+  const labels: Record<LogicGateId, [ClassLabel, ClassLabel, ClassLabel, ClassLabel]> = {
+    and: [0, 0, 0, 1],
+    or: [0, 1, 1, 1],
+    nand: [1, 1, 1, 0],
+    xor: [0, 1, 1, 0],
+  };
+  const ls = labels[gate];
+  return [
+    { x: -c, y: -c, label: ls[0] },
+    { x: -c, y: c, label: ls[1] },
+    { x: c, y: -c, label: ls[2] },
+    { x: c, y: c, label: ls[3] },
+  ];
+}
+
+export interface PerceptronWeights {
+  w1: number;
+  w2: number;
+  b: number;
+}
+
+export function predictPerceptron(
+  w: PerceptronWeights,
+  x: number,
+  y: number
+): { z: number; prob: number; label: ClassLabel } {
+  const z = w.w1 * x + w.w2 * y + w.b;
+  const prob = 1 / (1 + Math.exp(-Math.max(-18, Math.min(18, z * 5))));
+  return { z, prob, label: z >= 0 ? 1 : 0 };
+}
+
+export function stepPerceptronEpoch(
+  points: DataPoint[],
+  w: PerceptronWeights,
+  lr: number
+): { next: PerceptronWeights; errors: number; updates: number } {
+  let w1 = w.w1;
+  let w2 = w.w2;
+  let b = w.b;
+  let errors = 0;
+  let updates = 0;
+
+  for (const p of points) {
+    const z = w1 * p.x + w2 * p.y + b;
+    const pred: ClassLabel = z >= 0 ? 1 : 0;
+    const diff = p.label - pred;
+    if (diff !== 0) {
+      errors++;
+      updates++;
+      w1 += lr * diff * p.x;
+      w2 += lr * diff * p.y;
+      b += lr * diff;
+    }
+  }
+
+  const clampW = (v: number) => Math.max(-2.5, Math.min(2.5, v));
+  return {
+    next: { w1: clampW(w1), w2: clampW(w2), b: clampW(b) },
+    errors,
+    updates,
+  };
+}
+
+// ============================================================================
+// FUNCIONES DE ACTIVACIÓN Y DERIVADAS
+// ============================================================================
+
+export type ExtendedActivationId = "relu" | "leaky_relu" | "sigmoid" | "tanh" | "gelu";
+
+export interface ActivationSpec {
+  id: ExtendedActivationId;
+  label: string;
+  color: string;
+  range: string;
+  formulaLatex: string;
+  derivLatex: string;
+  summary: string;
+  pitfall: string;
+}
+
+export const ACTIVATION_SPECS: ActivationSpec[] = [
+  {
+    id: "relu",
+    label: "ReLU",
+    color: "#2563EB",
+    range: "[0, ∞)",
+    formulaLatex: "f(z) = \\max(0, z)",
+    derivLatex: "f'(z) = \\begin{cases}1 & z > 0 \\\\ 0 & z \\le 0\\end{cases}",
+    summary: "Estándar en capas ocultas: rápida y no satura para valores positivos.",
+    pitfall: "Si z permanece negativo, la derivada es 0 (neurona muerta).",
+  },
+  {
+    id: "leaky_relu",
+    label: "Leaky ReLU",
+    color: "#059669",
+    range: "(-∞, ∞)",
+    formulaLatex: "f(z) = \\max(0.1z, z)",
+    derivLatex: "f'(z) = \\begin{cases}1 & z > 0 \\\\ 0.1 & z \\le 0\\end{cases}",
+    summary: "Mantiene una pequeña pendiente negativa para evitar neuronas muertas.",
+    pitfall: "Añade un hiperparámetro de pendiente α que puede requerir ajuste.",
+  },
+  {
+    id: "sigmoid",
+    label: "Sigmoid",
+    color: "#D97706",
+    range: "(0, 1)",
+    formulaLatex: "\\sigma(z) = \\frac{1}{1 + e^{-z}}",
+    derivLatex: "\\sigma'(z) = \\sigma(z)(1 - \\sigma(z))",
+    summary: "Convierte cualquier real en probabilidad; ideal en salidas binarias.",
+    pitfall: "Derivada máxima de 0.25: se desvanece rápido en redes profundas.",
+  },
+  {
+    id: "tanh",
+    label: "Tanh",
+    color: "#DC2626",
+    range: "(-1, 1)",
+    formulaLatex: "\\tanh(z) = \\frac{e^z - e^{-z}}{e^z + e^{-z}}",
+    derivLatex: "\\tanh'(z) = 1 - \\tanh^2(z)",
+    summary: "Centrada en cero, lo que facilita actualizaciones equilibradas.",
+    pitfall: "También satura en extremos |z| > 2.5 con derivadas casi nulas.",
+  },
+  {
+    id: "gelu",
+    label: "GELU",
+    color: "#4F46E5",
+    range: "(-0.17, ∞)",
+    formulaLatex: "\\text{GELU}(z) = z\\,\\Phi(z)",
+    derivLatex: "f'(z) \\approx \\Phi(z) + z\\,\\phi(z)",
+    summary: "Versión suave de ReLU usada ampliamente en Transformers modernos (BERT, GPT).",
+    pitfall: "Ligeramente más costosa de evaluar que ReLU pura.",
+  },
+];
+
+function stdNormalCdf(x: number): number {
+  const c = Math.sqrt(2 / Math.PI);
+  return 0.5 * (1 + Math.tanh(c * (x + 0.044715 * x * x * x)));
+}
+
+function stdNormalPdf(x: number): number {
+  return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+}
+
+export function evalExtendedActivation(id: ExtendedActivationId, z: number): number {
+  if (id === "relu") return Math.max(0, z);
+  if (id === "leaky_relu") return z >= 0 ? z : 0.1 * z;
+  if (id === "sigmoid") return 1 / (1 + Math.exp(-Math.max(-24, Math.min(24, z))));
+  if (id === "tanh") return Math.tanh(z);
+  return z * stdNormalCdf(z);
+}
+
+export function evalExtendedDerivative(id: ExtendedActivationId, z: number): number {
+  if (id === "relu") return z > 0 ? 1 : 0;
+  if (id === "leaky_relu") return z > 0 ? 1 : 0.1;
+  if (id === "sigmoid") {
+    const s = evalExtendedActivation("sigmoid", z);
+    return s * (1 - s);
+  }
+  if (id === "tanh") {
+    const t = Math.tanh(z);
+    return 1 - t * t;
+  }
+  // Exact derivative for tanh approximation of GELU matches smoothly
+  return stdNormalCdf(z) + z * stdNormalPdf(z);
+}
+
+export function computeChainGradient(
+  id: ExtendedActivationId,
+  z: number,
+  layers: number
+): number {
+  const d = Math.abs(evalExtendedDerivative(id, z));
+  return Math.pow(d, Math.max(1, layers));
+}
+
+// ============================================================================
+// BACKPROPAGATION EN CÁMARA LENTA (Red 2 -> 2 -> 1) + DROPOUT Y L2
+// ============================================================================
+
+export interface TinyNetWeights {
+  w1: [[number, number], [number, number]];
+  b1: [number, number];
+  w2: [number, number];
+  b2: number;
+}
+
+export function createInitialTinyNet(): TinyNetWeights {
+  return {
+    w1: [
+      [0.85, -0.55],
+      [-0.65, 0.78],
+    ],
+    b1: [0.15, -0.1],
+    w2: [1.05, -0.9],
+    b2: 0.05,
+  };
+}
+
+export interface TinyBackpropTrace {
+  x1: number;
+  x2: number;
+  yTrue: 0 | 1;
+  dropoutMask: [boolean, boolean];
+  z1: [number, number];
+  a1: [number, number];
+  z2: number;
+  yHat: number;
+  bceLoss: number;
+  l2Loss: number;
+  totalLoss: number;
+  dL_dz2: number;
+  dL_dw2: [number, number];
+  dL_db2: number;
+  dL_da1: [number, number];
+  dL_dz1: [number, number];
+  dL_dw1: [[number, number], [number, number]];
+  dL_db1: [number, number];
+  gradNorm: number;
+}
+
+export function computeTinyBackprop(
+  weights: TinyNetWeights,
+  x1: number,
+  x2: number,
+  yTrue: 0 | 1,
+  l2: number,
+  dropoutMask: [boolean, boolean]
+): TinyBackpropTrace {
+  const z1_0 = weights.w1[0][0] * x1 + weights.w1[0][1] * x2 + weights.b1[0];
+  const z1_1 = weights.w1[1][0] * x1 + weights.w1[1][1] * x2 + weights.b1[1];
+
+  const m0 = dropoutMask[0] ? 1 : 0;
+  const m1 = dropoutMask[1] ? 1 : 0;
+  const a1_0 = Math.tanh(z1_0) * m0;
+  const a1_1 = Math.tanh(z1_1) * m1;
+
+  const z2 = weights.w2[0] * a1_0 + weights.w2[1] * a1_1 + weights.b2;
+  const yHat = 1 / (1 + Math.exp(-Math.max(-20, Math.min(20, z2))));
+  const pClamped = Math.max(1e-5, Math.min(1 - 1e-5, yHat));
+  const bceLoss = -(yTrue * Math.log(pClamped) + (1 - yTrue) * Math.log(1 - pClamped));
+
+  const wSqSum =
+    weights.w1[0][0] ** 2 +
+    weights.w1[0][1] ** 2 +
+    weights.w1[1][0] ** 2 +
+    weights.w1[1][1] ** 2 +
+    weights.w2[0] ** 2 +
+    weights.w2[1] ** 2;
+  const l2Loss = 0.5 * l2 * wSqSum;
+  const totalLoss = bceLoss + l2Loss;
+
+  // Backward (chain rule)
+  const dL_dz2 = yHat - yTrue;
+  const dL_dw2: [number, number] = [
+    dL_dz2 * a1_0 + l2 * weights.w2[0],
+    dL_dz2 * a1_1 + l2 * weights.w2[1],
+  ];
+  const dL_db2 = dL_dz2;
+
+  const dL_da1: [number, number] = [dL_dz2 * weights.w2[0], dL_dz2 * weights.w2[1]];
+  const dL_dz1: [number, number] = [
+    dL_da1[0] * (1 - Math.tanh(z1_0) ** 2) * m0,
+    dL_da1[1] * (1 - Math.tanh(z1_1) ** 2) * m1,
+  ];
+  const dL_dw1: [[number, number], [number, number]] = [
+    [dL_dz1[0] * x1 + l2 * weights.w1[0][0], dL_dz1[0] * x2 + l2 * weights.w1[0][1]],
+    [dL_dz1[1] * x1 + l2 * weights.w1[1][0], dL_dz1[1] * x2 + l2 * weights.w1[1][1]],
+  ];
+  const dL_db1: [number, number] = [dL_dz1[0], dL_dz1[1]];
+
+  const gradNorm = Math.sqrt(
+    dL_dw2[0] ** 2 +
+      dL_dw2[1] ** 2 +
+      dL_db2 ** 2 +
+      dL_dw1[0][0] ** 2 +
+      dL_dw1[0][1] ** 2 +
+      dL_dw1[1][0] ** 2 +
+      dL_dw1[1][1] ** 2 +
+      dL_db1[0] ** 2 +
+      dL_db1[1] ** 2
+  );
+
+  return {
+    x1,
+    x2,
+    yTrue,
+    dropoutMask,
+    z1: [z1_0, z1_1],
+    a1: [a1_0, a1_1],
+    z2,
+    yHat,
+    bceLoss,
+    l2Loss,
+    totalLoss,
+    dL_dz2,
+    dL_dw2,
+    dL_db2,
+    dL_da1,
+    dL_dz1,
+    dL_dw1,
+    dL_db1,
+    gradNorm,
+  };
+}
+
+export function applyTinyBackpropStep(
+  weights: TinyNetWeights,
+  trace: TinyBackpropTrace,
+  lr: number
+): TinyNetWeights {
+  return {
+    w1: [
+      [
+        weights.w1[0][0] - lr * trace.dL_dw1[0][0],
+        weights.w1[0][1] - lr * trace.dL_dw1[0][1],
+      ],
+      [
+        weights.w1[1][0] - lr * trace.dL_dw1[1][0],
+        weights.w1[1][1] - lr * trace.dL_dw1[1][1],
+      ],
+    ],
+    b1: [weights.b1[0] - lr * trace.dL_db1[0], weights.b1[1] - lr * trace.dL_db1[1]],
+    w2: [weights.w2[0] - lr * trace.dL_dw2[0], weights.w2[1] - lr * trace.dL_dw2[1]],
+    b2: weights.b2 - lr * trace.dL_db2,
+  };
+}

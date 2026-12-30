@@ -447,7 +447,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Mueve pesos y sesgo de una neurona individual y comprueba visualmente por qué falla en XOR.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["regresion-logistica"],
     conceptIds: ["vector-espacio", "frontera-decision", "learning-rate"],
   },
@@ -459,7 +459,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Compara ReLU, Sigmoid, Tanh y GELU junto con la forma exacta de sus derivadas.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["perceptron"],
     conceptIds: ["derivada-pendiente", "gradiente"],
   },
@@ -483,7 +483,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Activa el paso en cámara lenta para seguir el gradiente desde la pérdida hasta cada peso, con Dropout.",
     difficulty: "Avanzado",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["mlp", "descenso-gradiente"],
     conceptIds: ["gradiente", "derivada-pendiente", "regularizacion"],
   },

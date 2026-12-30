@@ -2,7 +2,7 @@
 
 > **Estado inicial:** 16 / 38 laboratorios disponibles · 22 pendientes  
 > **Estado objetivo:** 38 / 38 laboratorios disponibles (8 módulos completos)  
-> **Avance actual:** Fase 4 completada (31 / 38 disponibles · Módulos 1 al 5 completos)
+> **Avance actual:** Fase 5 completada (34 / 38 disponibles · Módulos 1 al 6 completos)
 
 ---
 
@@ -56,11 +56,11 @@
 - [x] `gmm` — Gaussian Mixture Models con EM (pertenencia blanda, elipses gaussianas y Log-Likelihood).
 - [x] `tsne-umap` — t-SNE, UMAP y Anomalías (proyección de vecindarios + pestaña Isolation Forest).
 
-### Fase 5 — Fundamentos de Redes Neuronales *(Módulo 6: 3 labs → 4/4)*
+### Fase 5 — Fundamentos de Redes Neuronales *(Módulo 6: 4/4 — completada)*
 **Motor:** ampliación de `src/lib/ml/mlp.ts`
-- [ ] `perceptron` — El Perceptrón Clásico (pesos y sesgo interactivos en AND, OR y la barrera lineal de XOR).
-- [ ] `funciones-activacion` — Funciones de Activación (ReLU, Sigmoid, Tanh, Leaky ReLU, GELU y sus derivadas).
-- [ ] `backpropagation` — Backpropagation y Regularización (paso forward/backward con gradientes por peso, Dropout y L2).
+- [x] `perceptron` — El Perceptrón Clásico (pesos y sesgo interactivos en AND, OR y la barrera lineal de XOR).
+- [x] `funciones-activacion` — Funciones de Activación (ReLU, Sigmoid, Tanh, Leaky ReLU, GELU y sus derivadas).
+- [x] `backpropagation` — Backpropagation y Regularización (paso forward/backward con gradientes por peso, Dropout y L2).
 
 ### Fase 6 — Deep Learning Secuencial/Semántico, Refuerzo y Series Temporales *(Módulos 7 y 8: 4 labs → 4/4 y 3/3)*
 **Motores:** ampliación de `src/lib/ml/deep.ts`, `src/lib/ml/rl.ts` y nuevo `src/lib/ml/timeseries.ts`
