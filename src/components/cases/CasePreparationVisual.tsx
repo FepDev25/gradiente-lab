@@ -2,6 +2,12 @@
 
 import { CheckCircle2 } from "lucide-react";
 import type { CaseStudyDefinition } from "@/data/cases/types";
+import {
+  ChurnPrepVisual,
+  FraudPrepVisual,
+  HousingPrepVisual,
+  TriagePrepVisual,
+} from "./prep/SupervisedPrepVisuals";
 
 interface CasePreparationVisualProps {
   caseStudy: CaseStudyDefinition;
@@ -11,7 +17,14 @@ export function CasePreparationVisual({
   caseStudy,
 }: CasePreparationVisualProps) {
   switch (caseStudy.slug) {
-    // Las visualizaciones SVG antes/después se añaden en las Fases 4.2 y 4.3.
+    case "tasacion-viviendas":
+      return <HousingPrepVisual caseStudy={caseStudy} />;
+    case "deteccion-fraude":
+      return <FraudPrepVisual caseStudy={caseStudy} />;
+    case "triaje-medico":
+      return <TriagePrepVisual caseStudy={caseStudy} />;
+    case "riesgo-abandono-churn":
+      return <ChurnPrepVisual caseStudy={caseStudy} />;
     default:
       return (
         <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6 space-y-4">

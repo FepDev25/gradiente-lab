@@ -2,6 +2,10 @@
 
 import { SlidersHorizontal } from "lucide-react";
 import type { CaseStudyDefinition } from "@/data/cases/types";
+import { HousingSimulator } from "./simulators/HousingSimulator";
+import { FraudSimulator } from "./simulators/FraudSimulator";
+import { TriageSimulator } from "./simulators/TriageSimulator";
+import { ChurnSimulator } from "./simulators/ChurnSimulator";
 
 interface CaseSimulatorRendererProps {
   caseStudy: CaseStudyDefinition;
@@ -11,7 +15,14 @@ export function CaseSimulatorRenderer({
   caseStudy,
 }: CaseSimulatorRendererProps) {
   switch (caseStudy.slug) {
-    // Los simuladores interactivos en vivo se registran aquí en las Fases 4.2 y 4.3.
+    case "tasacion-viviendas":
+      return <HousingSimulator />;
+    case "deteccion-fraude":
+      return <FraudSimulator />;
+    case "triaje-medico":
+      return <TriageSimulator />;
+    case "riesgo-abandono-churn":
+      return <ChurnSimulator />;
     default: {
       const inputFeatures = caseStudy.features.filter(
         (f) => f.role === "feature"

@@ -139,7 +139,7 @@ export const CASE_STUDIES: CaseStudyDefinition[] = [
     ],
     conceptIds: ["dato-feature", "funcion-perdida", "rmse-r2", "regularizacion"],
     relatedLabSlugs: ["regresion-lineal", "regularizacion-ridge-lasso"],
-    simulatorReady: false,
+    simulatorReady: true,
   },
   {
     slug: "deteccion-fraude",
@@ -261,7 +261,7 @@ export const CASE_STUDIES: CaseStudyDefinition[] = [
     ],
     conceptIds: ["matriz-confusion", "precision-recall-f1", "roc-auc", "sigmoide-softmax"],
     relatedLabSlugs: ["metricas-evaluacion", "regresion-logistica"],
-    simulatorReady: false,
+    simulatorReady: true,
   },
   {
     slug: "triaje-medico",
@@ -382,7 +382,7 @@ export const CASE_STUDIES: CaseStudyDefinition[] = [
     ],
     conceptIds: ["entropia-gini", "frontera-decision", "overfitting-underfitting", "matriz-confusion"],
     relatedLabSlugs: ["arboles-decision", "metricas-evaluacion"],
-    simulatorReady: false,
+    simulatorReady: true,
   },
   {
     slug: "riesgo-abandono-churn",
@@ -503,7 +503,7 @@ export const CASE_STUDIES: CaseStudyDefinition[] = [
     ],
     conceptIds: ["bootstrap", "sesgo-varianza", "precision-recall-f1", "parametro-hiperparametro"],
     relatedLabSlugs: ["random-forest", "gradient-boosting"],
-    simulatorReady: false,
+    simulatorReady: true,
   },
   {
     slug: "segmentacion-clientes",
