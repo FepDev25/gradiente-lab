@@ -246,13 +246,14 @@ function ConceptList({
               Micro-laboratorios interactivos ({interactive.length})
             </p>
           )}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 items-start">
+          <div className="columns-1 gap-4 md:columns-2">
             {interactive.map((concept) => (
-              <ConceptCard
-                key={concept.id}
-                concept={concept}
-                onOpen={() => onOpen(concept.id)}
-              />
+              <div key={concept.id} className="mb-4 break-inside-avoid">
+                <ConceptCard
+                  concept={concept}
+                  onOpen={() => onOpen(concept.id)}
+                />
+              </div>
             ))}
           </div>
         </div>
@@ -271,6 +272,7 @@ function ConceptList({
                 key={concept.id}
                 concept={concept}
                 onOpen={() => onOpen(concept.id)}
+                fillHeight
               />
             ))}
           </div>
@@ -283,9 +285,11 @@ function ConceptList({
 function ConceptCard({
   concept,
   onOpen,
+  fillHeight = false,
 }: {
   concept: (typeof CONCEPTS)[number];
   onOpen: () => void;
+  fillHeight?: boolean;
 }) {
   const family = CONCEPT_FAMILIES.find((f) => f.id === concept.family);
   const firstAvailableSlug = concept.relatedAlgorithms.find(
@@ -293,7 +297,11 @@ function ConceptCard({
   );
 
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors duration-200 hover:border-line-strong">
+    <article
+      className={`flex flex-col rounded-2xl border border-line bg-surface p-5 transition-colors duration-200 hover:border-line-strong ${
+        fillHeight ? "h-full" : ""
+      }`}
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <span className="text-[11px] font-medium text-ink-muted">
