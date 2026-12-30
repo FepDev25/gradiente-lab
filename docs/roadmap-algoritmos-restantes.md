@@ -2,7 +2,7 @@
 
 > **Estado inicial:** 16 / 38 laboratorios disponibles · 22 pendientes  
 > **Estado objetivo:** 38 / 38 laboratorios disponibles (8 módulos completos)  
-> **Avance actual:** Fase 1 en ejecución (16 / 38 → 20 / 38)
+> **Avance actual:** Fase 1 completada (20 / 38 disponibles · Módulo 1: 5 / 5)
 
 ---
 
@@ -29,12 +29,12 @@
 
 ## Plan por Fases
 
-### Fase 1 — Fundamentos Visuales y Evaluación *(Módulo 1: 4 labs → 5/5)*
+### Fase 1 — Fundamentos Visuales y Evaluación *(Módulo 1: 5/5 — completada)*
 **Motor:** `src/lib/ml/fundamentals.ts`
-- [ ] `espacio-features` — Espacio de Características (escalado crudo, Min-Max, Z-Score y su impacto en distancias y vecinos).
-- [ ] `funciones-perdida` — Funciones de Pérdida (MSE, MAE, Huber y Cross-Entropy arrastrando outliers y probabilidad predicha).
-- [ ] `bias-variance` — Bias vs. Variance (curvas por submuestras, descomposición Bias² + Varianza + Ruido y curva en U).
-- [ ] `metricas-evaluacion` — Validación y Métricas (distribuciones por clase, umbral deslizable, Matriz de Confusión, Precision, Recall, F1 y ROC-AUC).
+- [x] `espacio-features` — Espacio de Características (escalado crudo, Min-Max, Z-Score y su impacto en distancias y vecinos).
+- [x] `funciones-perdida` — Funciones de Pérdida (MSE, MAE, Huber y Cross-Entropy arrastrando outliers y probabilidad predicha).
+- [x] `bias-variance` — Bias vs. Variance (curvas por submuestras, descomposición Bias² + Varianza + Ruido y curva en U).
+- [x] `metricas-evaluacion` — Validación y Métricas (distribuciones por clase, umbral deslizable, Matriz de Confusión, Precision, Recall, F1 y ROC-AUC).
 
 ### Fase 2 — Regresión Completa *(Módulo 2: 4 labs → 5/5)*
 **Motores:** ampliación de `src/lib/ml/regression.ts` y `src/lib/ml/trees.ts`

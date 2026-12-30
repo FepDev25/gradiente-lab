@@ -107,7 +107,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Convierte observaciones reales en puntos vectoriales y entiende cómo la escala altera la geometría.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: [],
     conceptIds: ["dato-feature", "vector-espacio", "normalizacion"],
   },
@@ -119,7 +119,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Arrastra valores atípicos para observar por qué el error cuadrático y el absoluto penalizan distinto.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["espacio-features"],
     conceptIds: ["funcion-perdida", "outlier"],
   },
@@ -143,7 +143,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Equilibra subajuste y sobreajuste viendo separarse el error de entrenamiento y validación.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["funciones-perdida"],
     conceptIds: ["overfitting-underfitting", "sesgo-varianza", "train-val-test"],
   },
@@ -155,7 +155,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Mueve el umbral de decisión y observa cambiar la matriz de confusión, Precision, Recall y curva ROC.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["bias-variance"],
     conceptIds: ["matriz-confusion", "precision-recall-f1", "roc-auc"],
   },
