@@ -151,7 +151,7 @@ export default function SvrLabPage() {
       moduleLabel="Regresión"
       title="SVR (Support Vector Regression)"
       difficulty="Avanzado"
-      conceptIds={["outlier", "parametro-hiperparametro", "regularizacion"]}
+      conceptIds={["outlier", "kernel-trick", "parametro-hiperparametro", "regularizacion"]}
       challenges={challenges}
       intuition={
         <p>

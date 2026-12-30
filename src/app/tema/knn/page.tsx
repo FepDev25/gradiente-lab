@@ -224,6 +224,7 @@ export default function KnnLabPage() {
       conceptIds={[
         "distancia-euclidiana",
         "distancia-manhattan",
+        "maldicion-dimensionalidad",
         "parametro-hiperparametro",
         "frontera-decision",
         "overfitting-underfitting",

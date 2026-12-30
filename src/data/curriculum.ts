@@ -219,7 +219,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Avanzado",
     status: "disponible",
     prerequisites: ["regularizacion-ridge-lasso"],
-    conceptIds: ["outlier", "parametro-hiperparametro", "regularizacion"],
+    conceptIds: ["outlier", "kernel-trick", "parametro-hiperparametro", "regularizacion"],
   },
 
   // Módulo 3: Clasificación (6 temas)
@@ -248,6 +248,7 @@ export const TOPICS: TopicDefinition[] = [
     conceptIds: [
       "distancia-euclidiana",
       "distancia-manhattan",
+      "maldicion-dimensionalidad",
       "parametro-hiperparametro",
       "frontera-decision",
       "overfitting-underfitting",
@@ -275,7 +276,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Intermedio",
     status: "disponible",
     prerequisites: ["regresion-logistica"],
-    conceptIds: ["frontera-decision", "regularizacion", "parametro-hiperparametro"],
+    conceptIds: ["frontera-decision", "kernel-trick", "regularizacion", "parametro-hiperparametro"],
   },
   {
     id: "arboles-decision",
@@ -313,7 +314,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Intermedio",
     status: "disponible",
     prerequisites: ["arboles-decision"],
-    conceptIds: ["sesgo-varianza", "train-val-test"],
+    conceptIds: ["bootstrap", "sesgo-varianza", "train-val-test"],
   },
   {
     id: "random-forest",
@@ -325,7 +326,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Intermedio",
     status: "disponible",
     prerequisites: ["bagging"],
-    conceptIds: ["sesgo-varianza", "entropia-gini", "frontera-decision"],
+    conceptIds: ["bootstrap", "sesgo-varianza", "entropia-gini", "frontera-decision"],
   },
   {
     id: "adaboost",
@@ -423,7 +424,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Intermedio",
     status: "disponible",
     prerequisites: ["espacio-features"],
-    conceptIds: ["vector-espacio", "varianza-desviacion", "covarianza-correlacion", "normalizacion"],
+    conceptIds: ["vector-espacio", "varianza-desviacion", "covarianza-correlacion", "maldicion-dimensionalidad", "normalizacion"],
   },
   {
     id: "tsne-umap",
@@ -435,7 +436,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Avanzado",
     status: "disponible",
     prerequisites: ["pca", "dbscan"],
-    conceptIds: ["similitud-coseno", "outlier", "parametro-hiperparametro"],
+    conceptIds: ["similitud-coseno", "maldicion-dimensionalidad", "outlier", "parametro-hiperparametro"],
   },
 
   // Módulo 6: Redes Neuronales (4 temas)

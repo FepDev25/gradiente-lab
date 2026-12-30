@@ -117,11 +117,11 @@ export default function TsneUmapLabPage() {
       moduleLabel="No Supervisado"
       title="t-SNE, UMAP y Anomalías"
       difficulty="Avanzado"
-      conceptIds={["similitud-coseno", "outlier", "parametro-hiperparametro"]}
+      conceptIds={["similitud-coseno", "maldicion-dimensionalidad", "outlier", "parametro-hiperparametro"]}
       challenges={challenges}
       intuition={
         <p>
-          Cuando los datos viven en muchas dimensiones, <strong>t-SNE</strong> y{" "}
+          Cuando los datos viven en <ConceptTerm id="maldicion-dimensionalidad">muchas dimensiones</ConceptTerm>, <strong>t-SNE</strong> y{" "}
           <strong>UMAP</strong> los proyectan a 2D intentando conservar quién es vecino de quién
           según el <ConceptTerm id="parametro-hiperparametro">hiperparámetro</ConceptTerm> de
           perplejidad. En la segunda pestaña, <strong>Isolation Forest</strong> detecta cada{" "}

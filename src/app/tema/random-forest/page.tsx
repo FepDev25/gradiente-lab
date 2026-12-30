@@ -127,6 +127,7 @@ export default function RandomForestPage() {
       title="Random Forest"
       difficulty="Intermedio"
       conceptIds={[
+        "bootstrap",
         "sesgo-varianza",
         "entropia-gini",
         "frontera-decision",
@@ -136,7 +137,7 @@ export default function RandomForestPage() {
         <p>
           Un árbol individual suele tener alta varianza: cambia mucho si alteras unos pocos
           puntos. Random Forest entrena decenas de árboles distintos sobre submuestras
-          aleatorias (<em>bootstrap</em>) eligiendo cortes al azar en cada división, y
+          aleatorias (<ConceptTerm id="bootstrap">bootstrap</ConceptTerm>) eligiendo cortes al azar en cada división, y
           promedia sus votos para reducir la <ConceptTerm id="sesgo-varianza">varianza</ConceptTerm>{" "}
           sin perder expresividad.
         </p>

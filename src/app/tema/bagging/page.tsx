@@ -105,12 +105,12 @@ export default function BaggingLabPage() {
       moduleLabel="Ensembles"
       title="Bagging"
       difficulty="Intermedio"
-      conceptIds={["sesgo-varianza", "train-val-test"]}
+      conceptIds={["bootstrap", "sesgo-varianza", "train-val-test"]}
       challenges={challenges}
       intuition={
         <p>
           Bagging entrena varios árboles sobre submuestras aleatorias con reemplazo
-          (<em>bootstrap</em>) y los pone a votar. Alterna entre un árbol individual y el comité
+          (<ConceptTerm id="bootstrap">bootstrap</ConceptTerm>) y los pone a votar. Alterna entre un árbol individual y el comité
           completo para comprobar cómo el promedio reduce la{" "}
           <ConceptTerm id="sesgo-varianza">varianza</ConceptTerm> y evalúa datos no vistos con la
           estimación <ConceptTerm id="train-val-test">Out-Of-Bag (OOB)</ConceptTerm>.

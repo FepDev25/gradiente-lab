@@ -237,6 +237,7 @@ export default function SvmLabPage() {
       difficulty="Intermedio"
       conceptIds={[
         "frontera-decision",
+        "kernel-trick",
         "regularizacion",
         "parametro-hiperparametro",
         "vector-espacio",
@@ -248,7 +249,7 @@ export default function SvmLabPage() {
           posible entre ellas. Solo los puntos que tocan o invaden esa calle —llamados{" "}
           <strong>vectores de soporte</strong> (anillo negro)— definen la{" "}
           <ConceptTerm id="frontera-decision">frontera de decisión</ConceptTerm>. Si los
-          datos no son separables por una recta, el <em>kernel trick</em> (RBF o
+          datos no son separables por una recta, el <ConceptTerm id="kernel-trick">kernel trick</ConceptTerm> (RBF o
           polinómico) curva el espacio para lograrlo.
         </p>
       }
