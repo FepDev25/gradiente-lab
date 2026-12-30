@@ -8,6 +8,12 @@ import {
   HousingPrepVisual,
   TriagePrepVisual,
 } from "./prep/SupervisedPrepVisuals";
+import {
+  BanditsPrepVisual,
+  EnergyPrepVisual,
+  RecommenderPrepVisual,
+  SegmentationPrepVisual,
+} from "./prep/UnsupervisedPrepVisuals";
 
 interface CasePreparationVisualProps {
   caseStudy: CaseStudyDefinition;
@@ -25,6 +31,14 @@ export function CasePreparationVisual({
       return <TriagePrepVisual caseStudy={caseStudy} />;
     case "riesgo-abandono-churn":
       return <ChurnPrepVisual caseStudy={caseStudy} />;
+    case "segmentacion-clientes":
+      return <SegmentationPrepVisual caseStudy={caseStudy} />;
+    case "recomendacion-contenido":
+      return <RecommenderPrepVisual caseStudy={caseStudy} />;
+    case "demanda-energetica":
+      return <EnergyPrepVisual caseStudy={caseStudy} />;
+    case "campanas-ab-bandits":
+      return <BanditsPrepVisual caseStudy={caseStudy} />;
     default:
       return (
         <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6 space-y-4">

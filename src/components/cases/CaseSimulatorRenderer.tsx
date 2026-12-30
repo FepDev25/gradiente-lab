@@ -6,6 +6,10 @@ import { HousingSimulator } from "./simulators/HousingSimulator";
 import { FraudSimulator } from "./simulators/FraudSimulator";
 import { TriageSimulator } from "./simulators/TriageSimulator";
 import { ChurnSimulator } from "./simulators/ChurnSimulator";
+import { SegmentationSimulator } from "./simulators/SegmentationSimulator";
+import { RecommenderSimulator } from "./simulators/RecommenderSimulator";
+import { EnergySimulator } from "./simulators/EnergySimulator";
+import { BanditsSimulator } from "./simulators/BanditsSimulator";
 
 interface CaseSimulatorRendererProps {
   caseStudy: CaseStudyDefinition;
@@ -23,6 +27,14 @@ export function CaseSimulatorRenderer({
       return <TriageSimulator />;
     case "riesgo-abandono-churn":
       return <ChurnSimulator />;
+    case "segmentacion-clientes":
+      return <SegmentationSimulator />;
+    case "recomendacion-contenido":
+      return <RecommenderSimulator />;
+    case "demanda-energetica":
+      return <EnergySimulator />;
+    case "campanas-ab-bandits":
+      return <BanditsSimulator />;
     default: {
       const inputFeatures = caseStudy.features.filter(
         (f) => f.role === "feature"

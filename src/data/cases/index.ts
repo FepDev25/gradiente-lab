@@ -625,7 +625,7 @@ export const CASE_STUDIES: CaseStudyDefinition[] = [
     ],
     conceptIds: ["distancia-euclidiana", "normalizacion", "inercia-silueta", "outlier"],
     relatedLabSlugs: ["kmeans", "pca"],
-    simulatorReady: false,
+    simulatorReady: true,
   },
   {
     slug: "recomendacion-contenido",
@@ -742,7 +742,7 @@ export const CASE_STUDIES: CaseStudyDefinition[] = [
     ],
     conceptIds: ["vector-espacio", "producto-punto", "similitud-coseno", "maldicion-dimensionalidad"],
     relatedLabSlugs: ["embeddings", "espacio-features"],
-    simulatorReady: false,
+    simulatorReady: true,
   },
   {
     slug: "demanda-energetica",
@@ -864,7 +864,7 @@ export const CASE_STUDIES: CaseStudyDefinition[] = [
     ],
     conceptIds: ["estacionariedad-autocorrelacion", "rmse-r2", "varianza-desviacion", "train-val-test"],
     relatedLabSlugs: ["series-temporales", "regresion-lineal"],
-    simulatorReady: false,
+    simulatorReady: true,
   },
   {
     slug: "campanas-ab-bandits",
@@ -982,7 +982,7 @@ export const CASE_STUDIES: CaseStudyDefinition[] = [
       "distribucion-normal",
     ],
     relatedLabSlugs: ["bandits", "q-learning"],
-    simulatorReady: false,
+    simulatorReady: true,
   },
 ];
 
