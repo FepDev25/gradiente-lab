@@ -191,28 +191,89 @@ export default function ConceptosPage() {
                     {items.length} términos
                   </span>
                 </div>
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                  {items.map((concept) => (
-                    <ConceptCard
-                      key={concept.id}
-                      concept={concept}
-                      onOpen={() => openConcept(concept.id)}
-                    />
-                  ))}
-                </div>
+                <ConceptList
+                  items={items}
+                  onOpen={(id) => openConcept(id)}
+                  preserveOrder={false}
+                />
               </section>
             );
           })}
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {filtered.map((concept) => (
-            <ConceptCard
-              key={concept.id}
-              concept={concept}
-              onOpen={() => openConcept(concept.id)}
-            />
-          ))}
+        <div className="mt-8">
+          <ConceptList
+            items={filtered}
+            onOpen={(id) => openConcept(id)}
+            preserveOrder={sortMode === "az"}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ConceptList({
+  items,
+  onOpen,
+  preserveOrder,
+}: {
+  items: (typeof CONCEPTS)[number][];
+  onOpen: (id: string) => void;
+  preserveOrder: boolean;
+}) {
+  if (preserveOrder) {
+    return (
+      <div className="columns-1 gap-4 md:columns-2">
+        {items.map((concept) => (
+          <div key={concept.id} className="mb-4 break-inside-avoid">
+            <ConceptCard concept={concept} onOpen={() => onOpen(concept.id)} />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
+  const interactive = items.filter((c) => Boolean(c.widgetId));
+  const reference = items.filter((c) => !c.widgetId);
+
+  return (
+    <div className="space-y-6">
+      {interactive.length > 0 && (
+        <div className="space-y-2.5">
+          {reference.length > 0 && (
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              Micro-laboratorios interactivos ({interactive.length})
+            </p>
+          )}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 items-start">
+            {interactive.map((concept) => (
+              <ConceptCard
+                key={concept.id}
+                concept={concept}
+                onOpen={() => onOpen(concept.id)}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {reference.length > 0 && (
+        <div className="space-y-2.5">
+          {interactive.length > 0 && (
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+              Conceptos de referencia ({reference.length})
+            </p>
+          )}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {reference.map((concept) => (
+              <ConceptCard
+                key={concept.id}
+                concept={concept}
+                onOpen={() => onOpen(concept.id)}
+              />
+            ))}
+          </div>
         </div>
       )}
     </div>
@@ -232,11 +293,7 @@ function ConceptCard({
   );
 
   return (
-    <article
-      className={`flex flex-col rounded-2xl border border-line bg-surface p-5 transition-colors duration-200 hover:border-line-strong ${
-        concept.widgetId ? "md:col-span-2 lg:col-span-1" : ""
-      }`}
-    >
+    <article className="flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors duration-200 hover:border-line-strong">
       <div className="flex items-start justify-between gap-3">
         <div>
           <span className="text-[11px] font-medium text-ink-muted">
@@ -259,19 +316,30 @@ function ConceptCard({
         {concept.oneLiner}
       </p>
 
-      {concept.widgetId && (
-        <div className="mt-4 rounded-xl border border-line bg-canvas p-3">
+      {concept.widgetId ? (
+        <div className="mt-4 mb-4 rounded-xl border border-line bg-canvas p-3">
           <ConceptWidgetRenderer widgetId={concept.widgetId} />
         </div>
-      )}
-
-      {!concept.widgetId && concept.formula && (
-        <div className="mt-4 rounded-xl border border-line bg-canvas px-3 py-2.5 text-center">
-          <MathFormula latex={concept.formula} display />
+      ) : (
+        <div className="mt-4 mb-4 space-y-2.5">
+          {concept.formula && (
+            <div className="overflow-x-auto rounded-xl border border-line bg-canvas px-3 py-2.5 text-center">
+              <MathFormula latex={concept.formula} display />
+            </div>
+          )}
+          {concept.example ? (
+            <div className="rounded-xl border border-line bg-canvas px-3 py-2 font-mono-tabular text-xs text-ink-secondary leading-relaxed">
+              {concept.example}
+            </div>
+          ) : (
+            <p className="line-clamp-3 text-xs text-ink-muted leading-relaxed">
+              {concept.intuition}
+            </p>
+          )}
         </div>
       )}
 
-      <div className="mt-auto pt-4 flex items-center justify-between gap-3 border-t border-line/70">
+      <div className="mt-auto pt-3.5 flex items-center justify-between gap-3 border-t border-line/70">
         <button
           type="button"
           onClick={onOpen}

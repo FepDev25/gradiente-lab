@@ -11,7 +11,11 @@ export type ConceptWidgetId =
   | "normalization"
   | "overfitting"
   | "confusion-matrix"
-  | "loss-function";
+  | "loss-function"
+  | "cosine-similarity"
+  | "normal-distribution"
+  | "entropy-gini"
+  | "decision-boundary";
 
 export interface ConceptFamilyDefinition {
   id: ConceptFamilyId;
@@ -134,6 +138,7 @@ export const CONCEPTS: ConceptDefinition[] = [
     formula:
       "\\cos(\\theta) = \\frac{\\mathbf{a} \\cdot \\mathbf{b}}{\\|\\mathbf{a}\\|\\,\\|\\mathbf{b}\\|}",
     relatedAlgorithms: ["embeddings", "attention-transformers", "tsne-umap"],
+    widgetId: "cosine-similarity",
   },
   {
     id: "normalizacion",
@@ -282,6 +287,7 @@ export const CONCEPTS: ConceptDefinition[] = [
     intuition:
       "Cada algoritmo tiene una firma geométrica propia: la regresión logística y LDA trazan rectas; los árboles construyen rectángulos paralelos a los ejes; KNN y SVM con RBF generan curvas suaves que rodean grupos.",
     relatedAlgorithms: ["knn", "svm", "regresion-logistica", "arboles-decision", "mlp"],
+    widgetId: "decision-boundary",
   },
   {
     id: "regularizacion",
@@ -310,6 +316,7 @@ export const CONCEPTS: ConceptDefinition[] = [
     formula:
       "p(x) = \\frac{1}{\\sqrt{2\\pi\\sigma^2}} \\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right)",
     relatedAlgorithms: ["naive-bayes", "lda-qda", "gmm", "bandits"],
+    widgetId: "normal-distribution",
   },
   {
     id: "varianza-desviacion",
@@ -336,6 +343,7 @@ export const CONCEPTS: ConceptDefinition[] = [
     formula:
       "\\text{Gini} = 1 - \\sum_{c} p_c^2 \\quad|\\quad H = -\\sum_{c} p_c \\log_2 p_c",
     relatedAlgorithms: ["arboles-decision", "random-forest"],
+    widgetId: "entropy-gini",
   },
 
   // 5. Métricas de Evaluación (3)

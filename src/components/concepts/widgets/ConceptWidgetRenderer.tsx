@@ -7,6 +7,10 @@ import { NormalizationWidget } from "./NormalizationWidget";
 import { OverfittingWidget } from "./OverfittingWidget";
 import { ConfusionMatrixWidget } from "./ConfusionMatrixWidget";
 import { LossFunctionWidget } from "./LossFunctionWidget";
+import { CosineSimilarityWidget } from "./CosineSimilarityWidget";
+import { NormalDistributionWidget } from "./NormalDistributionWidget";
+import { EntropyGiniWidget } from "./EntropyGiniWidget";
+import { DecisionBoundaryWidget } from "./DecisionBoundaryWidget";
 
 interface ConceptWidgetRendererProps {
   widgetId: ConceptWidgetId;
@@ -26,5 +30,13 @@ export function ConceptWidgetRenderer({ widgetId }: ConceptWidgetRendererProps) 
       return <ConfusionMatrixWidget />;
     case "loss-function":
       return <LossFunctionWidget />;
+    case "cosine-similarity":
+      return <CosineSimilarityWidget />;
+    case "normal-distribution":
+      return <NormalDistributionWidget />;
+    case "entropy-gini":
+      return <EntropyGiniWidget />;
+    case "decision-boundary":
+      return <DecisionBoundaryWidget />;
   }
 }
