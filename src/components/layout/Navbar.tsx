@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, FlaskConical, Menu, Search, Swords, X } from "lucide-react";
+import { BookOpen, Briefcase, FlaskConical, Menu, Search, Swords, X } from "lucide-react";
 import { useState } from "react";
 
 const links = [
   { href: "/#mapa", label: "Laboratorios", icon: FlaskConical },
+  { href: "/casos", label: "Casos reales", icon: Briefcase },
   { href: "/versus", label: "Modo Versus", icon: Swords },
   { href: "/conceptos", label: "Léxico visual", icon: BookOpen },
 ];
@@ -16,30 +17,37 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface">
-      <div className="mx-auto flex h-17 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-19 lg:px-8">
-        <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2">
+      <div className="mx-auto flex h-17 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:h-19 lg:px-8">
+        <Link href="/" onClick={() => setOpen(false)} className="flex shrink-0 items-center gap-2">
           <svg width="41" height="41" viewBox="0 0 42 42" fill="none" aria-hidden="true">
             {[0, 1, 2, 3].map(i => (
               <path key={i} d={`M3 ${13+i*6} Q12 ${36+i*2} 38 ${4+i*6}`} stroke="var(--data-a)" strokeWidth="2.6" strokeLinecap="round"/>
             ))}
             <circle cx="19" cy="15" r="4.3" fill="var(--data-b)" stroke="white" strokeWidth="1.5"/>
           </svg>
-          <span className="font-editorial pt-1 text-[1.7rem] font-semibold tracking-tight">Gradiente <span className="text-data-a">Lab</span></span>
+          <span className="font-editorial pt-1 text-[1.55rem] sm:text-[1.7rem] font-semibold tracking-tight whitespace-nowrap">Gradiente <span className="text-data-a">Lab</span></span>
         </Link>
-        <nav aria-label="Principal" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col bg-surface p-4 shadow-md lg:static lg:flex lg:flex-row lg:gap-2 lg:p-0 lg:shadow-none`}>
+        <nav aria-label="Principal" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col bg-surface p-4 shadow-md lg:static lg:flex lg:flex-row lg:gap-1 xl:gap-2 lg:p-0 lg:shadow-none`}>
           {links.map(({href, label, icon: Icon}) => {
-            const active = href === "/#mapa" ? path === "/" || path.startsWith("/tema/") : path === href;
+            const active =
+              href === "/#mapa"
+                ? path === "/" || path.startsWith("/tema/")
+                : href === "/casos"
+                  ? path === "/casos" || path.startsWith("/casos/")
+                  : path === href;
             return (
               <Link key={href} href={href} onClick={() => setOpen(false)}
-                className={`flex items-center gap-2 rounded-lg px-4 py-3 font-medium ${active ? "bg-data-a/7 text-data-a" : "text-ink-secondary hover:bg-subtle"}`}>
-                <Icon size={18}/>{label}
+                className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-3 text-sm font-medium lg:px-3 xl:px-4 xl:text-base ${active ? "bg-data-a/7 text-data-a" : "text-ink-secondary hover:bg-subtle"}`}>
+                <Icon size={18} className="shrink-0"/>{label}
               </Link>
             );
           })}
         </nav>
-        <div className="flex items-center gap-2">
-          <Link href="/conceptos#buscar" aria-label="Buscar concepto" onClick={() => setOpen(false)} className="flex size-11 items-center justify-center gap-2 rounded-xl border border-line text-ink-secondary hover:border-line-strong sm:w-auto sm:px-4">
-            <Search size={18}/><span className="hidden sm:inline">Buscar concepto</span>
+        <div className="flex shrink-0 items-center gap-2">
+          <Link href="/conceptos#buscar" aria-label="Buscar concepto" onClick={() => setOpen(false)} className="flex size-11 items-center justify-center gap-2 rounded-xl border border-line text-ink-secondary hover:border-line-strong sm:w-auto sm:px-3 xl:px-4 whitespace-nowrap">
+            <Search size={18} className="shrink-0"/>
+            <span className="hidden xl:inline">Buscar concepto</span>
+            <span className="hidden sm:inline xl:hidden">Buscar</span>
           </Link>
           <button className="grid size-11 place-items-center lg:hidden" aria-expanded={open} aria-label={open ? "Cerrar menú" : "Abrir menú"} onClick={() => setOpen(!open)}>
             {open ? <X/> : <Menu/>}
