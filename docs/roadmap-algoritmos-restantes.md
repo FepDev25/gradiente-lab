@@ -2,7 +2,7 @@
 
 > **Estado inicial:** 16 / 38 laboratorios disponibles · 22 pendientes  
 > **Estado objetivo:** 38 / 38 laboratorios disponibles (8 módulos completos)  
-> **Avance actual:** Fase 1 completada (20 / 38 disponibles · Módulo 1: 5 / 5)
+> **Avance actual:** Fase 2 completada (24 / 38 disponibles · Módulos 1 y 2: 5/5 cada uno)
 
 ---
 
@@ -36,12 +36,12 @@
 - [x] `bias-variance` — Bias vs. Variance (curvas por submuestras, descomposición Bias² + Varianza + Ruido y curva en U).
 - [x] `metricas-evaluacion` — Validación y Métricas (distribuciones por clase, umbral deslizable, Matriz de Confusión, Precision, Recall, F1 y ROC-AUC).
 
-### Fase 2 — Regresión Completa *(Módulo 2: 4 labs → 5/5)*
-**Motores:** ampliación de `src/lib/ml/regression.ts` y `src/lib/ml/trees.ts`
-- [ ] `regresion-lineal` — Regresión Lineal Simple y Múltiple (OLS vs. ajuste manual con cuadrados de residuos + plano 3D).
-- [ ] `regularizacion-ridge-lasso` — Regularización Ridge, Lasso y ElasticNet (trayectoria de coeficientes y geometría L1/L2).
-- [ ] `regresion-arboles` — Regresión con Árboles (ajuste escalonado 1D, profundidad y diagrama de árbol).
-- [ ] `svr` — Support Vector Regression (tubo de tolerancia $\varepsilon$, kernels lineal/RBF y vectores de soporte).
+### Fase 2 — Regresión Completa *(Módulo 2: 5/5 — completada)*
+**Motores:** ampliación de `src/lib/ml/regression.ts`
+- [x] `regresion-lineal` — Regresión Lineal Simple y Múltiple (OLS vs. ajuste manual con cuadrados de residuos + plano 3D).
+- [x] `regularizacion-ridge-lasso` — Regularización Ridge, Lasso y ElasticNet (trayectoria de coeficientes y geometría L1/L2).
+- [x] `regresion-arboles` — Regresión con Árboles (ajuste escalonado 1D, profundidad y diagrama de árbol).
+- [x] `svr` — Support Vector Regression (tubo de tolerancia $\varepsilon$, kernels lineal/RBF y vectores de soporte).
 
 ### Fase 3 — Discriminantes y Ensembles Completos *(Módulos 3 y 4: 4 labs → 6/6 y 5/5)*
 **Motores:** ampliación de `src/lib/ml/probabilistic.ts` y `src/lib/ml/trees.ts` (o `src/lib/ml/ensembles.ts`)

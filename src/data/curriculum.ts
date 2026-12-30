@@ -169,7 +169,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Ajusta la recta y el plano que minimizan los residuos cuadráticos con actualización inmediata al añadir puntos.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["descenso-gradiente"],
     conceptIds: ["funcion-perdida", "parametro-hiperparametro", "gradiente"],
   },
@@ -193,7 +193,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Controla el peso de la penalización L1 y L2 y mira encogerse cada coeficiente en directo.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["regresion-polinomica"],
     conceptIds: ["regularizacion", "parametro-hiperparametro", "overfitting-underfitting"],
   },
@@ -205,7 +205,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Divide el eje en escalones constantes y comprueba cómo cada nivel de profundidad refina el ajuste.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["regresion-lineal"],
     conceptIds: ["varianza-desviacion", "overfitting-underfitting"],
   },
@@ -217,7 +217,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Explora el tubo de tolerancia ε y descubre qué puntos fuera de él definen la curva.",
     difficulty: "Avanzado",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["regularizacion-ridge-lasso"],
     conceptIds: ["outlier", "parametro-hiperparametro", "regularizacion"],
   },
