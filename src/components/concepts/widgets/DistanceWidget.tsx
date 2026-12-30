@@ -58,9 +58,9 @@ export function DistanceWidget() {
   const ticks = [0, 1, 2, 3, 4, 5];
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-col sm:flex-row gap-3 items-center">
-        <div className="w-full max-w-[260px] shrink-0 rounded-lg border border-line bg-surface p-1.5">
+    <div className="@container space-y-3">
+      <div className="flex flex-col @[460px]:flex-row gap-3 items-center">
+        <div className="w-full max-w-[240px] shrink-0 rounded-lg border border-line bg-surface p-1.5">
           <svg
             ref={svgRef}
             viewBox={`0 0 ${SIZE} ${SIZE}`}
