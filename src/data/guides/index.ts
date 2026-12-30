@@ -4,6 +4,7 @@ import { REGRESION_GUIDES } from "./regresion";
 import { CLASIFICACION_GUIDES } from "./clasificacion";
 import { CORE_EXTRA_GUIDES } from "./core-extra";
 import { ENSEMBLES_GUIDES } from "./ensembles";
+import { UNSUPERVISED_GUIDES } from "./unsupervised";
 
 export type {
   FormulaPart,
@@ -18,6 +19,7 @@ const ALL_GUIDES: GuideDefinition[] = [
   ...REGRESION_GUIDES,
   ...CLASIFICACION_GUIDES,
   ...ENSEMBLES_GUIDES,
+  ...UNSUPERVISED_GUIDES,
   ...CORE_EXTRA_GUIDES,
 ];
 

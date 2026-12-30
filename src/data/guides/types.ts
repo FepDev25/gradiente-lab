@@ -28,6 +28,11 @@ export type GuideDiagramId =
   | "gradient-boosting"
   | "xgboost-stacking"
   | "kmeans"
+  | "dbscan"
+  | "clustering-jerarquico"
+  | "gmm"
+  | "pca"
+  | "tsne-umap"
   | "mlp";
 
 export interface FormulaPart {

@@ -2305,6 +2305,295 @@ function XgboostStackingDiagram() {
   );
 }
 
+function DbscanDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Clasificación de puntos en DBSCAN: tres puntos núcleo con radios épsilon, un punto borde y un punto ruido aislado"
+    >
+      <rect x="65" y="18" width="510" height="176" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      {/* Radios ε alrededor de los 3 núcleos */}
+      <circle cx="190" cy="126" r="64" fill="#2563EB" fillOpacity="0.08" stroke="#2563EB" strokeOpacity="0.45" strokeDasharray="5 4" />
+      <circle cx="246" cy="126" r="64" fill="#2563EB" fillOpacity="0.08" stroke="#2563EB" strokeOpacity="0.45" strokeDasharray="5 4" />
+      <circle cx="190" cy="72" r="64" fill="#2563EB" fillOpacity="0.08" stroke="#2563EB" strokeOpacity="0.45" strokeDasharray="5 4" />
+
+      {/* Conexión a punto borde */}
+      <line x1="246" y1="126" x2="302" y2="126" stroke="#D97706" strokeWidth="2" strokeDasharray="4 3" />
+
+      {/* Puntos núcleo */}
+      <circle cx="190" cy="126" r="7.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x="176" y="144" textAnchor="end" fontSize="10" fontWeight="700" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>P₁ núcleo</text>
+
+      <circle cx="246" cy="126" r="7.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x="246" y="146" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>P₂ núcleo</text>
+
+      <circle cx="190" cy="72" r="7.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x="190" y="57" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>P₃ núcleo</text>
+
+      {/* Punto borde */}
+      <circle cx="302" cy="126" r="7.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x="316" y="130" fontSize="10.5" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>P₄ borde</text>
+
+      {/* Punto ruido */}
+      <circle cx="486" cy="76" r="46" fill="none" stroke="#DC2626" strokeOpacity="0.45" strokeDasharray="4 4" />
+      <circle cx="486" cy="76" r="7.5" fill="#DC2626" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x="486" y="138" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>P₅ ruido (−1)</text>
+
+      <text x="320" y="214" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        ε = 1,5 · minPts = 3 → P₁,P₂,P₃ forman el núcleo, P₄ se adhiere y P₅ queda como outlier
+      </text>
+    </svg>
+  );
+}
+
+function ClusteringJerarquicoDiagram() {
+  // alturas: h=0 -> y=176, h=8 -> y=34
+  const sy = (h: number) => 176 - (h / 8) * 142;
+
+  return (
+    <svg
+      viewBox="0 0 640 228"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Dendrograma jerárquico mostrando fusiones a distintas alturas y una línea horizontal de corte en h igual 3.5"
+    >
+      <rect x="75" y="20" width="510" height="176" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      {/* Eje vertical alturas */}
+      <line x1="115" y1={sy(0)} x2="115" y2={sy(8)} stroke="#CBD5E1" strokeWidth="1.5" />
+      {[0, 1, 3, 4, 8].map((h) => (
+        <g key={h}>
+          <line x1="109" y1={sy(h)} x2="115" y2={sy(h)} stroke="#9CA3AF" strokeWidth="1.2" />
+          <text x="102" y={sy(h) + 4} textAnchor="end" fontSize="10" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+            h={h}
+          </text>
+        </g>
+      ))}
+
+      {/* Línea de corte h = 3.5 */}
+      <line x1="118" y1={sy(3.5)} x2="562" y2={sy(3.5)} stroke="#059669" strokeWidth="2" strokeDasharray="6 4" />
+      <text x="556" y={sy(3.5) - 6} textAnchor="end" fontSize="10" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>
+        corte h=3,5 → 2 grupos
+      </text>
+
+      {/* Fusión {A, B} en h=1 */}
+      <polyline
+        points={`190,${sy(0)} 190,${sy(1)} 265,${sy(1)} 265,${sy(0)}`}
+        fill="none"
+        stroke="#2563EB"
+        strokeWidth="2.8"
+      />
+      {/* Fusión {C, D} en h=3 */}
+      <polyline
+        points={`405,${sy(0)} 405,${sy(3)} 495,${sy(3)} 495,${sy(0)}`}
+        fill="none"
+        stroke="#D97706"
+        strokeWidth="2.8"
+      />
+      {/* Fusión Single en h=4 */}
+      <polyline
+        points={`227.5,${sy(1)} 227.5,${sy(4)} 450,${sy(4)} 450,${sy(3)}`}
+        fill="none"
+        stroke="#6B7280"
+        strokeWidth="2.2"
+      />
+      <text x="338" y={sy(4) - 6} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Single (h=4)
+      </text>
+      {/* Fusión Complete en h=8 (punteada) */}
+      <polyline
+        points={`227.5,${sy(4)} 227.5,${sy(8)} 450,${sy(8)} 450,${sy(4)}`}
+        fill="none"
+        stroke="#DC2626"
+        strokeWidth="1.8"
+        strokeDasharray="5 4"
+      />
+      <text x="338" y={sy(8) + 14} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>
+        Complete (h=8)
+      </text>
+
+      {/* Etiquetas hojas */}
+      {[
+        { x: 190, label: "A (1)", c: "#2563EB" },
+        { x: 265, label: "B (2)", c: "#2563EB" },
+        { x: 405, label: "C (6)", c: "#D97706" },
+        { x: 495, label: "D (9)", c: "#D97706" },
+      ].map((leaf) => (
+        <text key={leaf.label} x={leaf.x} y={sy(0) + 15} textAnchor="middle" fontSize="10.5" fontWeight="700" fill={leaf.c} style={{ fontFamily: "var(--font-mono)" }}>
+          {leaf.label}
+        </text>
+      ))}
+
+      <text x="320" y="216" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-sans)" }}>
+        Cambiar la altura del corte cambia K al instante sin re-entrenar
+      </text>
+    </svg>
+  );
+}
+
+function GmmDiagram() {
+  const sx = (x: number) => 70 + ((x + 3) / 8) * 500;
+  const sy = (p: number) => 184 - (p / 0.44) * 150;
+  const g = (x: number, mu: number) => Math.exp(-0.5 * (x - mu) ** 2) / Math.sqrt(2 * Math.PI);
+
+  const c1: string[] = [];
+  const c2: string[] = [];
+  for (let i = 0; i <= 80; i++) {
+    const x = -3 + (i / 80) * 8;
+    c1.push(`${sx(x).toFixed(1)},${sy(g(x, 0)).toFixed(1)}`);
+    c2.push(`${sx(x).toFixed(1)},${sy(g(x, 2)).toFixed(1)}`);
+  }
+
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Dos distribuciones gaussianas solapadas en GMM ilustrando la pertenencia blanda en x igual 0 y x igual 1"
+    >
+      <rect x="55" y="20" width="530" height="174" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      <polyline points={c1.join(" ")} fill="none" stroke="#2563EB" strokeWidth="2.8" />
+      <polyline points={c2.join(" ")} fill="none" stroke="#D97706" strokeWidth="2.8" />
+
+      {/* x = 0: 88.1% / 11.9% */}
+      <line x1={sx(0)} y1={sy(g(0, 0))} x2={sx(0)} y2="184" stroke="#2563EB" strokeWidth="1.6" strokeDasharray="4 3" />
+      <circle cx={sx(0)} cy={sy(g(0, 0))} r="5.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(0)} y={sy(g(0, 0)) - 9} textAnchor="middle" fontSize="10" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+        x=0: 88% / 12%
+      </text>
+
+      {/* x = 1: 50% / 50% */}
+      <line x1={sx(1)} y1={sy(g(1, 0))} x2={sx(1)} y2="184" stroke="#059669" strokeWidth="2" strokeDasharray="4 3" />
+      <circle cx={sx(1)} cy={sy(g(1, 0))} r="6" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(1)} y={sy(g(1, 0)) - 10} textAnchor="middle" fontSize="10" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>
+        x=1: 50% / 50%
+      </text>
+
+      <text x={sx(2) + 26} y={sy(g(2, 2)) - 4} fontSize="10.5" fontWeight="700" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>
+        μ₂ = 2
+      </text>
+      <text x={sx(0) - 28} y={sy(g(0, 0)) + 26} textAnchor="end" fontSize="10.5" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+        μ₁ = 0
+      </text>
+
+      <text x="320" y="214" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Paso E asigna probabilidades blandas γ · Paso M recalcula μ, Σ y π ponderando por γ
+      </text>
+    </svg>
+  );
+}
+
+function PcaDiagram() {
+  const sx = (x: number) => 320 + x * 64;
+  const sy = (y: number) => 112 - y * 34;
+
+  const pts = [
+    { x: -2, y: -1 },
+    { x: -1, y: -2 },
+    { x: 1, y: 2 },
+    { x: 2, y: 1 },
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Plano PCA 2D mostrando el primer componente principal PC1 con 90 por ciento de varianza, PC2 y proyecciones ortogonales"
+    >
+      <rect x="105" y="18" width="430" height="180" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+      <line x1="120" y1={sy(0)} x2="520" y2={sy(0)} stroke="#E2E6EC" />
+      <line x1={sx(0)} y1="26" x2={sx(0)} y2="190" stroke="#E2E6EC" />
+
+      {/* Eje PC1 (diagonal x = y) */}
+      <line x1={sx(-2.5)} y1={sy(-2.5)} x2={sx(2.5)} y2={sy(2.5)} stroke="#059669" strokeWidth="3" />
+      <text x={sx(2.15)} y={sy(2.35)} fontSize="11" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>
+        PC1 (90% var.)
+      </text>
+
+      {/* Eje PC2 (diagonal x = -y) */}
+      <line x1={sx(-1.4)} y1={sy(1.4)} x2={sx(1.4)} y2={sy(-1.4)} stroke="#D97706" strokeWidth="2" strokeDasharray="5 4" />
+      <text x={sx(-1.45)} y={sy(1.55)} textAnchor="end" fontSize="10.5" fontWeight="700" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>
+        PC2 (10%)
+      </text>
+
+      {/* Proyecciones ortogonales sobre PC1 */}
+      {pts.map((p, i) => {
+        const proj = (p.x + p.y) / 2;
+        return (
+          <g key={i}>
+            <line x1={sx(p.x)} y1={sy(p.y)} x2={sx(proj)} y2={sy(proj)} stroke="#DC2626" strokeWidth="1.6" strokeDasharray="3 3" />
+            <circle cx={sx(proj)} cy={sy(proj)} r="4" fill="#059669" />
+            <circle cx={sx(p.x)} cy={sy(p.y)} r="6" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+          </g>
+        );
+      })}
+
+      <text x="320" y="216" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Proyectar perpendicularmente sobre PC1 reduce 2D → 1D conservando 90% de la varianza
+      </text>
+    </svg>
+  );
+}
+
+function TsneUmapDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Izquierda: afinidad local gaussiana en t-SNE. Derecha: comparación de cortes en Isolation Forest para aislar un outlier."
+    >
+      {/* Izquierda: Vecindad t-SNE */}
+      <g>
+        <text x="155" y="24" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          t-SNE / UMAP · Vecindad local
+        </text>
+        <rect x="24" y="38" width="262" height="154" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+        <line x1="78" y1="114" x2="128" y2="114" stroke="#059669" strokeWidth="3" />
+        <line x1="78" y1="114" x2="246" y2="114" stroke="#CBD5E1" strokeWidth="1.6" strokeDasharray="4 4" />
+        <circle cx="78" cy="114" r="8" fill="#111827" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx="128" cy="114" r="8" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx="246" cy="114" r="7" fill="#9CA3AF" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="78" y="138" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#111827" style={{ fontFamily: "var(--font-mono)" }}>A</text>
+        <text x="128" y="138" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>B (d=1)</text>
+        <text x="246" y="138" textAnchor="middle" fontSize="10.5" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>C (d=4)</text>
+        <text x="103" y="98" textAnchor="middle" fontSize="10" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>99,9%</text>
+        <text x="195" y="98" textAnchor="middle" fontSize="10" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>0,1%</text>
+        <text x="155" y="176" textAnchor="middle" fontSize="10" fill="#4B5563" style={{ fontFamily: "var(--font-sans)" }}>
+          Prioriza conservar vecinos cercanos
+        </text>
+      </g>
+
+      {/* Derecha: Isolation Forest */}
+      <g>
+        <text x="468" y="24" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Isolation Forest · Profundidad
+        </text>
+        <rect x="318" y="38" width="298" height="154" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+        {/* Outlier: 2 cortes */}
+        <text x="342" y="84" fontSize="10.5" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-sans)" }}>Outlier (s ≈ 0,81)</text>
+        <rect x="342" y="94" width="60" height="24" rx="6" fill="#DC2626" />
+        <text x="412" y="110" fontSize="10.5" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>h ≈ 2 cortes</text>
+
+        {/* Normal: 9 cortes */}
+        <text x="342" y="140" fontSize="10.5" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-sans)" }}>Normal (s ≈ 0,42)</text>
+        <rect x="342" y="150" width="208" height="24" rx="6" fill="#2563EB" fillOpacity="0.82" />
+        <text x="560" y="166" fontSize="10.5" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>h ≈ 9</text>
+      </g>
+
+      <text x="320" y="214" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Los outliers se aíslan mucho más rápido que los puntos en zonas densas
+      </text>
+    </svg>
+  );
+}
+
 const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "espacio-features": EspacioFeaturesDiagram,
   "funciones-perdida": FuncionesPerdidaDiagram,
@@ -2328,6 +2617,11 @@ const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "gradient-boosting": GradientBoostingDiagram,
   "xgboost-stacking": XgboostStackingDiagram,
   kmeans: KMeansDiagram,
+  dbscan: DbscanDiagram,
+  "clustering-jerarquico": ClusteringJerarquicoDiagram,
+  gmm: GmmDiagram,
+  pca: PcaDiagram,
+  "tsne-umap": TsneUmapDiagram,
   mlp: MlpDiagram,
 };
 
