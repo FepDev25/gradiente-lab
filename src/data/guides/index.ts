@@ -1,5 +1,7 @@
 import type { GuideDefinition } from "./types";
 import { FUNDAMENTOS_GUIDES } from "./fundamentos";
+import { REGRESION_GUIDES } from "./regresion";
+import { CLASIFICACION_GUIDES } from "./clasificacion";
 
 export type {
   FormulaPart,
@@ -9,7 +11,11 @@ export type {
   GuideWorkedStep,
 } from "./types";
 
-const ALL_GUIDES: GuideDefinition[] = [...FUNDAMENTOS_GUIDES];
+const ALL_GUIDES: GuideDefinition[] = [
+  ...FUNDAMENTOS_GUIDES,
+  ...REGRESION_GUIDES,
+  ...CLASIFICACION_GUIDES,
+];
 
 const GUIDES_BY_SLUG = new Map<string, GuideDefinition>(
   ALL_GUIDES.map((guide) => [guide.slug, guide]),

@@ -874,12 +874,449 @@ function MetricasEvaluacionDiagram() {
   );
 }
 
+function RegresionLinealDiagram() {
+  // Mapeo: x in [0, 5] -> [80, 560], y in [0, 10.5] -> [190, 28]
+  const sx = (x: number) => 80 + (x / 5) * 480;
+  const sy = (y: number) => 190 - (y / 10.5) * 162;
+
+  const pts = [
+    { x: 1, y: 3, yhat: 3.2 },
+    { x: 2, y: 5, yhat: 4.9 },
+    { x: 3, y: 7, yhat: 6.6 },
+    { x: 4, y: 8, yhat: 8.3 },
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 640 230"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Recta de regresión lineal OLS mostrando intercepto b, pendiente w y residuos verticales"
+    >
+      <rect x="70" y="22" width="510" height="174" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+      {/* Rejilla vertical */}
+      {[1, 2, 3, 4].map((xv) => (
+        <line key={xv} x1={sx(xv)} y1="22" x2={sx(xv)} y2="196" stroke="#E2E6EC" />
+      ))}
+      {/* Eje x=0 */}
+      <line x1={sx(0)} y1="22" x2={sx(0)} y2="196" stroke="#CBD5E1" strokeWidth="1.5" />
+
+      {/* Triángulo de pendiente entre x=2 y x=3 sobre la recta */}
+      <line
+        x1={sx(2)}
+        y1={sy(4.9)}
+        x2={sx(3)}
+        y2={sy(4.9)}
+        stroke="#2563EB"
+        strokeWidth="2"
+        strokeDasharray="4 3"
+      />
+      <line
+        x1={sx(3)}
+        y1={sy(4.9)}
+        x2={sx(3)}
+        y2={sy(6.6)}
+        stroke="#2563EB"
+        strokeWidth="2"
+      />
+      <text
+        x={sx(2.5)}
+        y={sy(4.9) + 15}
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="600"
+        fill="#2563EB"
+        style={{ fontFamily: "var(--font-mono)" }}
+      >
+        +1 hora
+      </text>
+      <text
+        x={sx(3) + 8}
+        y={(sy(4.9) + sy(6.6)) / 2 + 4}
+        fontSize="10.5"
+        fontWeight="600"
+        fill="#2563EB"
+        style={{ fontFamily: "var(--font-mono)" }}
+      >
+        w = +1,7
+      </text>
+
+      {/* Recta OLS y = 1.7x + 1.5 */}
+      <line
+        x1={sx(0)}
+        y1={sy(1.5)}
+        x2={sx(5)}
+        y2={sy(10)}
+        stroke="#D97706"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+
+      {/* Residuos verticales */}
+      {pts.map((p, i) => (
+        <line
+          key={i}
+          x1={sx(p.x)}
+          y1={sy(p.y)}
+          x2={sx(p.x)}
+          y2={sy(p.yhat)}
+          stroke="#DC2626"
+          strokeWidth="3"
+        />
+      ))}
+
+      {/* Intercepto b */}
+      <circle cx={sx(0)} cy={sy(1.5)} r="6" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text
+        x={sx(0) + 12}
+        y={sy(1.5) + 4}
+        fontSize="11"
+        fontWeight="600"
+        fill="#059669"
+        style={{ fontFamily: "var(--font-mono)" }}
+      >
+        b = 1,5
+      </text>
+
+      {/* Puntos reales */}
+      {pts.map((p, i) => (
+        <g key={i}>
+          <circle cx={sx(p.x)} cy={sy(p.y)} r="5.5" fill="#111827" stroke="#FFFFFF" strokeWidth="1.5" />
+        </g>
+      ))}
+
+      {/* Predicción x=5 */}
+      <circle cx={sx(5)} cy={sy(10)} r="5.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text
+        x={sx(5) - 10}
+        y={sy(10) + 4}
+        textAnchor="end"
+        fontSize="10.5"
+        fontWeight="600"
+        fill="#D97706"
+        style={{ fontFamily: "var(--font-mono)" }}
+      >
+        ŷ(5) = 10,0
+      </text>
+
+      {/* Etiqueta de ecuación */}
+      <rect x="108" y="34" width="144" height="24" rx="12" fill="#FEF3C7" stroke="#D97706" strokeOpacity="0.4" />
+      <text
+        x="180"
+        y="50"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="600"
+        fill="#92400E"
+        style={{ fontFamily: "var(--font-mono)" }}
+      >
+        ŷ = 1,7x + 1,5
+      </text>
+
+      {/* Ejes */}
+      <text x="325" y="218" textAnchor="middle" fontSize="11.5" fill="#4B5563" style={{ fontFamily: "var(--font-sans)" }}>
+        Horas de estudio (x) · barras rojas = residuos (y − ŷ)
+      </text>
+      <text
+        x="42"
+        y="110"
+        textAnchor="middle"
+        fontSize="11.5"
+        fill="#4B5563"
+        transform="rotate(-90 42 110)"
+        style={{ fontFamily: "var(--font-sans)" }}
+      >
+        Nota (y)
+      </text>
+    </svg>
+  );
+}
+
+function RegresionLogisticaDiagram() {
+  // z in [-5, 5] -> [80, 560], p in [0, 1] -> [184, 38]
+  const sz = (z: number) => 80 + ((z + 5) / 10) * 480;
+  const sp = (p: number) => 184 - p * 146;
+  const sig = (z: number) => 1 / (1 + Math.exp(-z));
+
+  const pathPoints: string[] = [];
+  for (let i = 0; i <= 50; i++) {
+    const z = -5 + (i / 50) * 10;
+    pathPoints.push(`${sz(z).toFixed(1)},${sp(sig(z)).toFixed(1)}`);
+  }
+
+  return (
+    <svg
+      viewBox="0 0 640 230"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Curva sigmoide mapeando la puntuación lineal z al intervalo de probabilidad entre 0 y 1"
+    >
+      <rect x="70" y="26" width="500" height="170" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+      {/* Guías horizontales 0, 0.5, 1 */}
+      <line x1="70" y1={sp(1)} x2="570" y2={sp(1)} stroke="#CBD5E1" strokeDasharray="3 3" />
+      <line x1="70" y1={sp(0.5)} x2="570" y2={sp(0.5)} stroke="#D97706" strokeDasharray="5 4" strokeWidth="1.5" />
+      <line x1="70" y1={sp(0)} x2="570" y2={sp(0)} stroke="#CBD5E1" strokeDasharray="3 3" />
+      {/* Eje vertical z=0 */}
+      <line x1={sz(0)} y1="26" x2={sz(0)} y2="196" stroke="#CBD5E1" strokeDasharray="4 4" />
+
+      {/* Etiquetas eje Y */}
+      <text x="60" y={sp(1) + 4} textAnchor="end" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        1,0
+      </text>
+      <text x="60" y={sp(0.5) + 4} textAnchor="end" fontSize="10.5" fontWeight="600" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>
+        0,5
+      </text>
+      <text x="60" y={sp(0) + 4} textAnchor="end" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        0,0
+      </text>
+
+      {/* Curva sigmoide */}
+      <polyline
+        points={pathPoints.join(" ")}
+        fill="none"
+        stroke="#2563EB"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Punto A: z = -3 */}
+      <circle cx={sz(-3)} cy={sp(sig(-3))} r="6" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sz(-3)} y={sp(sig(-3)) - 12} textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>
+        A: 4,7% (z=−3)
+      </text>
+
+      {/* Punto B: z = 0 */}
+      <circle cx={sz(0)} cy={sp(0.5)} r="6.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sz(0) + 12} y={sp(0.5) + 18} fontSize="10.5" fontWeight="600" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>
+        B: 50% (frontera)
+      </text>
+
+      {/* Punto C: z = +3 */}
+      <circle cx={sz(3)} cy={sp(sig(3))} r="6" fill="#DC2626" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sz(3)} y={sp(sig(3)) + 20} textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>
+        C: 95,3% (z=+3)
+      </text>
+
+      {/* Etiqueta umbral */}
+      <text x="560" y={sp(0.5) - 6} textAnchor="end" fontSize="10" fontWeight="600" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>
+        umbral τ = 0,5
+      </text>
+
+      <text x="320" y="218" textAnchor="middle" fontSize="11.5" fill="#4B5563" style={{ fontFamily: "var(--font-sans)" }}>
+        Puntuación lineal z = w·x + b
+      </text>
+    </svg>
+  );
+}
+
+function KnnDiagram() {
+  // x in [0, 6] -> [120, 520], y in [0, 5] -> [190, 26]
+  const sx = (x: number) => 120 + (x / 6) * 400;
+  const sy = (y: number) => 190 - (y / 5) * 164;
+  // Radio exacto hasta B1=(3,1) desde q=(2,2) usando escala promedio en px
+  const rx = Math.hypot(sx(3) - sx(2), sy(1) - sy(2));
+
+  return (
+    <svg
+      viewBox="0 0 640 230"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Punto consulta q rodeado por sus 3 vecinos más cercanos con distancias euclidianas etiquetadas"
+    >
+      <rect x="100" y="18" width="440" height="182" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+      {/* Rejilla */}
+      {[1, 2, 3, 4, 5].map((xv) => (
+        <line key={`x-${xv}`} x1={sx(xv)} y1="18" x2={sx(xv)} y2="200" stroke="#E2E6EC" />
+      ))}
+      {[1, 2, 3, 4].map((yv) => (
+        <line key={`y-${yv}`} x1="100" y1={sy(yv)} x2="540" y2={sy(yv)} stroke="#E2E6EC" />
+      ))}
+
+      {/* Círculo K=3 */}
+      <circle
+        cx={sx(2)}
+        cy={sy(2)}
+        r={rx}
+        fill="#2563EB"
+        fillOpacity="0.06"
+        stroke="#2563EB"
+        strokeWidth="1.75"
+        strokeDasharray="6 4"
+      />
+
+      {/* Líneas de distancia a los 3 vecinos */}
+      <line x1={sx(2)} y1={sy(2)} x2={sx(1)} y2={sy(2)} stroke="#2563EB" strokeWidth="2.2" />
+      <line x1={sx(2)} y1={sy(2)} x2={sx(2)} y2={sy(3)} stroke="#2563EB" strokeWidth="2.2" />
+      <line x1={sx(2)} y1={sy(2)} x2={sx(3)} y2={sy(1)} stroke="#D97706" strokeWidth="2.2" />
+      {/* Línea gris hacia B2 fuera del círculo */}
+      <line x1={sx(2)} y1={sy(2)} x2={sx(5)} y2={sy(4)} stroke="#9CA3AF" strokeWidth="1.5" strokeDasharray="3 4" />
+
+      {/* Etiquetas distancia */}
+      <text x={(sx(1) + sx(2)) / 2} y={sy(2) + 14} textAnchor="middle" fontSize="10" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+        1,00
+      </text>
+      <text x={sx(2) + 18} y={(sy(2) + sy(3)) / 2 + 3} fontSize="10" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+        1,00
+      </text>
+      <text x={(sx(2) + sx(3)) / 2 + 18} y={(sy(2) + sy(1)) / 2 + 2} fontSize="10" fontWeight="600" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>
+        1,41
+      </text>
+      <text x={(sx(2) + sx(5)) / 2 + 4} y={(sy(2) + sy(4)) / 2 - 8} fontSize="10" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>
+        d = 3,61 (fuera)
+      </text>
+
+      {/* Vecinos */}
+      <circle cx={sx(1)} cy={sy(2)} r="7" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(1) - 12} y={sy(2) + 4} textAnchor="end" fontSize="11" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+        A₁
+      </text>
+
+      <circle cx={sx(2)} cy={sy(3)} r="7" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(2)} y={sy(3) - 11} textAnchor="middle" fontSize="11" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+        A₂
+      </text>
+
+      <circle cx={sx(3)} cy={sy(1)} r="7" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(3) + 12} y={sy(1) + 4} fontSize="11" fontWeight="600" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>
+        B₁
+      </text>
+
+      <circle cx={sx(5)} cy={sy(4)} r="7" fill="#D97706" fillOpacity="0.45" stroke="#D97706" strokeWidth="1.5" />
+      <text x={sx(5)} y={sy(4) - 11} textAnchor="middle" fontSize="11" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>
+        B₂
+      </text>
+
+      {/* Consulta q */}
+      <circle cx={sx(2)} cy={sy(2)} r="8" fill="#059669" stroke="#FFFFFF" strokeWidth="2" />
+      <text x={sx(2) - 14} y={sy(2) + 20} textAnchor="end" fontSize="11.5" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>
+        q (2,2)
+      </text>
+
+      <text x="320" y="219" textAnchor="middle" fontSize="11" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        K = 3 vecinos más cercanos: 2 Azul vs 1 Ámbar → q se clasifica como Azul
+      </text>
+    </svg>
+  );
+}
+
+function ArbolesDecisionDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 240"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Partición rectangular de un plano 2D en paralelo a su árbol de decisión de dos niveles"
+    >
+      {/* Izquierda: Plano 2D partido */}
+      <g>
+        <text x="145" y="22" textAnchor="middle" fontSize="13" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Particiones en el plano 2D
+        </text>
+        {/* Región izquierda (x1 <= 35): Ámbar */}
+        <rect x="36" y="36" width="90" height="162" rx="8" fill="#FEF3C7" stroke="#D97706" strokeOpacity="0.4" />
+        {/* Región derecha arriba (x1 > 35, x2 > 4): Ámbar */}
+        <rect x="128" y="36" width="128" height="72" rx="8" fill="#FEF3C7" stroke="#D97706" strokeOpacity="0.4" />
+        {/* Región derecha abajo (x1 > 35, x2 <= 4): Azul */}
+        <rect x="128" y="110" width="128" height="88" rx="8" fill="#DBEAFE" stroke="#2563EB" strokeOpacity="0.4" />
+
+        {/* Cortes */}
+        <line x1="127" y1="36" x2="127" y2="198" stroke="#111827" strokeWidth="2.5" />
+        <line x1="127" y1="109" x2="256" y2="109" stroke="#2563EB" strokeWidth="2.2" strokeDasharray="5 3" />
+
+        {/* Puntos */}
+        <circle cx="68" cy="84" r="6" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx="96" cy="148" r="6" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx="192" cy="70" r="6" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx="158" cy="138" r="6" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx="196" cy="168" r="6" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx="228" cy="142" r="6" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+
+        <text x="127" y="216" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-mono)" }}>
+          x₁ = 35
+        </text>
+        <text x="262" y="113" fontSize="10" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+          x₂=4
+        </text>
+      </g>
+
+      {/* Derecha: Árbol de 2 niveles */}
+      <g>
+        <text x="468" y="22" textAnchor="middle" fontSize="13" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Árbol equivalente (2 niveles)
+        </text>
+
+        {/* Conexiones nivel 1 */}
+        <line x1="468" y1="74" x2="380" y2="118" stroke="#9CA3AF" strokeWidth="1.8" />
+        <line x1="468" y1="74" x2="536" y2="118" stroke="#9CA3AF" strokeWidth="1.8" />
+        <text x="408" y="92" fontSize="10" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>Sí</text>
+        <text x="512" y="92" fontSize="10" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>No</text>
+
+        {/* Conexiones nivel 2 */}
+        <line x1="536" y1="154" x2="478" y2="188" stroke="#9CA3AF" strokeWidth="1.8" />
+        <line x1="536" y1="154" x2="588" y2="188" stroke="#9CA3AF" strokeWidth="1.8" />
+        <text x="492" y="170" fontSize="10" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>Sí</text>
+        <text x="572" y="170" fontSize="10" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>No</text>
+
+        {/* Raíz */}
+        <rect x="402" y="38" width="132" height="38" rx="10" fill="#FFFFFF" stroke="#111827" strokeWidth="1.5" />
+        <text x="468" y="54" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-mono)" }}>
+          x₁ ≤ 35 ?
+        </text>
+        <text x="468" y="69" textAnchor="middle" fontSize="9.5" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>
+          Gini = 0,50 (3A/3B)
+        </text>
+
+        {/* Hoja izq */}
+        <rect x="330" y="118" width="100" height="38" rx="10" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.5" />
+        <text x="380" y="135" textAnchor="middle" fontSize="11" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-sans)" }}>
+          Ámbar (2)
+        </text>
+        <text x="380" y="149" textAnchor="middle" fontSize="9.5" fill="#059669" fontWeight="600" style={{ fontFamily: "var(--font-mono)" }}>
+          Gini = 0
+        </text>
+
+        {/* Nodo nivel 2 */}
+        <rect x="478" y="118" width="116" height="38" rx="10" fill="#FFFFFF" stroke="#2563EB" strokeWidth="1.5" />
+        <text x="536" y="134" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+          x₂ ≤ 4 ?
+        </text>
+        <text x="536" y="149" textAnchor="middle" fontSize="9.5" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>
+          Gini = 0,375 (3A/1B)
+        </text>
+
+        {/* Hoja Azul */}
+        <rect x="434" y="186" width="88" height="36" rx="10" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1.5" />
+        <text x="478" y="202" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1E40AF" style={{ fontFamily: "var(--font-sans)" }}>
+          Azul (3)
+        </text>
+        <text x="478" y="216" textAnchor="middle" fontSize="9.5" fill="#059669" fontWeight="600" style={{ fontFamily: "var(--font-mono)" }}>
+          Gini = 0
+        </text>
+
+        {/* Hoja Ámbar */}
+        <rect x="542" y="186" width="88" height="36" rx="10" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.5" />
+        <text x="586" y="202" textAnchor="middle" fontSize="11" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-sans)" }}>
+          Ámbar (1)
+        </text>
+        <text x="586" y="216" textAnchor="middle" fontSize="9.5" fill="#059669" fontWeight="600" style={{ fontFamily: "var(--font-mono)" }}>
+          Gini = 0
+        </text>
+      </g>
+    </svg>
+  );
+}
+
 const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "espacio-features": EspacioFeaturesDiagram,
   "funciones-perdida": FuncionesPerdidaDiagram,
   "descenso-gradiente": DescensoGradienteDiagram,
   "bias-variance": BiasVarianceDiagram,
   "metricas-evaluacion": MetricasEvaluacionDiagram,
+  "regresion-lineal": RegresionLinealDiagram,
+  "regresion-logistica": RegresionLogisticaDiagram,
+  knn: KnnDiagram,
+  "arboles-decision": ArbolesDecisionDiagram,
 };
 
 export function hasGuideDiagram(diagramId: GuideDiagramId): boolean {
