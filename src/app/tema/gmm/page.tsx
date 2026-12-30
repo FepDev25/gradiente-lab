@@ -100,13 +100,13 @@ export default function GmmLabPage() {
       moduleLabel="No Supervisado"
       title="Gaussian Mixture Models (EM)"
       difficulty="Avanzado"
-      conceptIds={["distribucion-normal", "varianza-desviacion"]}
+      conceptIds={["distribucion-normal", "covarianza-correlacion"]}
       challenges={challenges}
       intuition={
         <p>
           GMM describe los datos como una mezcla de{" "}
           <ConceptTerm id="distribucion-normal">campanas gaussianas</ConceptTerm> con su propia{" "}
-          <ConceptTerm id="varianza-desviacion">covarianza</ConceptTerm>. El algoritmo EM alterna
+          <ConceptTerm id="covarianza-correlacion">covarianza</ConceptTerm>. El algoritmo EM alterna
           entre repartir pertenencias blandas (<em>E-step</em>) y reajustar las elipses
           (<em>M-step</em>). Haz clic en cualquier punto para ver sus probabilidades.
         </p>

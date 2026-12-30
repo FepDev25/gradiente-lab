@@ -149,13 +149,13 @@ export default function LdaQdaLabPage() {
       moduleLabel="Clasificación"
       title="Análisis Discriminante (LDA / QDA)"
       difficulty="Intermedio"
-      conceptIds={["distribucion-normal", "varianza-desviacion", "frontera-decision"]}
+      conceptIds={["distribucion-normal", "covarianza-correlacion", "probabilidad-bayes", "frontera-decision"]}
       challenges={challenges}
       intuition={
         <p>
           LDA y QDA modelan cada clase como una{" "}
           <ConceptTerm id="distribucion-normal">campana gaussiana 2D</ConceptTerm> dibujada aquí
-          con elipses de <ConceptTerm id="varianza-desviacion">covarianza</ConceptTerm>. LDA
+          con elipses de <ConceptTerm id="covarianza-correlacion">covarianza</ConceptTerm>. LDA
           obliga a ambas clases a compartir la misma forma (frontera recta), mientras que QDA deja
           que cada clase tenga la suya para curvar la{" "}
           <ConceptTerm id="frontera-decision">frontera de decisión</ConceptTerm>.

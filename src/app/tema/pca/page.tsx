@@ -125,6 +125,7 @@ export default function PcaLabPage() {
       conceptIds={[
         "vector-espacio",
         "varianza-desviacion",
+        "covarianza-correlacion",
         "normalizacion",
       ]}
       intuition={

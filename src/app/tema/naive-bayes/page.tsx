@@ -153,6 +153,7 @@ export default function NaiveBayesPage() {
       title="Naive Bayes Gaussiano"
       difficulty="Básico"
       conceptIds={[
+        "probabilidad-bayes",
         "distribucion-normal",
         "varianza-desviacion",
         "frontera-decision",

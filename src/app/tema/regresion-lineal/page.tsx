@@ -213,7 +213,13 @@ export default function RegresionLinealLabPage() {
       moduleLabel="Regresión"
       title="Regresión Lineal Simple y Múltiple"
       difficulty="Básico"
-      conceptIds={["funcion-perdida", "parametro-hiperparametro", "gradiente"]}
+      conceptIds={[
+        "funcion-perdida",
+        "producto-punto",
+        "rmse-r2",
+        "parametro-hiperparametro",
+        "gradiente",
+      ]}
       challenges={challenges}
       intuition={
         <p>

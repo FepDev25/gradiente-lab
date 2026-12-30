@@ -129,6 +129,8 @@ export default function RegresionLogisticaPage() {
       difficulty="Básico"
       conceptIds={[
         "frontera-decision",
+        "sigmoide-softmax",
+        "entropia-cruzada",
         "funcion-perdida",
         "regularizacion",
         "roc-auc",
@@ -138,7 +140,7 @@ export default function RegresionLogisticaPage() {
         <p>
           Pese a su nombre, la <strong>Regresión Logística</strong> es un clasificador:
           calcula una suma ponderada <em>z</em> y la comprime mediante la función{" "}
-          <em>sigmoide</em> entre 0 y 1 para estimar la probabilidad de Clase B. Cambia
+          <ConceptTerm id="sigmoide-softmax">sigmoide</ConceptTerm> entre 0 y 1 para estimar la probabilidad de Clase B. Cambia
           el umbral τ para desplazar la{" "}
           <ConceptTerm id="frontera-decision">frontera de decisión</ConceptTerm> o añade
           términos cuadráticos para resolver datos curvos como Círculos y XOR.

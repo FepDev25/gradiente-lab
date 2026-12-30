@@ -121,7 +121,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Básico",
     status: "disponible",
     prerequisites: ["espacio-features"],
-    conceptIds: ["funcion-perdida", "outlier"],
+    conceptIds: ["funcion-perdida", "entropia-cruzada", "outlier"],
   },
   {
     id: "descenso-gradiente",
@@ -145,7 +145,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Básico",
     status: "disponible",
     prerequisites: ["funciones-perdida"],
-    conceptIds: ["overfitting-underfitting", "sesgo-varianza", "train-val-test"],
+    conceptIds: ["overfitting-underfitting", "sesgo-varianza", "train-val-test", "validacion-cruzada"],
   },
   {
     id: "metricas-evaluacion",
@@ -171,7 +171,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Básico",
     status: "disponible",
     prerequisites: ["descenso-gradiente"],
-    conceptIds: ["funcion-perdida", "parametro-hiperparametro", "gradiente"],
+    conceptIds: ["funcion-perdida", "producto-punto", "rmse-r2", "parametro-hiperparametro", "gradiente"],
   },
   {
     id: "regresion-polinomica",
@@ -183,7 +183,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Básico",
     status: "disponible",
     prerequisites: ["regresion-lineal"],
-    conceptIds: ["overfitting-underfitting", "sesgo-varianza", "train-val-test"],
+    conceptIds: ["overfitting-underfitting", "sesgo-varianza", "train-val-test", "validacion-cruzada"],
   },
   {
     id: "regularizacion-ridge-lasso",
@@ -233,7 +233,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Básico",
     status: "disponible",
     prerequisites: ["descenso-gradiente"],
-    conceptIds: ["frontera-decision", "funcion-perdida", "roc-auc"],
+    conceptIds: ["frontera-decision", "sigmoide-softmax", "entropia-cruzada", "funcion-perdida", "roc-auc"],
   },
   {
     id: "knn",
@@ -263,7 +263,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Básico",
     status: "disponible",
     prerequisites: ["espacio-features"],
-    conceptIds: ["distribucion-normal", "varianza-desviacion", "frontera-decision"],
+    conceptIds: ["probabilidad-bayes", "distribucion-normal", "varianza-desviacion", "frontera-decision"],
   },
   {
     id: "svm",
@@ -299,7 +299,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Intermedio",
     status: "disponible",
     prerequisites: ["naive-bayes"],
-    conceptIds: ["distribucion-normal", "varianza-desviacion", "frontera-decision"],
+    conceptIds: ["distribucion-normal", "covarianza-correlacion", "probabilidad-bayes", "frontera-decision"],
   },
 
   // Módulo 4: Ensembles (5 temas)
@@ -375,7 +375,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Básico",
     status: "disponible",
     prerequisites: ["espacio-features"],
-    conceptIds: ["distancia-euclidiana", "normalizacion", "parametro-hiperparametro"],
+    conceptIds: ["distancia-euclidiana", "normalizacion", "inercia-silueta", "parametro-hiperparametro"],
   },
   {
     id: "dbscan",
@@ -399,7 +399,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Intermedio",
     status: "disponible",
     prerequisites: ["kmeans"],
-    conceptIds: ["distancia-euclidiana", "distancia-manhattan"],
+    conceptIds: ["distancia-euclidiana", "distancia-manhattan", "inercia-silueta"],
   },
   {
     id: "gmm",
@@ -411,7 +411,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Avanzado",
     status: "disponible",
     prerequisites: ["kmeans", "naive-bayes"],
-    conceptIds: ["distribucion-normal", "varianza-desviacion"],
+    conceptIds: ["distribucion-normal", "covarianza-correlacion"],
   },
   {
     id: "pca",
@@ -423,7 +423,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Intermedio",
     status: "disponible",
     prerequisites: ["espacio-features"],
-    conceptIds: ["vector-espacio", "varianza-desviacion", "normalizacion"],
+    conceptIds: ["vector-espacio", "varianza-desviacion", "covarianza-correlacion", "normalizacion"],
   },
   {
     id: "tsne-umap",
@@ -449,7 +449,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Básico",
     status: "disponible",
     prerequisites: ["regresion-logistica"],
-    conceptIds: ["vector-espacio", "frontera-decision", "learning-rate"],
+    conceptIds: ["vector-espacio", "producto-punto", "frontera-decision", "learning-rate"],
   },
   {
     id: "funciones-activacion",
@@ -535,7 +535,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Avanzado",
     status: "disponible",
     prerequisites: ["embeddings", "backpropagation"],
-    conceptIds: ["similitud-coseno", "vector-espacio", "gradiente"],
+    conceptIds: ["similitud-coseno", "producto-punto", "vector-espacio", "gradiente"],
   },
 
   // Módulo 8: Refuerzo y Series Temporales (3 temas)

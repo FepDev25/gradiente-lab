@@ -368,6 +368,7 @@ export default function KmeansLabPage() {
       conceptIds={[
         "distancia-euclidiana",
         "normalizacion",
+        "inercia-silueta",
         "parametro-hiperparametro",
         "minimo-local-global",
       ]}
