@@ -7,7 +7,9 @@ import {
   ArrowRight,
   BookOpen,
   Briefcase,
+  CheckCircle2,
   ChevronDown,
+  Circle,
   Lightbulb,
   Swords,
 } from "lucide-react";
@@ -16,7 +18,9 @@ import { ConceptChip } from "@/components/concepts/ConceptChip";
 import { TheoryGuideModal } from "@/components/lab/TheoryGuideModal";
 import type { DifficultyLevel } from "@/data/curriculum";
 import { getGuideBySlug } from "@/data/guides";
+import { getNextTopicRecommendation } from "@/data/learning-paths";
 import { getCasesForTopic, isVersusClassifier } from "@/lib/curriculum-links";
+import { useHasHydrated, useProgressStore } from "@/store/useProgressStore";
 
 export interface GuidedChallenge {
   id: string;
@@ -57,6 +61,22 @@ export function LabLayout({
   const guide = resolvedGuideSlug ? getGuideBySlug(resolvedGuideSlug) : undefined;
   const relatedCases = resolvedGuideSlug ? getCasesForTopic(resolvedGuideSlug) : [];
   const isVersus = resolvedGuideSlug ? isVersusClassifier(resolvedGuideSlug) : false;
+
+  const hydrated = useHasHydrated();
+  const completedSlugs = useProgressStore((state) => state.completedSlugs);
+  const activePathId = useProgressStore((state) => state.activePathId);
+  const toggleCompleted = useProgressStore((state) => state.toggleCompleted);
+
+  const isCompleted =
+    hydrated && resolvedGuideSlug
+      ? completedSlugs.includes(resolvedGuideSlug)
+      : false;
+  const recommendation = resolvedGuideSlug
+    ? getNextTopicRecommendation(
+        resolvedGuideSlug,
+        hydrated ? activePathId : null
+      )
+    : null;
 
   const [activeChallengeId, setActiveChallengeId] = useState<string | null>(null);
   const [hoodOpen, setHoodOpen] = useState(false);
@@ -291,6 +311,89 @@ export function LabLayout({
               <span>Comparar en Modo Versus →</span>
             </Link>
           )}
+        </section>
+      )}
+
+      {/* Progreso local + siguiente tema recomendado */}
+      {resolvedGuideSlug && (
+        <section className="grid grid-cols-1 gap-4 border-t border-line pt-6 md:grid-cols-2">
+          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center">
+            <div className="space-y-1">
+              <p className="text-sm font-semibold text-ink">
+                {isCompleted ? "Tema comprendido" : "¿Dominas este laboratorio?"}
+              </p>
+              <p className="text-xs text-ink-secondary">
+                {recommendation?.path
+                  ? `Paso ${recommendation.stepIndex} de ${recommendation.totalSteps} · Ruta: ${recommendation.path.title}`
+                  : "Se guarda localmente en este navegador."}
+              </p>
+            </div>
+            <button
+              type="button"
+              aria-pressed={isCompleted}
+              onClick={() => toggleCompleted(resolvedGuideSlug)}
+              className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-ok ${
+                isCompleted
+                  ? "border-data-ok bg-data-ok/10 text-data-ok hover:bg-data-ok/15"
+                  : "border-line-strong bg-canvas text-ink hover:border-data-ok/50 hover:text-data-ok"
+              }`}
+            >
+              {isCompleted ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <Circle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span>
+                {isCompleted ? "Comprendido" : "Marcar como comprendido"}
+              </span>
+            </button>
+          </div>
+
+          {recommendation?.nextTopic ? (
+            <Link
+              href={`/tema/${recommendation.nextTopic.slug}`}
+              className="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-data-a/50 hover:bg-data-a/5"
+            >
+              <div className="min-w-0 space-y-1">
+                <p className="text-xs font-medium text-data-a">
+                  {recommendation.path
+                    ? `Siguiente en tu ruta (${recommendation.stepIndex + 1}/${recommendation.totalSteps})`
+                    : "Siguiente tema recomendado"}
+                </p>
+                <p className="truncate font-editorial text-xl font-semibold text-ink group-hover:text-data-a transition-colors">
+                  {recommendation.nextTopic.title}
+                </p>
+              </div>
+              <ArrowRight
+                className="h-5 w-5 shrink-0 text-ink-muted group-hover:text-data-a transition-colors"
+                aria-hidden="true"
+              />
+            </Link>
+          ) : recommendation?.isLastInPath ? (
+            <Link
+              href={
+                relatedCases[0]
+                  ? `/casos/${relatedCases[0].slug}`
+                  : "/#mapa"
+              }
+              className="group flex items-center justify-between gap-4 rounded-2xl border border-data-ok/40 bg-data-ok/5 p-5 transition-colors hover:bg-data-ok/10"
+            >
+              <div className="min-w-0 space-y-1">
+                <p className="text-xs font-medium text-data-ok">
+                  Último tema de tu ruta
+                </p>
+                <p className="truncate font-editorial text-xl font-semibold text-ink">
+                  {relatedCases[0]
+                    ? `Aplicar en caso real: ${relatedCases[0].shortTitle}`
+                    : "Explorar otra ruta en Laboratorios"}
+                </p>
+              </div>
+              <ArrowRight
+                className="h-5 w-5 shrink-0 text-data-ok"
+                aria-hidden="true"
+              />
+            </Link>
+          ) : null}
         </section>
       )}
 
