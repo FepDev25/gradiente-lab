@@ -1,3 +1,5 @@
+import { CONCEPT_DEEP_DIVES } from "./concepts-deep-dive";
+
 export type ConceptFamilyId =
   | "datos-geometria"
   | "calculo-optimizacion"
@@ -24,6 +26,19 @@ export interface ConceptFamilyDefinition {
   description: string;
 }
 
+export interface WorkedExampleStep {
+  label: string;
+  latex?: string;
+  explanation: string;
+}
+
+export interface WorkedExample {
+  title: string;
+  setup: string;
+  steps: WorkedExampleStep[];
+  result: string;
+}
+
 export interface ConceptDefinition {
   id: string;
   term: string;
@@ -35,6 +50,11 @@ export interface ConceptDefinition {
   example?: string;
   relatedAlgorithms: string[];
   widgetId?: ConceptWidgetId;
+  deepDive?: string[];
+  workedExample?: WorkedExample;
+  commonMistakes?: string[];
+  visualTakeaway?: string;
+  prerequisites?: string[];
 }
 
 export const CONCEPT_FAMILIES: ConceptFamilyDefinition[] = [
@@ -75,7 +95,7 @@ export const CONCEPT_FAMILIES: ConceptFamilyDefinition[] = [
   },
 ];
 
-export const CONCEPTS: ConceptDefinition[] = [
+const BASE_CONCEPTS: ConceptDefinition[] = [
   // 1. Datos y Geometría (7)
   {
     id: "dato-feature",
@@ -384,6 +404,11 @@ export const CONCEPTS: ConceptDefinition[] = [
     relatedAlgorithms: ["metricas-evaluacion", "regresion-logistica", "svm"],
   },
 ];
+
+export const CONCEPTS: ConceptDefinition[] = BASE_CONCEPTS.map((c) => ({
+  ...c,
+  ...CONCEPT_DEEP_DIVES[c.id],
+}));
 
 export function getConceptById(id: string): ConceptDefinition | undefined {
   return CONCEPTS.find((c) => c.id === id);
