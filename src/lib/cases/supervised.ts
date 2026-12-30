@@ -374,30 +374,63 @@ const FRAUD_DATASET: FraudRow[] = (() => {
   const rng = createRng(4202);
   const rows: FraudRow[] = [];
   for (let i = 0; i < 500; i++) {
-    // ~3% fraude real determinista
+    // ~3% fraude real determinista con casos fronterizos realistas
     const isFraud: 0 | 1 = i < 15 ? 1 : 0;
     if (isFraud === 1) {
-      const amount = Math.round(Math.exp(randRange(rng, Math.log(280), Math.log(2400))));
-      const hour = Math.floor(randRange(rng, 0, 6)) % 24;
-      const distanceKm = Math.round(
-        Math.exp(randRange(rng, Math.log(120), Math.log(1200)))
+      const stealth = i >= 10;
+      const amount = Math.round(
+        Math.exp(
+          randRange(
+            rng,
+            Math.log(stealth ? 130 : 280),
+            Math.log(stealth ? 520 : 2400)
+          )
+        )
       );
-      const isIntl = rng() < 0.72 ? 1 : 0;
+      const hour = stealth
+        ? Math.floor(randRange(rng, 10, 22)) % 24
+        : Math.floor(randRange(rng, 0, 6)) % 24;
+      const distanceKm = Math.round(
+        Math.exp(
+          randRange(
+            rng,
+            Math.log(stealth ? 25 : 140),
+            Math.log(stealth ? 190 : 1200)
+          )
+        )
+      );
+      const isIntl = rng() < (stealth ? 0.35 : 0.72) ? 1 : 0;
       rows.push({ amount, hour, distanceKm, isIntl, isFraud: 1 });
     } else {
+      const traveler = i >= 458;
       const amount = Math.max(
         5,
-        Math.round(Math.exp(randRange(rng, Math.log(10), Math.log(290))))
+        Math.round(
+          Math.exp(
+            randRange(
+              rng,
+              Math.log(traveler ? 160 : 10),
+              Math.log(traveler ? 780 : 260)
+            )
+          )
+        )
       );
-      const hour = Math.min(
-        23,
-        Math.max(0, Math.round(randNormal(rng, 14.5, 4.2)))
-      );
+      const hour = traveler
+        ? Math.floor(randRange(rng, 0, 24)) % 24
+        : Math.min(23, Math.max(0, Math.round(randNormal(rng, 14.5, 4.2))));
       const distanceKm = Math.max(
         0,
-        Math.round(Math.exp(randRange(rng, Math.log(1), Math.log(65))))
+        Math.round(
+          Math.exp(
+            randRange(
+              rng,
+              Math.log(traveler ? 75 : 1),
+              Math.log(traveler ? 520 : 65)
+            )
+          )
+        )
       );
-      const isIntl = rng() < 0.08 ? 1 : 0;
+      const isIntl = rng() < (traveler ? 0.55 : 0.06) ? 1 : 0;
       rows.push({ amount, hour, distanceKm, isIntl, isFraud: 0 });
     }
   }
