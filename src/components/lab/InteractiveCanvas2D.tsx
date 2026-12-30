@@ -29,6 +29,7 @@ interface InteractiveCanvas2DProps {
   /** Dependency key that triggers heatmap recomputation */
   heatmapKey: string | number;
   className?: string;
+  panoramic?: boolean;
 }
 
 const CANVAS_BG = { r: 247, g: 248, b: 250 }; // #F7F8FA
@@ -46,10 +47,12 @@ export function InteractiveCanvas2D({
   gridResolution = 68,
   heatmapKey,
   className = "",
+  panoramic = false,
 }: InteractiveCanvas2DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const offscreenRef = useRef<HTMLCanvasElement | null>(null);
+  const boundary = useRef<Path2D | null>(null);
 
   // Compute decision heatmap onto offscreen canvas only when model/data changes
   useEffect(() => {
@@ -66,6 +69,8 @@ export function InteractiveCanvas2D({
 
     const img = octx.createImageData(gridResolution, gridResolution);
     const data = img.data;
+    const classes = new Uint8Array(gridResolution ** 2);
+    boundary.current = null;
 
     if (points.length === 0) {
       for (let i = 0; i < data.length; i += 4) {
@@ -83,22 +88,16 @@ export function InteractiveCanvas2D({
       for (let gx = 0; gx < gridResolution; gx++) {
         const x = (gx + 0.5) / gridResolution * 2 - 1;
         const p1 = predictProb1(x, y);
+        classes[gy * gridResolution + gx] = Number(p1 >= 0.5);
         const distFromBoundary = Math.abs(p1 - 0.5);
         const target = p1 >= 0.5 ? COLOR_B : COLOR_A;
         // Soft tint strongest away from boundary, fading cleanly toward crisp neutral near 0.5
-        const strength = Math.min(0.28, 0.08 + distFromBoundary * 0.42);
+        const strength = panoramic ? 0.13 : Math.min(0.22, 0.05 + distFromBoundary * 0.34);
         const idx = (gy * gridResolution + gx) * 4;
 
-        let r = CANVAS_BG.r + (target.r - CANVAS_BG.r) * strength;
-        let g = CANVAS_BG.g + (target.g - CANVAS_BG.g) * strength;
-        let b = CANVAS_BG.b + (target.b - CANVAS_BG.b) * strength;
-
-        // Subtle boundary contour line near p = 0.5
-        if (distFromBoundary < 0.032) {
-          r = r * 0.72 + 17 * 0.28;
-          g = g * 0.72 + 24 * 0.28;
-          b = b * 0.72 + 39 * 0.28;
-        }
+        const r = CANVAS_BG.r + (target.r - CANVAS_BG.r) * strength;
+        const g = CANVAS_BG.g + (target.g - CANVAS_BG.g) * strength;
+        const b = CANVAS_BG.b + (target.b - CANVAS_BG.b) * strength;
 
         data[idx] = Math.round(r);
         data[idx + 1] = Math.round(g);
@@ -107,22 +106,41 @@ export function InteractiveCanvas2D({
       }
     }
     octx.putImageData(img, 0, 0);
+    // Connect midpoints where the predicted class changes between grid samples.
+    const contour = new Path2D();
+    const n = gridResolution;
+    for (let y = 1; y < n; y++) {
+      for (let x = 1; x < n; x++) {
+        const i = y * n + x;
+        const a = classes[i-n-1], b = classes[i-n], c = classes[i], d = classes[i-1];
+        if (a === b && b === c && c === d) continue;
+        const edges = [];
+        if (a !== b) edges.push([x, y-.5]);
+        if (b !== c) edges.push([x+.5, y]);
+        if (c !== d) edges.push([x, y+.5]);
+        if (d !== a) edges.push([x-.5, y]);
+        for (let j = 0; j < edges.length; j += 2) {
+          contour.moveTo(edges[j][0], edges[j][1]);
+          contour.lineTo(edges[j+1][0], edges[j+1][1]);
+        }
+      }
+    }
+    boundary.current = contour;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [heatmapKey, gridResolution, points.length]);
+  }, [heatmapKey, gridResolution, points.length, panoramic]);
 
   const paint = useCallback(() => {
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
 
-    const size = Math.max(220, Math.floor(container.clientWidth));
+    const size = container.clientWidth;
+    const height = container.clientHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    if (canvas.width !== size * dpr || canvas.height !== size * dpr) {
+    if (canvas.width !== size * dpr || canvas.height !== height * dpr) {
       canvas.width = size * dpr;
-      canvas.height = size * dpr;
-      canvas.style.width = `${size}px`;
-      canvas.style.height = `${size}px`;
+      canvas.height = height * dpr;
     }
 
     const ctx = canvas.getContext("2d");
@@ -130,6 +148,7 @@ export function InteractiveCanvas2D({
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, size, size);
+    ctx.translate(0, (height-size)/2);
 
     // Draw cached heatmap with smooth interpolation
     if (offscreenRef.current) {
@@ -148,8 +167,9 @@ export function InteractiveCanvas2D({
     // Subtle technical grid
     ctx.strokeStyle = "rgba(17, 24, 39, 0.06)";
     ctx.lineWidth = 1;
-    for (let i = 1; i < 8; i++) {
-      const pos = (i / 8) * size;
+    const divisions = panoramic ? 20 : 10;
+    for (let i = 1; i < divisions; i++) {
+      const pos = (i / divisions) * size;
       ctx.beginPath();
       ctx.moveTo(pos, 0);
       ctx.lineTo(pos, size);
@@ -171,6 +191,16 @@ export function InteractiveCanvas2D({
     ctx.lineTo(size, size / 2);
     ctx.stroke();
 
+    if (boundary.current) {
+      ctx.save();
+      ctx.scale(size/gridResolution, size/gridResolution);
+      ctx.lineCap = "round";
+      ctx.lineWidth = 1.6 * gridResolution / size;
+      ctx.strokeStyle = "#526482";
+      ctx.stroke(boundary.current);
+      ctx.restore();
+    }
+
     // Custom overlay (drawn beneath points for crisp legibility)
     if (probe && drawOverlay) {
       drawOverlay(ctx, toPx, size, probe);
@@ -180,7 +210,7 @@ export function InteractiveCanvas2D({
     for (const p of points) {
       const pos = toPx(p.x, p.y);
       ctx.beginPath();
-      ctx.arc(pos.x, pos.y, 5.2, 0, Math.PI * 2);
+      ctx.arc(pos.x, pos.y, panoramic ? Math.max(4, size/93) : 5.2, 0, Math.PI * 2);
       ctx.fillStyle = p.label === 1 ? "#D97706" : "#2563EB";
       ctx.fill();
       ctx.lineWidth = 1.6;
@@ -217,7 +247,7 @@ export function InteractiveCanvas2D({
       ctx.fillStyle = "#FFFFFF";
       ctx.fill();
     }
-  }, [points, probe, drawOverlay, predictProb1]);
+  }, [points, probe, drawOverlay, predictProb1, panoramic, gridResolution]);
 
   useEffect(() => {
     paint();
@@ -236,7 +266,7 @@ export function InteractiveCanvas2D({
     if (!canvas) return null;
     const rect = canvas.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = 1 - ((e.clientY - rect.top) / rect.height) * 2;
+    const ny = (rect.height - 2 * (e.clientY - rect.top)) / rect.width;
     return {
       x: Math.max(-0.98, Math.min(0.98, nx)),
       y: Math.max(-0.98, Math.min(0.98, ny)),
@@ -266,13 +296,13 @@ export function InteractiveCanvas2D({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full aspect-square overflow-hidden rounded-xl border border-line bg-canvas ${className}`}
+      className={`relative w-full ${panoramic ? "aspect-[2/1]" : "aspect-square"} overflow-hidden rounded-xl border border-line bg-canvas ${className}`}
     >
       <canvas
         ref={canvasRef}
         onPointerMove={handlePointerMove}
         onClick={handleClick}
-        className={`block h-full w-full touch-none ${
+        className={`absolute inset-0 block h-full w-full touch-pan-y ${
           mode === "probe" ? "cursor-crosshair" : "cursor-cell"
         }`}
         aria-label="Lienzo interactivo de frontera de decisión 2D"

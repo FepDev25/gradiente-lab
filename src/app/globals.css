@@ -30,6 +30,10 @@
 }
 
 @theme inline {
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.5;
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
   --color-subtle: var(--bg-subtle);
@@ -57,9 +61,20 @@ body {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
   font-family: var(--font-sans);
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+button:enabled, select { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--data-a); outline-offset: 3px; }
+
+.intro {
+  background: linear-gradient(100deg, white 8%, transparent 88%),
+    radial-gradient(#ccd5e4 0.9px, transparent 1px) 0 0 / 18px 18px, #f6f9ff;
+}
+
+.demo {
+  box-shadow: 0 16px 44px -16px #1b365d30, 0 2px 6px #1b365d09;
 }
 
 .font-editorial {
