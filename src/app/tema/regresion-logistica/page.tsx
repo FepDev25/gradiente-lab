@@ -51,7 +51,6 @@ export default function RegresionLogisticaPage() {
   // Shift probability around threshold so the boundary contour visually moves with τ
   const predictShiftedProb = useCallback(
     (x: number, y: number) => {
-      const p = model.predictProb1(x, y);
       const tLogit = Math.log(threshold / (1 - threshold));
       const z = model.predictLogit(x, y) - tLogit;
       return 1 / (1 + Math.exp(-Math.max(-20, Math.min(20, z))));

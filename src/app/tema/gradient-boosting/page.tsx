@@ -211,9 +211,25 @@ export default function GradientBoostingPage() {
                 </button>
               ))}
             </div>
-            <span className="font-mono-tabular text-[11px] text-ink-muted">
-              Árbol {currentStage} / {model.trees.length}
-            </span>
+            <div className="flex items-center gap-2">
+              {datasetId !== "custom" && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSeed((s) => s + 13);
+                    setCustomPoints([]);
+                  }}
+                  title="Generar nueva muestra"
+                  className="inline-flex items-center gap-1 rounded-lg border border-line bg-canvas px-2 py-1 text-[11px] text-ink-secondary hover:text-ink"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  <span>Datos</span>
+                </button>
+              )}
+              <span className="font-mono-tabular text-[11px] text-ink-muted">
+                Árbol {currentStage} / {model.trees.length}
+              </span>
+            </div>
           </div>
 
           <InteractiveCanvas2D
