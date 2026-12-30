@@ -509,7 +509,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Sigue cómo las compuertas retienen u olvidan contexto paso a paso en una secuencia.",
     difficulty: "Avanzado",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["backpropagation"],
     conceptIds: ["gradiente", "vector-espacio"],
   },
@@ -521,7 +521,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Explora relaciones semánticas y mide cercanía angular mediante similitud coseno.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["pca"],
     conceptIds: ["vector-espacio", "similitud-coseno"],
   },
@@ -547,7 +547,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Equilibra exploración y explotación con estrategias ε-greedy y UCB en tiempo real.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["espacio-features"],
     conceptIds: ["parametro-hiperparametro", "distribucion-normal"],
   },
@@ -571,7 +571,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Descompón tendencia, estacionalidad y residuo, y compara suavizado exponencial frente a ARIMA.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["regresion-lineal"],
     conceptIds: ["varianza-desviacion", "funcion-perdida", "train-val-test"],
   },

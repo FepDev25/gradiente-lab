@@ -2,7 +2,7 @@
 
 > **Estado inicial:** 16 / 38 laboratorios disponibles · 22 pendientes  
 > **Estado objetivo:** 38 / 38 laboratorios disponibles (8 módulos completos)  
-> **Avance actual:** Fase 5 completada (34 / 38 disponibles · Módulos 1 al 6 completos)
+> **Avance actual:** Fase 6 y cierre final completados (**38 / 38 disponibles — 100 % completado**)
 
 ---
 
@@ -62,16 +62,16 @@
 - [x] `funciones-activacion` — Funciones de Activación (ReLU, Sigmoid, Tanh, Leaky ReLU, GELU y sus derivadas).
 - [x] `backpropagation` — Backpropagation y Regularización (paso forward/backward con gradientes por peso, Dropout y L2).
 
-### Fase 6 — Deep Learning Secuencial/Semántico, Refuerzo y Series Temporales *(Módulos 7 y 8: 4 labs → 4/4 y 3/3)*
+### Fase 6 — Deep Learning Secuencial/Semántico, Refuerzo y Series Temporales *(Módulos 7: 4/4 y 8: 3/3 — completada)*
 **Motores:** ampliación de `src/lib/ml/deep.ts`, `src/lib/ml/rl.ts` y nuevo `src/lib/ml/timeseries.ts`
-- [ ] `rnn-lstm` — RNN y LSTM (memoria secuencial y compuertas Forget / Input / Output en estado de celda).
-- [ ] `embeddings` — Embeddings Vectoriales (espacio semántico, analogías y similitud coseno).
-- [ ] `bandits` — Multi-Armed Bandits ($\varepsilon$-greedy, UCB1, Thompson Sampling y regret acumulado).
-- [ ] `series-temporales` — Series Temporales y ARIMA (descomposición y pronóstico con suavizado exponencial vs. ARIMA).
+- [x] `rnn-lstm` — RNN y LSTM (memoria secuencial y compuertas Forget / Input / Output en estado de celda).
+- [x] `embeddings` — Embeddings Vectoriales (espacio semántico, analogías y similitud coseno).
+- [x] `bandits` — Multi-Armed Bandits ($\varepsilon$-greedy, UCB1, Thompson Sampling y regret acumulado).
+- [x] `series-temporales` — Series Temporales y ARIMA (descomposición y pronóstico con suavizado exponencial vs. ARIMA).
 
 ---
 
 ## Cierre Final
-- [ ] Actualizar `AGENTS.md` (estado 38/38 y nuevos motores en `src/lib/ml/`).
-- [ ] Verificar `src/app/sitemap.ts` y generación estática completa.
-- [ ] Ejecutar verificación final `npx tsc --noEmit && npm run lint && npm run build`.
+- [x] Actualizar `AGENTS.md` (estado 38/38 y nuevos motores en `src/lib/ml/`).
+- [x] Verificar `src/app/sitemap.ts` y generación estática completa.
+- [x] Ejecutar verificación final `npx tsc --noEmit && npm run lint && npm run build`.

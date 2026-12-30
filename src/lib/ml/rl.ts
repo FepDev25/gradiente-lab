@@ -195,3 +195,173 @@ export function runQEpisode(
     path,
   };
 }
+
+// ============================================================================
+// MULTI-ARMED BANDITS (ε-greedy, UCB1, Thompson Sampling)
+// ============================================================================
+
+export type BanditStrategy = "epsilon-greedy" | "ucb1" | "thompson";
+export type BanditScenarioId = "claro" | "parejo" | "trampa";
+
+export const BANDIT_SCENARIOS: Array<{
+  id: BanditScenarioId;
+  label: string;
+  description: string;
+  trueMeans: number[];
+}> = [
+  {
+    id: "claro",
+    label: "Ganador claro",
+    description: "El brazo 3 paga claramente más que el resto (0.80).",
+    trueMeans: [0.22, 0.45, 0.8, 0.35],
+  },
+  {
+    id: "parejo",
+    label: "Brazos parejos",
+    description: "Las probabilidades están cerca y cuesta más distinguir el óptimo.",
+    trueMeans: [0.52, 0.62, 0.48, 0.55],
+  },
+  {
+    id: "trampa",
+    label: "Trampa inicial",
+    description: "Un brazo mediocre puede tener suerte al inicio y engañar a ε = 0.",
+    trueMeans: [0.55, 0.25, 0.82, 0.3],
+  },
+];
+
+export interface BanditArmStats {
+  arm: number;
+  trueMean: number;
+  pulls: number;
+  estimatedMean: number;
+  totalReward: number;
+  ucbBonus: number;
+}
+
+export interface BanditSimResult {
+  strategy: BanditStrategy;
+  arms: BanditArmStats[];
+  totalReward: number;
+  totalRegret: number;
+  optimalRate: number;
+  regretCurve: number[];
+  avgRewardCurve: number[];
+}
+
+function createBanditRng(seed: number) {
+  let t = seed >>> 0;
+  return () => {
+    t += 0x6d2b79f5;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function sampleNormal(rng: () => number): number {
+  const u1 = Math.max(1e-7, rng());
+  const u2 = rng();
+  return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+}
+
+// Beta approximation via normal/Wilson-like sampling for lightweight deterministic Thompson
+function sampleBetaApprox(alpha: number, beta: number, rng: () => number): number {
+  const mean = alpha / (alpha + beta);
+  const variance = (alpha * beta) / ((alpha + beta) ** 2 * (alpha + beta + 1));
+  return Math.max(0.001, Math.min(0.999, mean + sampleNormal(rng) * Math.sqrt(variance)));
+}
+
+export function runBanditSimulation(options: {
+  trueMeans: number[];
+  strategy: BanditStrategy;
+  epsilon: number;
+  ucbC: number;
+  steps: number;
+  seed?: number;
+}): BanditSimResult {
+  const { trueMeans, strategy, epsilon, ucbC, steps } = options;
+  const k = trueMeans.length;
+  const bestMean = Math.max(...trueMeans);
+  const bestArm = trueMeans.indexOf(bestMean);
+  const rng = createBanditRng(options.seed ?? 101);
+
+  const pulls = Array(k).fill(0);
+  const rewards = Array(k).fill(0);
+  let totalReward = 0;
+  let totalRegret = 0;
+  let optimalPulls = 0;
+  const regretCurve: number[] = [];
+  const avgRewardCurve: number[] = [];
+
+  for (let t = 1; t <= steps; t++) {
+    let chosen = 0;
+
+    if (strategy === "epsilon-greedy") {
+      if (t === 1) chosen = 0;
+      else if (rng() < epsilon) chosen = Math.floor(rng() * k);
+      else {
+        let bestVal = -Infinity;
+        for (let a = 0; a < k; a++) {
+          const est = pulls[a] > 0 ? rewards[a] / pulls[a] : 0;
+          if (est > bestVal) {
+            bestVal = est;
+            chosen = a;
+          }
+        }
+      }
+    } else if (strategy === "ucb1") {
+      const unpulled = pulls.findIndex((p) => p === 0);
+      if (unpulled >= 0) chosen = unpulled;
+      else {
+        let bestVal = -Infinity;
+        for (let a = 0; a < k; a++) {
+          const est = rewards[a] / pulls[a];
+          const bonus = ucbC * Math.sqrt((2 * Math.log(t)) / pulls[a]);
+          if (est + bonus > bestVal) {
+            bestVal = est + bonus;
+            chosen = a;
+          }
+        }
+      }
+    } else {
+      let bestSample = -Infinity;
+      for (let a = 0; a < k; a++) {
+        const s = sampleBetaApprox(rewards[a] + 1, pulls[a] - rewards[a] + 1, rng);
+        if (s > bestSample) {
+          bestSample = s;
+          chosen = a;
+        }
+      }
+    }
+
+    const r = rng() < trueMeans[chosen] ? 1 : 0;
+    pulls[chosen]++;
+    rewards[chosen] += r;
+    totalReward += r;
+    totalRegret += bestMean - trueMeans[chosen];
+    if (chosen === bestArm) optimalPulls++;
+
+    regretCurve.push(totalRegret);
+    avgRewardCurve.push(totalReward / t);
+  }
+
+  const arms: BanditArmStats[] = trueMeans.map((tm, arm) => ({
+    arm,
+    trueMean: tm,
+    pulls: pulls[arm],
+    estimatedMean: pulls[arm] > 0 ? rewards[arm] / pulls[arm] : 0,
+    totalReward: rewards[arm],
+    ucbBonus:
+      pulls[arm] > 0 ? ucbC * Math.sqrt((2 * Math.log(Math.max(2, steps))) / pulls[arm]) : 1,
+  }));
+
+  return {
+    strategy,
+    arms,
+    totalReward,
+    totalRegret,
+    optimalRate: optimalPulls / Math.max(1, steps),
+    regretCurve,
+    avgRewardCurve,
+  };
+}

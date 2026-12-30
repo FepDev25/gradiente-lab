@@ -392,3 +392,215 @@ export function computeSelfAttention(
   const avg = h0.map((row, i) => row.map((v, j) => 0.5 * (v + h1[i][j])));
   return { sentence, matrix: avg };
 }
+
+// ============================================================================
+// RNN VS. LSTM (Memoria secuencial y compuertas)
+// ============================================================================
+
+export type SequencePresetId = "memoria-larga" | "sentimiento" | "cambio-tema";
+
+export interface SequencePreset {
+  id: SequencePresetId;
+  label: string;
+  description: string;
+  tokens: string[];
+  keyTokenIdx: number;
+  signals: number[];
+  forgetHints: number[];
+}
+
+export const SEQUENCE_PRESETS: SequencePreset[] = [
+  {
+    id: "memoria-larga",
+    label: "Memoria larga",
+    description:
+      "El dato clave aparece al principio («Madrid») y se necesita al final para elegir el artículo correcto.",
+    tokens: ["Madrid", "tiene", "museos", "parques", "y", "plazas", "que", "son", "muy", "visitados"],
+    keyTokenIdx: 0,
+    signals: [1.0, 0.05, 0.05, 0.05, 0.02, 0.05, 0.02, 0.02, 0.05, 0.08],
+    forgetHints: [0.0, 0.4, 0.45, 0.45, 0.5, 0.45, 0.5, 0.5, 0.45, 0.4],
+  },
+  {
+    id: "sentimiento",
+    label: "Negación",
+    description:
+      "Una palabra de negación («no») temprana invierte el significado de toda la reseña final.",
+    tokens: ["La", "película", "no", "fue", "aburrida", "en", "ningún", "momento", "sino", "excelente"],
+    keyTokenIdx: 2,
+    signals: [0.05, 0.1, 1.0, 0.05, -0.4, 0.02, 0.25, 0.05, 0.1, 0.65],
+    forgetHints: [0.0, 0.0, 0.0, 0.4, 0.45, 0.5, 0.5, 0.5, 0.2, 0.3],
+  },
+  {
+    id: "cambio-tema",
+    label: "Cambio de tema",
+    description:
+      "La conjunción «pero» indica que la celda LSTM debe olvidar parcialmente el contexto previo.",
+    tokens: ["El", "hotel", "era", "muy", "viejo", "pero", "el", "servicio", "fue", "impecable"],
+    keyTokenIdx: 5,
+    signals: [0.05, 0.2, 0.05, 0.1, -0.8, 0.9, 0.1, 0.35, 0.05, 0.9],
+    forgetHints: [0.0, 0.2, 0.2, 0.2, 0.2, -2.6, 0.3, 0.4, 0.4, 0.3],
+  },
+];
+
+export interface RnnLstmStep {
+  step: number;
+  token: string;
+  rnnH: number;
+  rnnRetention: number;
+  forgetGate: number;
+  inputGate: number;
+  candidateC: number;
+  cellC: number;
+  outputGate: number;
+  lstmH: number;
+  lstmRetention: number;
+}
+
+function sigm(z: number) {
+  return 1 / (1 + Math.exp(-Math.max(-18, Math.min(18, z))));
+}
+
+export function simulateRnnVsLstm(
+  presetId: SequencePresetId,
+  options: { rnnDecay: number; forgetBias: number }
+): RnnLstmStep[] {
+  const preset =
+    SEQUENCE_PRESETS.find((p) => p.id === presetId) ?? SEQUENCE_PRESETS[0];
+  const steps: RnnLstmStep[] = [];
+
+  let rnnH = 0;
+  let cellC = 0;
+  let rnnRet = 0;
+  let lstmRet = 0;
+
+  for (let t = 0; t < preset.tokens.length; t++) {
+    const x = preset.signals[t] ?? 0;
+    const fHint = preset.forgetHints[t] ?? 0;
+
+    // Simple RNN
+    rnnH = Math.tanh(x + options.rnnDecay * rnnH);
+    if (t === preset.keyTokenIdx) rnnRet = 1;
+    else if (t > preset.keyTokenIdx) rnnRet *= options.rnnDecay * 0.92;
+
+    // LSTM gates
+    const isKey = t === preset.keyTokenIdx;
+    const forgetGate = sigm(options.forgetBias + fHint + (t < preset.keyTokenIdx ? -0.4 : 1.0));
+    const inputGate = sigm((isKey ? 2.4 : Math.abs(x) * 1.4 - 1.2));
+    const candidateC = Math.tanh(x * 1.2);
+    cellC = Math.max(-1.6, Math.min(1.6, forgetGate * cellC + inputGate * candidateC));
+    const outputGate = sigm(0.8 + Math.abs(x) * 0.9);
+    const lstmH = outputGate * Math.tanh(cellC);
+
+    if (isKey) lstmRet = 1;
+    else if (t > preset.keyTokenIdx) lstmRet *= forgetGate;
+
+    steps.push({
+      step: t,
+      token: preset.tokens[t],
+      rnnH,
+      rnnRetention: rnnRet * 100,
+      forgetGate,
+      inputGate,
+      candidateC,
+      cellC,
+      outputGate,
+      lstmH,
+      lstmRetention: lstmRet * 100,
+    });
+  }
+
+  return steps;
+}
+
+// ============================================================================
+// EMBEDDINGS VECTORIALES (Analogías y similitud coseno)
+// ============================================================================
+
+export type EmbeddingCategory = "realeza" | "geografia" | "tecnologia" | "animales";
+
+export interface WordEmbedding {
+  id: string;
+  word: string;
+  category: EmbeddingCategory;
+  /** [realeza/poder, género(+masc/-fem), geografía/región, tecnología/animal] */
+  vec: [number, number, number, number];
+  x: number;
+  y: number;
+}
+
+export const WORD_EMBEDDINGS: WordEmbedding[] = [
+  // Realeza
+  { id: "rey", word: "Rey", category: "realeza", vec: [0.95, 0.9, 0.05, 0.0], x: -0.58, y: 0.72 },
+  { id: "reina", word: "Reina", category: "realeza", vec: [0.95, -0.9, 0.05, 0.0], x: -0.22, y: 0.72 },
+  { id: "hombre", word: "Hombre", category: "realeza", vec: [0.1, 0.92, 0.0, 0.0], x: -0.62, y: 0.34 },
+  { id: "mujer", word: "Mujer", category: "realeza", vec: [0.1, -0.92, 0.0, 0.0], x: -0.24, y: 0.34 },
+  { id: "principe", word: "Príncipe", category: "realeza", vec: [0.76, 0.85, 0.05, 0.0], x: -0.74, y: 0.54 },
+  { id: "princesa", word: "Princesa", category: "realeza", vec: [0.76, -0.85, 0.05, 0.0], x: -0.06, y: 0.54 },
+  // Geografía
+  { id: "paris", word: "París", category: "geografia", vec: [0.72, 0.0, 0.92, 0.0], x: 0.32, y: 0.68 },
+  { id: "francia", word: "Francia", category: "geografia", vec: [0.05, 0.0, 0.95, 0.0], x: 0.32, y: 0.32 },
+  { id: "madrid", word: "Madrid", category: "geografia", vec: [0.72, 0.12, 0.82, -0.05], x: 0.64, y: 0.64 },
+  { id: "espana", word: "España", category: "geografia", vec: [0.05, 0.12, 0.85, -0.05], x: 0.64, y: 0.28 },
+  { id: "tokio", word: "Tokio", category: "geografia", vec: [0.72, -0.15, 0.72, 0.28], x: 0.84, y: 0.48 },
+  { id: "japon", word: "Japón", category: "geografia", vec: [0.05, -0.15, 0.75, 0.28], x: 0.84, y: 0.12 },
+  // Tecnología
+  { id: "algoritmo", word: "Algoritmo", category: "tecnologia", vec: [0.1, 0.0, -0.25, 0.94], x: 0.42, y: -0.58 },
+  { id: "modelo", word: "Modelo", category: "tecnologia", vec: [0.15, 0.05, -0.2, 0.88], x: 0.66, y: -0.44 },
+  { id: "datos", word: "Datos", category: "tecnologia", vec: [0.0, -0.05, -0.15, 0.82], x: 0.26, y: -0.78 },
+  // Animales
+  { id: "perro", word: "Perro", category: "animales", vec: [0.45, 0.2, -0.82, -0.2], x: -0.64, y: -0.34 },
+  { id: "gato", word: "Gato", category: "animales", vec: [0.45, -0.25, -0.84, -0.15], x: -0.28, y: -0.34 },
+  { id: "cachorro", word: "Cachorro", category: "animales", vec: [0.05, 0.2, -0.88, -0.22], x: -0.64, y: -0.68 },
+  { id: "gatito", word: "Gatito", category: "animales", vec: [0.05, -0.25, -0.9, -0.17], x: -0.28, y: -0.68 },
+];
+
+export const ANALOGY_PRESETS = [
+  { id: "realeza", label: "Rey − Hombre + Mujer", a: "rey", b: "hombre", c: "mujer" },
+  { id: "europa", label: "París − Francia + España", a: "paris", b: "francia", c: "espana" },
+  { id: "asia", label: "París − Francia + Japón", a: "paris", b: "francia", c: "japon" },
+  { id: "mascotas", label: "Perro − Cachorro + Gatito", a: "perro", b: "cachorro", c: "gatito" },
+];
+
+export function cosineSimilarity(a: number[], b: number[]): number {
+  let dot = 0;
+  let na = 0;
+  let nb = 0;
+  for (let i = 0; i < a.length; i++) {
+    dot += a[i] * b[i];
+    na += a[i] * a[i];
+    nb += b[i] * b[i];
+  }
+  const denom = Math.sqrt(na) * Math.sqrt(nb);
+  return denom > 1e-8 ? dot / denom : 0;
+}
+
+export function findNearestWords(
+  vec: number[],
+  excludeIds: string[],
+  topK = 4
+): Array<{ item: WordEmbedding; similarity: number }> {
+  const skip = new Set(excludeIds);
+  return WORD_EMBEDDINGS.filter((w) => !skip.has(w.id))
+    .map((item) => ({ item, similarity: cosineSimilarity(vec, item.vec) }))
+    .sort((a, b) => b.similarity - a.similarity)
+    .slice(0, topK);
+}
+
+export function solveWordAnalogy(aId: string, bId: string, cId: string) {
+  const A = WORD_EMBEDDINGS.find((w) => w.id === aId) ?? WORD_EMBEDDINGS[0];
+  const B = WORD_EMBEDDINGS.find((w) => w.id === bId) ?? WORD_EMBEDDINGS[2];
+  const C = WORD_EMBEDDINGS.find((w) => w.id === cId) ?? WORD_EMBEDDINGS[3];
+  const targetVec = A.vec.map((v, i) => v - B.vec[i] + C.vec[i]);
+  const target2D = {
+    x: Math.max(-0.95, Math.min(0.95, A.x - B.x + C.x)),
+    y: Math.max(-0.95, Math.min(0.95, A.y - B.y + C.y)),
+  };
+  return {
+    A,
+    B,
+    C,
+    targetVec,
+    target2D,
+    results: findNearestWords(targetVec, [A.id, B.id, C.id], 3),
+  };
+}
