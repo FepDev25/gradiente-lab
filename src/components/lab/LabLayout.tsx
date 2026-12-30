@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ChevronDown, Lightbulb } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Lightbulb } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { ConceptChip } from "@/components/concepts/ConceptChip";
+import { TheoryGuideModal } from "@/components/lab/TheoryGuideModal";
 import type { DifficultyLevel } from "@/data/curriculum";
+import { getGuideBySlug } from "@/data/guides";
 
 export interface GuidedChallenge {
   id: string;
@@ -24,6 +27,7 @@ interface LabLayoutProps {
   controlsSlot: ReactNode;
   challenges: GuidedChallenge[];
   underTheHoodSlot: ReactNode;
+  guideSlug?: string;
 }
 
 export function LabLayout({
@@ -36,10 +40,17 @@ export function LabLayout({
   controlsSlot,
   challenges,
   underTheHoodSlot,
+  guideSlug,
 }: LabLayoutProps) {
+  const pathname = usePathname();
+  const routeSlug = pathname?.match(/^\/tema\/([^/?#]+)/)?.[1];
+  const resolvedGuideSlug = guideSlug ?? routeSlug;
+  const guide = resolvedGuideSlug ? getGuideBySlug(resolvedGuideSlug) : undefined;
+
   const [activeChallengeId, setActiveChallengeId] = useState<string | null>(null);
   const [hoodOpen, setHoodOpen] = useState(false);
   const [showTerms, setShowTerms] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const activeChallenge = challenges.find((c) => c.id === activeChallengeId);
 
@@ -71,16 +82,35 @@ export function LabLayout({
           </div>
         </div>
 
-        {conceptIds.length > 0 && (
-          <aside className="self-center">
-            <button className="inline-flex min-h-10 items-center gap-2 font-medium text-data-a sm:hidden"
-              aria-expanded={showTerms} onClick={() => setShowTerms(!showTerms)}>
-              Conceptos clave ({conceptIds.length}) <ChevronDown size={18} className={showTerms ? "rotate-180" : ""}/>
-            </button>
-            <h2 className="hidden font-semibold sm:block">Conceptos clave</h2>
-            <div className={`${showTerms ? "flex" : "hidden"} mt-3 flex-wrap gap-2 sm:flex`}>
-              {conceptIds.map(id => <ConceptChip key={id} id={id}/>)}
-            </div>
+        {(conceptIds.length > 0 || Boolean(guide)) && (
+          <aside className="self-center space-y-4">
+            {guide && (
+              <button
+                type="button"
+                onClick={() => setGuideOpen(true)}
+                className="inline-flex w-full sm:w-auto items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-2.5 text-left text-sm font-medium text-ink transition-colors duration-200 hover:border-data-a/50 hover:bg-data-a/5 hover:text-data-a active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-a"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <BookOpen className="h-4 w-4 shrink-0 text-data-a" aria-hidden="true" />
+                  <span>Guía teórica paso a paso</span>
+                </span>
+                <span className="font-mono-tabular text-xs text-ink-muted">
+                  ~{guide.readingMinutes} min
+                </span>
+              </button>
+            )}
+            {conceptIds.length > 0 && (
+              <div>
+                <button className="inline-flex min-h-10 items-center gap-2 font-medium text-data-a sm:hidden"
+                  aria-expanded={showTerms} onClick={() => setShowTerms(!showTerms)}>
+                  Conceptos clave ({conceptIds.length}) <ChevronDown size={18} className={showTerms ? "rotate-180" : ""}/>
+                </button>
+                <h2 className="hidden font-semibold sm:block">Conceptos clave</h2>
+                <div className={`${showTerms ? "flex" : "hidden"} mt-3 flex-wrap gap-2 sm:flex`}>
+                  {conceptIds.map(id => <ConceptChip key={id} id={id}/>)}
+                </div>
+              </div>
+            )}
           </aside>
         )}
       </header>
@@ -171,9 +201,31 @@ export function LabLayout({
         {hoodOpen && (
           <div className="border-t border-line px-6 py-6 bg-canvas/60">
             {underTheHoodSlot}
+            {guide && (
+              <div className="mt-6 border-t border-line pt-4">
+                <button
+                  type="button"
+                  onClick={() => setGuideOpen(true)}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-data-a hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-a rounded-md"
+                >
+                  <span>¿Primera vez con este tema? Abrir guía teórica completa</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </div>
         )}
       </section>
+
+      {guide && (
+        <TheoryGuideModal
+          guide={guide}
+          topicTitle={title}
+          moduleLabel={moduleLabel}
+          open={guideOpen}
+          onClose={() => setGuideOpen(false)}
+        />
+      )}
     </div>
   );
 }
