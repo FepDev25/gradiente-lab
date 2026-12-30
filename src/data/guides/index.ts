@@ -5,6 +5,7 @@ import { CLASIFICACION_GUIDES } from "./clasificacion";
 import { CORE_EXTRA_GUIDES } from "./core-extra";
 import { ENSEMBLES_GUIDES } from "./ensembles";
 import { UNSUPERVISED_GUIDES } from "./unsupervised";
+import { NEURAL_GUIDES } from "./neural";
 
 export type {
   FormulaPart,
@@ -20,6 +21,7 @@ const ALL_GUIDES: GuideDefinition[] = [
   ...CLASIFICACION_GUIDES,
   ...ENSEMBLES_GUIDES,
   ...UNSUPERVISED_GUIDES,
+  ...NEURAL_GUIDES,
   ...CORE_EXTRA_GUIDES,
 ];
 

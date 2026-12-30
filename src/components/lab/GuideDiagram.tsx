@@ -2594,6 +2594,192 @@ function TsneUmapDiagram() {
   );
 }
 
+function PerceptronDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 222"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Comparación entre la compuerta AND separable por una recta y la compuerta XOR imposible para un único perceptrón"
+    >
+      {/* Izquierda: AND */}
+      <g>
+        <text x="165" y="24" textAnchor="middle" fontSize="13" fontWeight="600" fill="#059669" style={{ fontFamily: "var(--font-sans)" }}>
+          AND — Separable con una recta
+        </text>
+        <rect x="45" y="38" width="240" height="150" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+        {/* Recta x1 + x2 = 1.5 */}
+        <line x1="168" y1="44" x2="278" y2="128" stroke="#059669" strokeWidth="2.8" />
+        <text x="200" y="58" fontSize="9.5" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>x₁+x₂=1,5</text>
+
+        <circle cx="96" cy="150" r="8" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="96" y="172" textAnchor="middle" fontSize="10" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>(0,0)→0</text>
+        <circle cx="228" cy="150" r="8" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="228" y="172" textAnchor="middle" fontSize="10" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>(1,0)→0</text>
+        <circle cx="96" cy="76" r="8" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="96" y="98" textAnchor="middle" fontSize="10" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>(0,1)→0</text>
+        <circle cx="228" cy="76" r="9" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="228" y="98" textAnchor="middle" fontSize="10" fontWeight="700" fill="#065F46" style={{ fontFamily: "var(--font-mono)" }}>(1,1)→1</text>
+      </g>
+
+      {/* Derecha: XOR */}
+      <g>
+        <text x="475" y="24" textAnchor="middle" fontSize="13" fontWeight="600" fill="#DC2626" style={{ fontFamily: "var(--font-sans)" }}>
+          XOR — Muro histórico lineal
+        </text>
+        <rect x="355" y="38" width="240" height="150" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+        <line x1="376" y1="128" x2="574" y2="96" stroke="#DC2626" strokeWidth="2.2" strokeDasharray="6 4" />
+        <text x="475" y="122" textAnchor="middle" fontSize="10" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-sans)" }}>ninguna recta separa ambas</text>
+
+        <circle cx="406" cy="150" r="8" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="406" y="172" textAnchor="middle" fontSize="10" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>(0,0)→0</text>
+        <circle cx="538" cy="150" r="9" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="538" y="172" textAnchor="middle" fontSize="10" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>(1,0)→1</text>
+        <circle cx="406" cy="76" r="9" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="406" y="98" textAnchor="middle" fontSize="10" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>(0,1)→1</text>
+        <circle cx="538" cy="76" r="8" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="538" y="98" textAnchor="middle" fontSize="10" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>(1,1)→0</text>
+      </g>
+
+      <text x="320" y="210" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-sans)" }}>
+        Resolver XOR exige apilar capas ocultas con activaciones no lineales (MLP)
+      </text>
+    </svg>
+  );
+}
+
+function FuncionesActivacionDiagram() {
+  const sx = (z: number) => 170 + (z / 4.5) * 120;
+  const sy = (v: number) => 152 - v * 28;
+  const sigPts: string[] = [];
+  const reluPts: string[] = [];
+  const geluPts: string[] = [];
+  const erf = (x: number) => {
+    const s = x >= 0 ? 1 : -1;
+    const ax = Math.abs(x);
+    const t = 1 / (1 + 0.3275911 * ax);
+    return s * (1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-ax * ax));
+  };
+  for (let i = 0; i <= 60; i++) {
+    const z = -4 + (i / 60) * 8;
+    sigPts.push(`${sx(z).toFixed(1)},${sy(1 / (1 + Math.exp(-z))).toFixed(1)}`);
+    reluPts.push(`${sx(z).toFixed(1)},${sy(Math.max(0, z)).toFixed(1)}`);
+    const gelu = 0.5 * z * (1 + erf(z / Math.SQRT2));
+    geluPts.push(`${sx(z).toFixed(1)},${sy(gelu).toFixed(1)}`);
+  }
+
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Curvas de activación Sigmoid, ReLU y GELU junto al contraste de supervivencia del gradiente en 8 capas"
+    >
+      {/* Izquierda: curvas */}
+      <g>
+        <text x="170" y="22" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Sigmoid vs ReLU vs GELU
+        </text>
+        <rect x="34" y="34" width="272" height="156" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+        <line x1="48" y1={sy(0)} x2="294" y2={sy(0)} stroke="#CBD5E1" />
+        <line x1={sx(0)} y1="42" x2={sx(0)} y2="182" stroke="#CBD5E1" />
+        <polyline points={sigPts.join(" ")} fill="none" stroke="#DC2626" strokeWidth="2.4" />
+        <polyline points={reluPts.join(" ")} fill="none" stroke="#2563EB" strokeWidth="2.6" />
+        <polyline points={geluPts.join(" ")} fill="none" stroke="#059669" strokeWidth="2.2" strokeDasharray="5 3" />
+        <text x="282" y="138" textAnchor="end" fontSize="9.5" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>Sigmoid</text>
+        <text x="266" y="56" textAnchor="end" fontSize="9.5" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>ReLU</text>
+        <text x="286" y="80" textAnchor="end" fontSize="9.5" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>GELU</text>
+      </g>
+
+      {/* Derecha: gradiente en 8 capas */}
+      <g>
+        <text x="475" y="22" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Gradiente tras 8 capas
+        </text>
+        <rect x="340" y="34" width="272" height="156" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+        <text x="364" y="76" fontSize="11" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-sans)" }}>ReLU (z &gt; 0): 1⁸ = 1,0</text>
+        <rect x="364" y="86" width="222" height="24" rx="6" fill="#2563EB" />
+        <text x="475" y="102" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFFFFF" style={{ fontFamily: "var(--font-mono)" }}>100% del gradiente vivo</text>
+
+        <text x="364" y="140" fontSize="11" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-sans)" }}>Sigmoid (máx): 0,25⁸</text>
+        <rect x="364" y="150" width="222" height="24" rx="6" fill="#E2E6EC" />
+        <rect x="364" y="150" width="6" height="24" rx="3" fill="#DC2626" />
+        <text x="380" y="166" fontSize="10.5" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>0,000015 (desvanecido)</text>
+      </g>
+
+      <text x="320" y="212" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        ReLU y GELU evitan la saturación que frena el entrenamiento en redes profundas
+      </text>
+    </svg>
+  );
+}
+
+function BackpropagationDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Grafo computacional de backpropagation mostrando la pasada hacia adelante en azul y los gradientes hacia atrás en rojo"
+    >
+      <rect x="24" y="20" width="592" height="174" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      {/* Etiquetas pasada */}
+      <text x="320" y="42" textAnchor="middle" fontSize="11" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-sans)" }}>
+        → Forward pass (cálculo de salida y pérdida)
+      </text>
+      <text x="320" y="180" textAnchor="middle" fontSize="11" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-sans)" }}>
+        ← Backward pass (regla de la cadena)
+      </text>
+
+      {/* Flechas Forward */}
+      <line x1="108" y1="96" x2="188" y2="96" stroke="#2563EB" strokeWidth="2.4" />
+      <polygon points="188,91 197,96 188,101" fill="#2563EB" />
+      <line x1="274" y1="96" x2="354" y2="96" stroke="#2563EB" strokeWidth="2.4" />
+      <polygon points="354,91 363,96 354,101" fill="#2563EB" />
+      <line x1="440" y1="96" x2="510" y2="96" stroke="#2563EB" strokeWidth="2.4" />
+      <polygon points="510,91 519,96 510,101" fill="#2563EB" />
+
+      {/* Flechas Backward */}
+      <line x1="519" y1="120" x2="449" y2="120" stroke="#DC2626" strokeWidth="2.2" strokeDasharray="5 3" />
+      <polygon points="449,115 440,120 449,125" fill="#DC2626" />
+      <line x1="363" y1="120" x2="283" y2="120" stroke="#DC2626" strokeWidth="2.2" strokeDasharray="5 3" />
+      <polygon points="283,115 274,120 283,125" fill="#DC2626" />
+      <line x1="197" y1="120" x2="117" y2="120" stroke="#DC2626" strokeWidth="2.2" strokeDasharray="5 3" />
+      <polygon points="117,115 108,120 117,125" fill="#DC2626" />
+
+      {/* Etiquetas pesos y gradientes */}
+      <text x="150" y="84" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>× w₁=1,5</text>
+      <text x="318" y="84" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>× w₂=2,0</text>
+      <text x="480" y="84" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>½(ŷ−10)²</text>
+
+      <text x="150" y="142" textAnchor="middle" fontSize="10" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>∂L/∂w₁=−16</text>
+      <text x="318" y="142" textAnchor="middle" fontSize="10" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>∂L/∂w₂=−12</text>
+      <text x="480" y="142" textAnchor="middle" fontSize="10" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>∂L/∂ŷ=−4</text>
+
+      {/* Nodos */}
+      {[
+        { x: 74, t: "x = 2", bg: "#FFFFFF", st: "#111827", fg: "#111827" },
+        { x: 236, t: "h = 3", bg: "#DBEAFE", st: "#2563EB", fg: "#1E40AF" },
+        { x: 402, t: "ŷ = 6", bg: "#FEF3C7", st: "#D97706", fg: "#92400E" },
+        { x: 556, t: "L = 8", bg: "#FEE2E2", st: "#DC2626", fg: "#991B1B" },
+      ].map((n) => (
+        <g key={n.t}>
+          <rect x={n.x - 36} y="82" width="72" height="52" rx="12" fill={n.bg} stroke={n.st} strokeWidth="2" />
+          <text x={n.x} y="113" textAnchor="middle" fontSize="12.5" fontWeight="700" fill={n.fg} style={{ fontFamily: "var(--font-mono)" }}>
+            {n.t}
+          </text>
+        </g>
+      ))}
+
+      <text x="320" y="213" textAnchor="middle" fontSize="10.5" fill="#059669" fontWeight="600" style={{ fontFamily: "var(--font-mono)" }}>
+        Tras 1 paso (η=0,02): w₁=1,82, w₂=2,24 → ŷ=8,15 y L baja de 8,0 a 1,70
+      </text>
+    </svg>
+  );
+}
+
 const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "espacio-features": EspacioFeaturesDiagram,
   "funciones-perdida": FuncionesPerdidaDiagram,
@@ -2622,7 +2808,10 @@ const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   gmm: GmmDiagram,
   pca: PcaDiagram,
   "tsne-umap": TsneUmapDiagram,
+  perceptron: PerceptronDiagram,
+  "funciones-activacion": FuncionesActivacionDiagram,
   mlp: MlpDiagram,
+  backpropagation: BackpropagationDiagram,
 };
 
 export function hasGuideDiagram(diagramId: GuideDiagramId): boolean {

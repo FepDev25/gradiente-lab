@@ -33,7 +33,10 @@ export type GuideDiagramId =
   | "gmm"
   | "pca"
   | "tsne-umap"
-  | "mlp";
+  | "perceptron"
+  | "funciones-activacion"
+  | "mlp"
+  | "backpropagation";
 
 export interface FormulaPart {
   symbolLatex: string;
