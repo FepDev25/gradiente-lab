@@ -6,7 +6,7 @@ import { BookOpen, FlaskConical, Menu, Search, X } from "lucide-react";
 import { useState } from "react";
 
 const NAV_ITEMS = [
-  { href: "/#mapa", label: "Laboratorios (13)", match: "/" },
+  { href: "/#mapa", label: "Laboratorios (16)", match: "/" },
   { href: "/versus", label: "Modo Versus", match: "/versus" },
   { href: "/conceptos", label: "Léxico Visual", match: "/conceptos" },
 ];

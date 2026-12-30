@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, FlaskConical } from "lucide-react";
+import { ArrowRight, FlaskConical, Search } from "lucide-react";
 import {
   MODULES,
   TOPICS,
@@ -23,8 +23,10 @@ export function KnowledgeMap() {
   const [selectedModule, setSelectedModule] = useState<string>("todos");
   const [difficulty, setDifficulty] = useState<DifficultyLevel | "todas">("todas");
   const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const [query, setQuery] = useState("");
 
   const visibleModules = useMemo(() => {
+    const q = query.trim().toLowerCase();
     return MODULES.filter(
       (m) => selectedModule === "todos" || m.id === selectedModule
     ).map((m) => ({
@@ -33,10 +35,19 @@ export function KnowledgeMap() {
         if (t.moduleId !== m.id) return false;
         if (difficulty !== "todas" && t.difficulty !== difficulty) return false;
         if (onlyAvailable && t.status !== "disponible") return false;
-        return true;
+        if (!q) return true;
+        const conceptText = t.conceptIds
+          .map((id) => getConceptById(id)?.term ?? "")
+          .join(" ")
+          .toLowerCase();
+        return (
+          t.title.toLowerCase().includes(q) ||
+          t.shortDescription.toLowerCase().includes(q) ||
+          conceptText.includes(q)
+        );
       }),
     })).filter((entry) => entry.topics.length > 0);
-  }, [selectedModule, difficulty, onlyAvailable]);
+  }, [selectedModule, difficulty, onlyAvailable, query]);
 
   const availableCount = TOPICS.filter((t) => t.status === "disponible").length;
 
@@ -71,7 +82,19 @@ export function KnowledgeMap() {
       </div>
 
       {/* Filters */}
-      <div className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-3 sm:p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="space-y-3 rounded-2xl border border-line bg-surface p-3 sm:p-4">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Buscar algoritmo o concepto (ej. SVM, boosting, CNN, atención, Q-learning...)"
+            aria-label="Buscar tema en el Mapa de Conocimiento"
+            className="w-full rounded-lg border border-line bg-canvas py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-data-a focus:outline-none focus:ring-2 focus:ring-data-a/15"
+          />
+        </div>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-1.5">
           <button
             type="button"
@@ -117,7 +140,32 @@ export function KnowledgeMap() {
             </button>
           ))}
         </div>
+        </div>
       </div>
+
+      {/* Empty state */}
+      {visibleModules.length === 0 ? (
+        <div className="rounded-2xl border border-line bg-surface p-10 text-center">
+          <p className="font-editorial text-xl font-semibold text-ink">
+            No encontramos temas con ese filtro
+          </p>
+          <p className="mt-1 text-sm text-ink-secondary">
+            Prueba otro término o limpia los filtros activos.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setSelectedModule("todos");
+              setDifficulty("todas");
+              setOnlyAvailable(false);
+            }}
+            className="mt-4 rounded-lg border border-line bg-canvas px-4 py-2 text-sm font-medium text-ink hover:bg-subtle"
+          >
+            Restablecer filtros
+          </button>
+        </div>
+      ) : null}
 
       {/* Modules grid */}
       <div className="space-y-8">

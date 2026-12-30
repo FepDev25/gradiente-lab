@@ -57,11 +57,20 @@ export function Footer() {
             <Link href="/tema/mlp" className="hover:text-ink transition-colors">
               MLP
             </Link>
+            <Link href="/tema/cnn" className="hover:text-ink transition-colors">
+              CNN
+            </Link>
+            <Link href="/tema/attention-transformers" className="hover:text-ink transition-colors">
+              Transformers
+            </Link>
+            <Link href="/tema/q-learning" className="hover:text-ink transition-colors">
+              Q-Learning
+            </Link>
           </div>
         </div>
         <div className="mt-8 flex flex-col gap-2 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>Ejecución 100% en el cliente · Sin servidor ni dependencias de GPU.</p>
-          <p className="font-mono-tabular">Fase 3 · 13 laboratorios activos + Modo Versus</p>
+          <p className="font-mono-tabular">16 laboratorios · Modo Versus · Léxico Visual</p>
         </div>
       </div>
     </footer>

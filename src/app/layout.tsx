@@ -26,12 +26,21 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://gradientelab.es"),
   title: {
     default: "Gradiente Lab — Inteligencia Artificial y Machine Learning Visual",
     template: "%s | Gradiente Lab",
   },
   description:
-    "Plataforma interactiva para aprender Inteligencia Artificial y Machine Learning desde sus fundamentos matemáticos hasta redes neuronales, manipulando datos y algoritmos en tiempo real.",
+    "Plataforma interactiva para aprender Inteligencia Artificial y Machine Learning desde sus fundamentos matemáticos hasta redes neuronales, CNN, Transformers y aprendizaje por refuerzo.",
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    siteName: "Gradiente Lab",
+    title: "Gradiente Lab — Inteligencia Artificial y Machine Learning Visual",
+    description:
+      "16 laboratorios interactivos, Modo Versus comparador y Léxico Visual ejecutados 100% en tu navegador.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

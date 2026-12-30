@@ -62,21 +62,24 @@ Modo claro de alta precisión (inspirado en *Distill*, *Brilliant* y diseño ind
 ```text
 src/
 ├── app/
-│   ├── layout.tsx              # Fuentes, KaTeX CSS, Navbar, Footer, ConceptDrawer
+│   ├── layout.tsx              # Fuentes, KaTeX CSS, OpenGraph, Navbar, Footer, ConceptDrawer
 │   ├── globals.css             # Tokens Dirección A, rejilla técnica, sliders
+│   ├── sitemap.ts / robots.ts  # SEO para despliegue estático
 │   ├── page.tsx                # Portada editorial + HeroPlayground + Mapa de Conocimiento
 │   ├── conceptos/page.tsx      # Léxico Visual con buscador, filtros y micro-widgets
-│   └── tema/knn/page.tsx       # Laboratorios interactivos (un directorio por algoritmo)
+│   ├── versus/page.tsx         # Modo Versus (comparador lado a lado de 7 clasificadores)
+│   └── tema/[algoritmo]/       # 16 laboratorios interactivos (un directorio por algoritmo)
 ├── components/
 │   ├── ui/MathFormula.tsx      # Renderizado KaTeX
 │   ├── layout/                 # Navbar, Footer
-│   ├── home/                   # HeroPlayground, KnowledgeMap
+│   ├── home/                   # HeroPlayground, KnowledgeMap, LexiconPreview
 │   ├── concepts/               # ConceptTerm, ConceptChip, ConceptDrawer + widgets/
-│   └── lab/                    # InteractiveCanvas2D, LabLayout
+│   └── lab/                    # InteractiveCanvas2D, LabLayout, MetricCurve, NetworkDiagram, TreeDiagram
 ├── data/
-│   ├── curriculum.ts           # Fuente única de los 8 módulos y 38 temas
-│   └── concepts.ts             # Fuente única del Léxico Visual (5 familias)
-├── lib/ml/                     # Motor ML puro en TypeScript (tipos, math, datasets, algoritmos)
+│   ├── curriculum.ts           # Fuente única de los 8 módulos y 38 temas (16 activos)
+│   └── concepts.ts             # Fuente única del Léxico Visual (5 familias, 24 conceptos)
+├── lib/ml/                     # Motores ML puros en TS (types, math, datasets, knn, optimization,
+│                               # regression, svm, kmeans, mlp, trees, probabilistic, unsupervised, deep, rl)
 └── store/useConceptStore.ts    # Estado global Zustand del Drawer contextual de conceptos
 ```
 

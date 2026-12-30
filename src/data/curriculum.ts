@@ -497,7 +497,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Desliza un filtro 3×3 manualmente sobre una imagen y mira formarse el mapa de activación.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["mlp"],
     conceptIds: ["vector-espacio", "parametro-hiperparametro"],
   },
@@ -533,7 +533,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Haz clic en cada palabra de una oración y observa cómo se reparten los pesos de atención.",
     difficulty: "Avanzado",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["embeddings", "backpropagation"],
     conceptIds: ["similitud-coseno", "vector-espacio", "gradiente"],
   },
@@ -559,7 +559,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Coloca muros y recompensas en un tablero y observa propagarse los valores Q y la política óptima.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["bandits"],
     conceptIds: ["learning-rate", "parametro-hiperparametro"],
   },
