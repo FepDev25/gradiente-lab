@@ -77,6 +77,26 @@ button:enabled, select { cursor: pointer; }
   box-shadow: 0 16px 44px -16px #1b365d30, 0 2px 6px #1b365d09;
 }
 
+/* Las anotaciones dentro de los diagramas conservan su escala propia. */
+:is(.experiment, .lexicon, .comparison) :is(span, p, div, button, label):is(.text-\[10px\], .text-\[11px\]) {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.experiment :is(p, li).text-xs { font-size: 1rem; }
+.experiment h2.uppercase {
+  text-transform: none;
+  font-size: 1.125rem;
+  letter-spacing: normal;
+  color: var(--ink-primary);
+}
+.experiment, .lexicon { overflow-wrap: anywhere; }
+@media (pointer: coarse) {
+  :is(.experiment, .comparison, .lexicon) button.rounded-lg, button.rounded-full {
+    min-height: 2.5rem;
+  }
+}
+
 .font-editorial {
   font-family: var(--font-serif);
   font-optical-sizing: auto;
@@ -131,9 +151,9 @@ input[type="range"].lab-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 4px;
+  height: 24px;
   border-radius: 9999px;
-  background: var(--border-subtle);
+  background: linear-gradient(var(--border-strong),var(--border-strong)) center / 100% 4px no-repeat;
   outline: none;
   cursor: pointer;
 }

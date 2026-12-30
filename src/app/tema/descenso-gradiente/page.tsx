@@ -185,8 +185,6 @@ export default function DescensoGradientePage() {
     if (canvas.width !== size * dpr || canvas.height !== size * dpr) {
       canvas.width = size * dpr;
       canvas.height = size * dpr;
-      canvas.style.width = `${size}px`;
-      canvas.style.height = `${size}px`;
     }
 
     const ctx = canvas.getContext("2d");
@@ -428,7 +426,7 @@ export default function DescensoGradientePage() {
             <canvas
               ref={canvasRef}
               onClick={handleCanvasClick}
-              className="block h-full w-full cursor-crosshair touch-none"
+              className="absolute inset-0 h-full w-full cursor-crosshair touch-pan-y"
               aria-label="Mapa de curvas de nivel interactivo de descenso de gradiente"
             />
           </div>

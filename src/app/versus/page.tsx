@@ -300,7 +300,7 @@ export default function VersusPage() {
   const sharedKey = `${isClient}-${datasetId}-${noise}-${seed}-${customPoints.length}`;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 sm:py-10 space-y-8">
+    <div className="comparison mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 sm:py-10 space-y-6">
       {/* Header */}
       <header className="space-y-3">
         <div className="flex flex-wrap items-center gap-3 text-xs">
@@ -309,7 +309,7 @@ export default function VersusPage() {
             className="inline-flex items-center gap-1.5 font-medium text-ink-secondary hover:text-ink"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Mapa de Temas</span>
+            <span>Laboratorios</span>
           </Link>
           <span className="text-line-strong">/</span>
           <span className="inline-flex items-center gap-1 rounded-full bg-data-b/12 px-2.5 py-0.5 font-semibold text-data-b">
@@ -321,10 +321,9 @@ export default function VersusPage() {
         <h1 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
           Modo Versus
         </h1>
-        <p className="max-w-3xl text-base text-ink-secondary leading-relaxed text-pretty">
-          Enfrenta dos algoritmos sobre el mismo conjunto de datos. Añade puntos o mueve
-          la sonda en cualquiera de los dos lienzos para ver cómo responden ambos modelos
-          en tiempo real.
+        <p className="max-w-3xl sm:text-lg text-ink-secondary leading-relaxed text-pretty">
+          Compara dos modelos con los mismos datos. Mueve la sonda por una gráfica
+          para ver si ambos predicen la misma clase.
         </p>
       </header>
 
@@ -426,7 +425,17 @@ export default function VersusPage() {
       </section>
 
       {/* Side-by-side arena */}
-      <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <section className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {mode === "probe" && points.length > 0 && (
+          <div className="sticky top-17 z-10 grid grid-cols-2 gap-2 border border-line rounded-xl bg-white px-3 py-2 shadow-sm md:hidden">
+            {[leftProbe, rightProbe].map((p, index) => p !== null && (
+              <div key={index} className="text-xs">
+                <p className="font-medium">{index ? rightMeta.label : leftMeta.label}</p>
+                <p className="font-mono-tabular">Clase {p >= .5 ? "B" : "A"} · {(Math.max(p, 1-p)*100).toFixed(0)}%</p>
+              </div>
+            ))}
+          </div>
+        )}
         {[
           {
             side: "A",
@@ -475,13 +484,13 @@ export default function VersusPage() {
 
               <div className="flex items-center gap-3">
                 <span className="rounded-full bg-data-ok/12 px-2.5 py-0.5 font-mono-tabular text-xs font-semibold text-data-ok">
-                  {(panel.model.accuracy * 100).toFixed(1)}%
+                  Aciertos: {(panel.model.accuracy * 100).toFixed(1)}%
                 </span>
                 <Link
                   href={panel.meta.href}
                   className="inline-flex items-center gap-1 text-xs font-medium text-ink-secondary hover:text-data-a"
                 >
-                  <span>Lab</span>
+                  <span>Abrir laboratorio</span>
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>

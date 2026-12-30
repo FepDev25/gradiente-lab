@@ -230,14 +230,10 @@ export default function KnnLabPage() {
       ]}
       intuition={
         <p>
-          KNN no entrena una ecuación complicada: simplemente guarda los ejemplos y,
-          ante un punto nuevo, pregunta a sus <strong>K vecinos más cercanos</strong> de
-          qué clase son. La mayoría gana. Mueve el cursor sobre el plano para ver la
-          vecindad y la <ConceptTerm id="frontera-decision">frontera de decisión</ConceptTerm>{" "}
-          recalcularse al instante, o cambia el valor del{" "}
-          <ConceptTerm id="parametro-hiperparametro">hiperparámetro</ConceptTerm> K para
-          explorar el salto entre{" "}
-          <ConceptTerm id="overfitting-underfitting">overfitting y underfitting</ConceptTerm>.
+          Imagina una votación: los <strong>K vecinos más cercanos</strong> deciden
+          la clase de un punto nuevo. Mueve la sonda para ver quién vota.
+          Luego aumenta K y observa cómo cambia la{" "}
+          <ConceptTerm id="frontera-decision">frontera de decisión</ConceptTerm>.
         </p>
       }
       canvasSlot={

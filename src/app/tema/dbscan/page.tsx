@@ -46,8 +46,6 @@ export default function DbscanLabPage() {
     if (canvas.width !== size * dpr || canvas.height !== size * dpr) {
       canvas.width = size * dpr;
       canvas.height = size * dpr;
-      canvas.style.width = `${size}px`;
-      canvas.style.height = `${size}px`;
     }
 
     const ctx = canvas.getContext("2d");
@@ -284,7 +282,7 @@ export default function DbscanLabPage() {
                 const c = toCoords(e);
                 if (c) setCustomPoints((prev) => [...prev, c]);
               }}
-              className="block h-full w-full cursor-cell touch-none"
+              className="absolute inset-0 h-full w-full cursor-cell touch-pan-y"
               aria-label="Lienzo interactivo de DBSCAN con radios epsilon y puntos de ruido"
             />
           </div>

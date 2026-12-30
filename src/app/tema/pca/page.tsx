@@ -18,11 +18,11 @@ const SIZE = 480;
 const PAD = 38;
 
 function toPx(v: number) {
-  return PAD + ((v + 1) / 2) * (SIZE - PAD * 2);
+  return Number((PAD + ((v + 1) / 2) * (SIZE - PAD * 2)).toFixed(3));
 }
 
 function toPy(v: number) {
-  return SIZE - PAD - ((v + 1) / 2) * (SIZE - PAD * 2);
+  return Number((SIZE - PAD - ((v + 1) / 2) * (SIZE - PAD * 2)).toFixed(3));
 }
 
 export default function PcaLabPage() {

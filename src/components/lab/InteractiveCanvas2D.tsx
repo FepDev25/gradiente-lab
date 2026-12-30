@@ -224,9 +224,10 @@ export function InteractiveCanvas2D({
       ctx.font = "500 13px 'IBM Plex Sans', sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(
-        "Haz clic para añadir puntos de Clase A o Clase B",
+        "Toca para añadir puntos de clase A o B",
         size / 2,
-        size / 2
+        size / 2,
+        size - 20
       );
     }
 
@@ -300,12 +301,25 @@ export function InteractiveCanvas2D({
     >
       <canvas
         ref={canvasRef}
+        tabIndex={mode === "probe" && onProbeChange ? 0 : undefined}
+        onKeyDown={event => {
+          if (mode !== "probe" || !onProbeChange) return;
+          const dx = Number(event.key === "ArrowRight") - Number(event.key === "ArrowLeft");
+          const dy = Number(event.key === "ArrowUp") - Number(event.key === "ArrowDown");
+          if (!dx && !dy) return;
+          event.preventDefault();
+          const limit = panoramic ? .46 : .96;
+          onProbeChange({
+            x: Math.max(-.96, Math.min(.96, (probe?.x ?? 0) + dx * .04)),
+            y: Math.max(-limit, Math.min(limit, (probe?.y ?? 0) + dy * .04)),
+          });
+        }}
         onPointerMove={handlePointerMove}
         onClick={handleClick}
-        className={`absolute inset-0 block h-full w-full touch-pan-y ${
+        className={`absolute inset-0 block h-full w-full touch-pan-y focus-visible:outline-offset-[-3px] ${
           mode === "probe" ? "cursor-crosshair" : "cursor-cell"
         }`}
-        aria-label="Lienzo interactivo de frontera de decisión 2D"
+        aria-label={mode === "probe" ? "Frontera de decisión. Usa las flechas para mover la sonda." : "Toca para añadir un punto."}
       />
     </div>
   );

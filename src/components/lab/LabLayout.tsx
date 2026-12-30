@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, ChevronDown, FlaskConical, Lightbulb } from "lucide-react";
+import { ArrowLeft, ChevronDown, Lightbulb } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { ConceptChip } from "@/components/concepts/ConceptChip";
 import type { DifficultyLevel } from "@/data/curriculum";
@@ -39,29 +39,26 @@ export function LabLayout({
 }: LabLayoutProps) {
   const [activeChallengeId, setActiveChallengeId] = useState<string | null>(null);
   const [hoodOpen, setHoodOpen] = useState(false);
+  const [showTerms, setShowTerms] = useState(false);
 
   const activeChallenge = challenges.find((c) => c.id === activeChallengeId);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 sm:py-10 space-y-10">
+    <div className="experiment mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 sm:py-9 space-y-8">
       {/* CAPA 1: Intuición en 30 segundos + Conceptos clave */}
-      <header className="space-y-4">
-        <div className="flex flex-wrap items-center gap-3 text-xs">
+      <header className="grid gap-4 lg:grid-cols-[2fr_1fr] lg:gap-x-12">
+        <div className="flex flex-wrap items-center gap-2 text-xs lg:col-span-2">
           <Link
             href="/#mapa"
             className="inline-flex items-center gap-1.5 font-medium text-ink-secondary hover:text-ink transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Mapa de Temas</span>
+            <span>Laboratorios</span>
           </Link>
           <span className="text-line-strong">/</span>
           <span className="text-ink-muted">{moduleLabel}</span>
           <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 font-medium text-ink-secondary">
             {difficulty}
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-data-ok/12 px-2.5 py-0.5 font-medium text-data-ok">
-            <FlaskConical className="h-3 w-3" />
-            Laboratorio activo
           </span>
         </div>
 
@@ -69,35 +66,43 @@ export function LabLayout({
           <h1 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
             {title}
           </h1>
-          <div className="mt-3 text-base text-ink-secondary leading-relaxed text-pretty">
+          <div className="mt-3 text-base sm:text-lg text-ink-secondary leading-relaxed text-pretty">
             {intuition}
           </div>
         </div>
 
         {conceptIds.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted mr-1">
-              Conceptos clave:
-            </span>
-            {conceptIds.map((id) => (
-              <ConceptChip key={id} id={id} />
-            ))}
-          </div>
+          <aside className="self-center">
+            <button className="inline-flex min-h-10 items-center gap-2 font-medium text-data-a sm:hidden"
+              aria-expanded={showTerms} onClick={() => setShowTerms(!showTerms)}>
+              Conceptos clave ({conceptIds.length}) <ChevronDown size={18} className={showTerms ? "rotate-180" : ""}/>
+            </button>
+            <h2 className="hidden font-semibold sm:block">Conceptos clave</h2>
+            <div className={`${showTerms ? "flex" : "hidden"} mt-3 flex-wrap gap-2 sm:flex`}>
+              {conceptIds.map(id => <ConceptChip key={id} id={id}/>)}
+            </div>
+          </aside>
         )}
       </header>
 
       {/* CAPA 2: Laboratorio principal (Split-Screen) */}
-      <section className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-        <div className="lg:col-span-7 xl:col-span-7">{canvasSlot}</div>
-        <div className="lg:col-span-5 xl:col-span-5">{controlsSlot}</div>
+      <section id="experimento" className="scroll-mt-24 grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+        {activeChallenge && (
+          <div role="status" className="rounded-xl border border-data-a/25 bg-data-a/5 px-4 py-3 leading-relaxed lg:col-span-12">
+            <strong className="text-data-a">{activeChallenge.title} · Qué observar:</strong>{" "}
+            {activeChallenge.observation}
+          </div>
+        )}
+        <div className="min-w-0 lg:col-span-7">{canvasSlot}</div>
+        <div className="min-w-0 lg:col-span-5">{controlsSlot}</div>
       </section>
 
       {/* CAPA 3: Retos guiados ("¿Qué pasa si...?") */}
       {challenges.length > 0 && (
         <section className="space-y-4">
           <div className="flex items-center gap-2">
-            <Lightbulb className="h-4 w-4 text-data-b" />
-            <h2 className="font-editorial text-2xl font-semibold text-ink">
+            <Lightbulb className="size-6 shrink-0 text-data-b" />
+            <h2 className="font-editorial text-3xl font-semibold text-ink">
               Retos guiados: ¿Qué pasa si…?
             </h2>
           </div>
@@ -108,10 +113,12 @@ export function LabLayout({
               return (
                 <button
                   key={ch.id}
+                  aria-pressed={isSelected}
                   type="button"
                   onClick={() => {
                     ch.apply();
                     setActiveChallengeId(ch.id);
+                    document.getElementById("experimento")?.scrollIntoView();
                   }}
                   className={`flex flex-col rounded-2xl border p-4 text-left transition-colors duration-200 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-a ${
                     isSelected
@@ -119,28 +126,22 @@ export function LabLayout({
                       : "border-line bg-surface hover:border-line-strong"
                   }`}
                 >
-                  <span className="text-sm font-semibold text-ink">{ch.title}</span>
-                  <span className="mt-1.5 text-xs text-ink-secondary leading-relaxed text-pretty">
+                  <span className="text-lg font-semibold text-ink">{ch.title}</span>
+                  <span className="mt-1.5 text-ink-secondary leading-relaxed text-pretty">
                     {ch.description}
                   </span>
                   <span
-                    className={`mt-3 text-[11px] font-medium ${
+                    className={`mt-auto pt-4 text-xs font-medium ${
                       isSelected ? "text-data-a" : "text-ink-muted"
                     }`}
                   >
-                    {isSelected ? "Configuración aplicada" : "Aplicar en 1 clic →"}
+                    {isSelected ? "Volver a aplicar →" : "Probar reto →"}
                   </span>
                 </button>
               );
             })}
           </div>
 
-          {activeChallenge && (
-            <div className="rounded-xl border border-data-a/25 bg-data-a/5 px-4 py-3 text-sm text-ink leading-relaxed">
-              <strong className="font-semibold text-data-a">Qué observar:</strong>{" "}
-              {activeChallenge.observation}
-            </div>
-          )}
         </section>
       )}
 
@@ -156,8 +157,8 @@ export function LabLayout({
             <h2 className="font-editorial text-2xl font-semibold text-ink">
               Bajo el capó
             </h2>
-            <p className="text-xs text-ink-secondary mt-0.5">
-              Fórmulas matemáticas con colores vinculados, pasos internos y cuándo usar este algoritmo.
+            <p className="text-base text-ink-secondary mt-0.5">
+              Cómo funciona el algoritmo, sus fórmulas y cuándo usarlo.
             </p>
           </div>
           <ChevronDown

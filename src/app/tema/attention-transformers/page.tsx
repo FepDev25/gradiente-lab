@@ -237,8 +237,8 @@ export default function AttentionTransformersPage() {
           </div>
 
           {/* Synchronized N x N Heatmap */}
-          <div className="space-y-2 overflow-x-auto">
-            <div className="flex items-center justify-between text-xs">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-semibold text-ink">
                 Matriz de atención ({n}×{n})
               </span>
@@ -247,12 +247,15 @@ export default function AttentionTransformersPage() {
               </span>
             </div>
 
-            <div className="min-w-[440px]">
+            <p className="text-ink-secondary">
+              Elige una fila para ver a qué palabras presta atención. Los valores se muestran en porcentaje.
+            </p>
+            <div className="overflow-x-auto pb-2">
               <div
-                className="grid gap-[2px] text-[10px]"
-                style={{ gridTemplateColumns: `68px repeat(${n}, minmax(0, 1fr))` }}
+                className="grid gap-[2px] text-xs"
+                style={{ gridTemplateColumns: `86px repeat(${n}, minmax(56px, 1fr))` }}
               >
-                <div />
+                <div className="sticky left-0 bg-surface"/>
                 {sentence.tokens.map((tok, j) => (
                   <div
                     key={`ch-${j}`}
@@ -269,7 +272,7 @@ export default function AttentionTransformersPage() {
                       <button
                         type="button"
                         onClick={() => setQueryIdx(i)}
-                        className={`truncate pr-2 text-right font-medium transition-colors ${
+                        className={`sticky left-0 bg-surface truncate pr-2 text-right font-medium transition-colors ${
                           isRowActive ? "text-data-b font-semibold" : "text-ink-secondary hover:text-ink"
                         }`}
                       >
@@ -288,7 +291,7 @@ export default function AttentionTransformersPage() {
                               backgroundColor: weightBg(w, masked),
                               boxShadow: isRowActive ? "inset 0 0 0 1px rgba(217,119,6,0.55)" : undefined,
                             }}
-                            className={`h-7 rounded-[4px] font-mono-tabular text-[9px] flex items-center justify-center transition-opacity ${
+                            className={`h-10 rounded-[4px] font-mono-tabular text-xs flex items-center justify-center transition-opacity ${
                               w > 0.45 ? "text-white font-semibold" : "text-ink-secondary"
                             }`}
                           >
