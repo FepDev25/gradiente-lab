@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Briefcase, X } from "lucide-react";
 import { useConceptStore } from "@/store/useConceptStore";
 import {
   getConceptById,
@@ -11,6 +11,7 @@ import {
   type ConceptDefinition,
 } from "@/data/concepts";
 import { getTopicBySlug } from "@/data/curriculum";
+import { getCasesForConcept } from "@/lib/curriculum-links";
 import { MathFormula } from "@/components/ui/MathFormula";
 import { ConceptWidgetRenderer } from "@/components/concepts/widgets/ConceptWidgetRenderer";
 
@@ -170,6 +171,7 @@ function ConceptDrawerBody({
   const prerequisites = (concept.prerequisites ?? [])
     .map((id) => getConceptById(id))
     .filter((item): item is ConceptDefinition => Boolean(item));
+  const relatedCases = getCasesForConcept(concept.id);
 
   return (
     <div
@@ -425,6 +427,28 @@ function ConceptDrawerBody({
                 </span>
               );
             })}
+          </div>
+        </section>
+      )}
+
+      {relatedCases.length > 0 && (
+        <section className="space-y-2.5 border-t border-line/70 pt-5">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
+            Casos reales donde importa
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {relatedCases.map((caseStudy) => (
+              <Link
+                key={caseStudy.slug}
+                href={`/casos/${caseStudy.slug}`}
+                onClick={onClose}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-data-b/35 bg-data-b/8 px-3 py-1.5 text-xs font-medium text-ink hover:bg-data-b/14 transition-colors"
+              >
+                <Briefcase className="h-3 w-3 shrink-0 text-data-b" aria-hidden="true" />
+                <span>{caseStudy.shortTitle}</span>
+                <ArrowRight className="h-3 w-3 shrink-0 text-data-b" aria-hidden="true" />
+              </Link>
+            ))}
           </div>
         </section>
       )}

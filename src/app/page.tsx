@@ -1,8 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, FlaskConical, Layers, Swords } from "lucide-react";
+import { ArrowRight, BookOpen, Briefcase, FlaskConical, Layers, Swords } from "lucide-react";
+import { CasesPreview } from "@/components/home/CasesPreview";
 import { HeroPlayground } from "@/components/home/HeroPlayground";
 import { KnowledgeMap } from "@/components/home/KnowledgeMap";
 import { LexiconPreview } from "@/components/home/LexiconPreview";
+import { CASE_STUDIES } from "@/data/cases";
 import { MODULES, TOPICS } from "@/data/curriculum";
 import { CONCEPTS } from "@/data/concepts";
 
@@ -29,6 +31,7 @@ export default function HomePage() {
             <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-secondary sm:text-[15px] max-sm:[&_svg]:hidden">
               {[
                 { icon: FlaskConical, value: TOPICS.filter(t => t.status === "disponible").length, label: "laboratorios" },
+                { icon: Briefcase, value: CASE_STUDIES.length, label: "casos reales" },
                 { icon: Layers, value: MODULES.length, label: "módulos" },
                 { icon: BookOpen, value: CONCEPTS.length, label: "conceptos" },
               ].map(({icon: Icon, value, label}) => (
@@ -43,6 +46,7 @@ export default function HomePage() {
       </section>
       <div className="mx-auto max-w-7xl space-y-18 px-4 py-12 sm:px-6 lg:px-8">
         <KnowledgeMap/>
+        <CasesPreview/>
         <LexiconPreview/>
       </div>
     </>

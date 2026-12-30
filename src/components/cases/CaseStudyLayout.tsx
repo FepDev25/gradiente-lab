@@ -6,12 +6,16 @@ import {
   ArrowLeft,
   ArrowRight,
   FlaskConical,
+  Swords,
 } from "lucide-react";
 import { ConceptChip } from "@/components/concepts/ConceptChip";
 import { ConceptTerm } from "@/components/concepts/ConceptTerm";
 import { MathFormula } from "@/components/ui/MathFormula";
-import { getTopicBySlug } from "@/data/curriculum";
 import { getAdjacentCases, type CaseStudyDefinition } from "@/data/cases";
+import {
+  getAvailableTopicsForCase,
+  hasVersusClassifierInCase,
+} from "@/lib/curriculum-links";
 import { CaseDatasetPreview } from "./CaseDatasetPreview";
 import { CasePreparationVisual } from "./CasePreparationVisual";
 import { CaseSimulatorRenderer } from "./CaseSimulatorRenderer";
@@ -32,9 +36,8 @@ const METRIC_TONE_CLASSES: Record<
 
 export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
   const { prev, next } = getAdjacentCases(caseStudy.slug);
-  const relatedLabs = caseStudy.relatedLabSlugs
-    .map((slug) => getTopicBySlug(slug))
-    .filter((t): t is NonNullable<typeof t> => Boolean(t));
+  const relatedLabs = getAvailableTopicsForCase(caseStudy);
+  const showVersusLink = hasVersusClassifierInCase(caseStudy);
 
   return (
     <article className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8 space-y-12">
@@ -272,7 +275,7 @@ export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="rounded-2xl border border-line bg-surface p-5 space-y-3">
             <h3 className="font-editorial text-xl font-semibold text-ink">
-              Explorar el algoritmo por dentro
+              Practica el algoritmo por dentro
             </h3>
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {relatedLabs.map((lab) => (
@@ -297,6 +300,17 @@ export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
                 </Link>
               ))}
             </div>
+            {showVersusLink && (
+              <Link
+                href="/versus"
+                className="inline-flex items-center gap-2 pt-1 text-xs font-medium text-data-a hover:underline"
+              >
+                <Swords className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>
+                  Comparar este clasificador frente a otros en Modo Versus →
+                </span>
+              </Link>
+            )}
           </div>
 
           <div className="rounded-2xl border border-line bg-surface p-5 space-y-3">

@@ -2,12 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Lightbulb } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Briefcase,
+  ChevronDown,
+  Lightbulb,
+  Swords,
+} from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { ConceptChip } from "@/components/concepts/ConceptChip";
 import { TheoryGuideModal } from "@/components/lab/TheoryGuideModal";
 import type { DifficultyLevel } from "@/data/curriculum";
 import { getGuideBySlug } from "@/data/guides";
+import { getCasesForTopic, isVersusClassifier } from "@/lib/curriculum-links";
 
 export interface GuidedChallenge {
   id: string;
@@ -46,6 +55,8 @@ export function LabLayout({
   const routeSlug = pathname?.match(/^\/tema\/([^/?#]+)/)?.[1];
   const resolvedGuideSlug = guideSlug ?? routeSlug;
   const guide = resolvedGuideSlug ? getGuideBySlug(resolvedGuideSlug) : undefined;
+  const relatedCases = resolvedGuideSlug ? getCasesForTopic(resolvedGuideSlug) : [];
+  const isVersus = resolvedGuideSlug ? isVersusClassifier(resolvedGuideSlug) : false;
 
   const [activeChallengeId, setActiveChallengeId] = useState<string | null>(null);
   const [hoodOpen, setHoodOpen] = useState(false);
@@ -216,6 +227,72 @@ export function LabLayout({
           </div>
         )}
       </section>
+
+      {(relatedCases.length > 0 || isVersus) && (
+        <section className="rounded-2xl border border-line bg-surface p-5 space-y-3">
+          {relatedCases.length === 1 ? (
+            <Link
+              href={`/casos/${relatedCases[0].slug}`}
+              className="group flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-canvas px-4 py-3 transition-colors hover:border-data-b/50 hover:bg-data-b/5"
+            >
+              <span className="flex min-w-0 items-center gap-2.5 text-sm font-medium text-ink group-hover:text-data-b transition-colors">
+                <Briefcase className="h-4 w-4 shrink-0 text-data-b" aria-hidden="true" />
+                <span className="text-pretty">
+                  Ver {title} aplicado a un caso real: {relatedCases[0].title}
+                </span>
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-2 text-xs text-ink-secondary">
+                <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 font-medium">
+                  {relatedCases[0].industryLabel}
+                </span>
+                <ArrowRight
+                  className="h-4 w-4 text-ink-muted group-hover:text-data-b transition-colors"
+                  aria-hidden="true"
+                />
+              </span>
+            </Link>
+          ) : relatedCases.length > 1 ? (
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2 text-sm font-semibold text-ink">
+                <Briefcase className="h-4 w-4 shrink-0 text-data-b" aria-hidden="true" />
+                <span>Ver {title} aplicado a casos reales</span>
+              </div>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {relatedCases.map((caseStudy) => (
+                  <Link
+                    key={caseStudy.slug}
+                    href={`/casos/${caseStudy.slug}`}
+                    className="group flex items-center justify-between gap-3 rounded-xl border border-line bg-canvas px-4 py-3 transition-colors hover:border-data-b/50 hover:bg-data-b/5"
+                  >
+                    <div className="min-w-0">
+                      <span className="block text-xs text-ink-muted">
+                        {caseStudy.industryLabel}
+                      </span>
+                      <span className="block truncate text-sm font-medium text-ink group-hover:text-data-b transition-colors">
+                        {caseStudy.title}
+                      </span>
+                    </div>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 text-ink-muted group-hover:text-data-b transition-colors"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {isVersus && (
+            <Link
+              href="/versus"
+              className="inline-flex items-center gap-2 text-xs font-medium text-data-a hover:underline"
+            >
+              <Swords className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Comparar en Modo Versus →</span>
+            </Link>
+          )}
+        </section>
+      )}
 
       {guide && (
         <TheoryGuideModal
