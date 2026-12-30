@@ -2995,6 +2995,168 @@ function AttentionDiagram() {
   );
 }
 
+function BanditsDiagram() {
+  // Escala horizontal: valor in [0, 2.3] -> width max 360px
+  const bw = (v: number) => (v / 2.3) * 360;
+
+  return (
+    <svg
+      viewBox="0 0 640 218"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Comparativa UCB1 entre Brazo A con bajo bono de incertidumbre y Brazo B con alto bono por pocas tiradas"
+    >
+      <rect x="28" y="18" width="584" height="168" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      {/* Brazo A */}
+      <text x="54" y="64" fontSize="12.5" fontWeight="700" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>Brazo A</text>
+      <text x="54" y="80" fontSize="10" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>N = 18 tiradas</text>
+      <rect x="158" y="48" width={bw(0.50)} height="32" rx="6" fill="#2563EB" />
+      <rect x={158 + bw(0.50) + 2} y="48" width={bw(0.57)} height="32" rx="6" fill="#93C5FD" />
+      <text x={158 + bw(0.50) / 2} y="68" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFFFFF" style={{ fontFamily: "var(--font-mono)" }}>0,50</text>
+      <text x={158 + bw(0.50) + 2 + bw(0.57) / 2} y="68" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>+0,57</text>
+      <text x={158 + bw(1.07) + 12} y="68" fontSize="11.5" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>= 1,07</text>
+
+      {/* Brazo B */}
+      <text x="54" y="128" fontSize="12.5" fontWeight="700" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>Brazo B</text>
+      <text x="54" y="144" fontSize="10" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>N = 2 tiradas</text>
+      <rect x="158" y="112" width={bw(0.40)} height="32" rx="6" fill="#2563EB" />
+      <rect x={158 + bw(0.40) + 2} y="112" width={bw(1.71)} height="32" rx="6" fill="#D97706" />
+      <text x={158 + bw(0.40) / 2} y="132" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFFFFF" style={{ fontFamily: "var(--font-mono)" }}>0,40</text>
+      <text x={158 + bw(0.40) + 2 + bw(1.71) / 2} y="132" textAnchor="middle" fontSize="11" fontWeight="700" fill="#FFFFFF" style={{ fontFamily: "var(--font-mono)" }}>bono +1,71</text>
+      <text x={158 + bw(2.11) + 12} y="132" fontSize="12" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>= 2,11 ✓</text>
+
+      {/* Leyenda */}
+      <g transform="translate(158, 166)">
+        <rect x="0" y="-8" width="12" height="10" rx="2" fill="#2563EB" />
+        <text x="18" y="1" fontSize="10" fill="#4B5563" style={{ fontFamily: "var(--font-sans)" }}>Explotación Q(a)</text>
+        <rect x="130" y="-8" width="12" height="10" rx="2" fill="#D97706" />
+        <text x="148" y="1" fontSize="10" fill="#4B5563" style={{ fontFamily: "var(--font-sans)" }}>Exploración c·√(ln t / N)</text>
+      </g>
+
+      <text x="320" y="206" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        UCB1 elige B por su alta incertidumbre; al probarlo más veces su bono bajará solo
+      </text>
+    </svg>
+  );
+}
+
+function QLearningDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 218"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Propagación hacia atrás de la recompensa en Q-Learning comparando gamma 0.9 frente a gamma 0.2"
+    >
+      <rect x="28" y="18" width="584" height="168" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      {/* 3 casillas Gridworld */}
+      <rect x="64" y="54" width="136" height="84" rx="12" fill="#FFFFFF" stroke="#2563EB" strokeWidth="2.2" />
+      <text x="132" y="80" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#111827" style={{ fontFamily: "var(--font-mono)" }}>Estado s</text>
+      <text x="132" y="102" textAnchor="middle" fontSize="11" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>γ=0,9 → +4,0</text>
+      <text x="132" y="122" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>γ=0,2 → +0,5</text>
+
+      {/* Flecha s -> s' */}
+      <line x1="204" y1="96" x2="256" y2="96" stroke="#111827" strokeWidth="2.2" />
+      <polygon points="256,91 265,96 256,101" fill="#111827" />
+      <text x="234" y="84" textAnchor="middle" fontSize="10" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>r = −1</text>
+
+      <rect x="268" y="54" width="128" height="84" rx="12" fill="#DBEAFE" stroke="#2563EB" strokeWidth="2" />
+      <text x="332" y="86" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>Estado s′</text>
+      <text x="332" y="110" textAnchor="middle" fontSize="12" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>máx Q = +10</text>
+
+      {/* Flecha s' -> Meta */}
+      <line x1="400" y1="96" x2="452" y2="96" stroke="#059669" strokeWidth="2.2" />
+      <polygon points="452,91 461,96 452,101" fill="#059669" />
+
+      <rect x="464" y="54" width="112" height="84" rx="12" fill="#D1FAE5" stroke="#059669" strokeWidth="2.2" />
+      <text x="520" y="92" textAnchor="middle" fontSize="13" fontWeight="700" fill="#065F46" style={{ fontFamily: "var(--font-sans)" }}>Meta</text>
+      <text x="520" y="114" textAnchor="middle" fontSize="12" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>+10</text>
+
+      {/* Flecha Bellman hacia atrás */}
+      <path d="M 332 146 Q 232 174 132 146" fill="none" stroke="#059669" strokeWidth="2" strokeDasharray="5 3" />
+      <text x="232" y="172" textAnchor="middle" fontSize="10" fontWeight="600" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>
+        Bellman propaga el valor futuro hacia atrás
+      </text>
+
+      <text x="320" y="206" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        α = 0,5 · γ alto (previsor) lleva la meta lejos; γ bajo (miope) la atenúa rápido
+      </text>
+    </svg>
+  );
+}
+
+function SeriesTemporalesDiagram() {
+  const sx = (i: number) => 62 + (i / 5) * 212;
+  const syRaw = (v: number) => 166 - ((v - 96) / 30) * 114;
+  const syDiff = (v: number) => 166 - ((v - 2) / 5) * 114;
+
+  const rawPts = [100, 104, 109, 113, 118].map((v, i) => `${sx(i).toFixed(1)},${syRaw(v).toFixed(1)}`);
+
+  return (
+    <svg
+      viewBox="0 0 640 222"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Serie temporal creciente con pronóstico junto a su versión diferenciada d igual 1 estacionaria"
+    >
+      {/* Izquierda: Serie original */}
+      <g>
+        <text x="166" y="24" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Original (no estacionaria)
+        </text>
+        <rect x="34" y="38" width="264" height="146" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+        <polyline points={rawPts.join(" ")} fill="none" stroke="#2563EB" strokeWidth="2.8" />
+        <line x1={sx(4)} y1={syRaw(118)} x2={sx(5)} y2={syRaw(122.7)} stroke="#059669" strokeWidth="2.6" strokeDasharray="5 3" />
+        {[100, 104, 109, 113, 118].map((v, i) => (
+          <circle key={i} cx={sx(i)} cy={syRaw(v)} r="4.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.2" />
+        ))}
+        <circle cx={sx(5)} cy={syRaw(122.7)} r="5.5" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x={sx(5) - 4} y={syRaw(122.7) - 10} textAnchor="end" fontSize="10" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>ŷ₆=122,7</text>
+        <text x="166" y="175" textAnchor="middle" fontSize="9.5" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>tendencia creciente constante</text>
+      </g>
+
+      {/* Flecha */}
+      <g>
+        <line x1="306" y1="112" x2="334" y2="112" stroke="#D97706" strokeWidth="2.4" />
+        <polygon points="334,107 342,112 334,117" fill="#D97706" />
+        <text x="324" y="99" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>d = 1</text>
+      </g>
+
+      {/* Derecha: Diferenciada Δy */}
+      <g>
+        <text x="478" y="24" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Diferenciada Δy (estacionaria)
+        </text>
+        <rect x="346" y="38" width="264" height="146" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+        {/* Media 4.5 */}
+        <line x1="364" y1={syDiff(4.5)} x2="594" y2={syDiff(4.5)} stroke="#9CA3AF" strokeDasharray="4 4" />
+        <text x="368" y={syDiff(4.5) - 6} fontSize="9" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>media 4,5</text>
+
+        <polyline
+          points={[4, 5, 4, 5].map((v, i) => `${(392 + i * 54).toFixed(1)},${syDiff(v).toFixed(1)}`).join(" ")}
+          fill="none"
+          stroke="#D97706"
+          strokeWidth="2.8"
+        />
+        {[4, 5, 4, 5].map((v, i) => (
+          <g key={i}>
+            <circle cx={392 + i * 54} cy={syDiff(v)} r="5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.2" />
+            <text x={392 + i * 54} y={syDiff(v) + (v === 5 ? -10 : 16)} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>+{v}</text>
+          </g>
+        ))}
+        <circle cx="578" cy={syDiff(4.7)} r="5.5" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="578" y={syDiff(4.7) + 18} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>+4,7</text>
+      </g>
+
+      <text x="320" y="208" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Validar siempre en orden cronológico · suavizar cambios Δy con α = 0,5
+      </text>
+    </svg>
+  );
+}
+
 const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "espacio-features": EspacioFeaturesDiagram,
   "funciones-perdida": FuncionesPerdidaDiagram,
@@ -3031,6 +3193,9 @@ const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "rnn-lstm": RnnLstmDiagram,
   embeddings: EmbeddingsDiagram,
   "attention-transformers": AttentionDiagram,
+  bandits: BanditsDiagram,
+  "q-learning": QLearningDiagram,
+  "series-temporales": SeriesTemporalesDiagram,
 };
 
 export function hasGuideDiagram(diagramId: GuideDiagramId): boolean {

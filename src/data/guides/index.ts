@@ -7,6 +7,7 @@ import { ENSEMBLES_GUIDES } from "./ensembles";
 import { UNSUPERVISED_GUIDES } from "./unsupervised";
 import { NEURAL_GUIDES } from "./neural";
 import { DEEP_GUIDES } from "./deep";
+import { RL_TIMESERIES_GUIDES } from "./rl-timeseries";
 
 export type {
   FormulaPart,
@@ -24,6 +25,7 @@ const ALL_GUIDES: GuideDefinition[] = [
   ...UNSUPERVISED_GUIDES,
   ...NEURAL_GUIDES,
   ...DEEP_GUIDES,
+  ...RL_TIMESERIES_GUIDES,
   ...CORE_EXTRA_GUIDES,
 ];
 

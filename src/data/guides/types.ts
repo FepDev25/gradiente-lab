@@ -40,7 +40,10 @@ export type GuideDiagramId =
   | "cnn"
   | "rnn-lstm"
   | "embeddings"
-  | "attention-transformers";
+  | "attention-transformers"
+  | "bandits"
+  | "q-learning"
+  | "series-temporales";
 
 export interface FormulaPart {
   symbolLatex: string;
