@@ -3,6 +3,7 @@ import { FUNDAMENTOS_GUIDES } from "./fundamentos";
 import { REGRESION_GUIDES } from "./regresion";
 import { CLASIFICACION_GUIDES } from "./clasificacion";
 import { CORE_EXTRA_GUIDES } from "./core-extra";
+import { ENSEMBLES_GUIDES } from "./ensembles";
 
 export type {
   FormulaPart,
@@ -16,6 +17,7 @@ const ALL_GUIDES: GuideDefinition[] = [
   ...FUNDAMENTOS_GUIDES,
   ...REGRESION_GUIDES,
   ...CLASIFICACION_GUIDES,
+  ...ENSEMBLES_GUIDES,
   ...CORE_EXTRA_GUIDES,
 ];
 

@@ -1985,6 +1985,326 @@ function LdaQdaDiagram() {
   );
 }
 
+function BaggingDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Flujo paralelo de Bagging: un dataset genera cuatro muestras bootstrap, cuatro árboles y un promedio con menor varianza"
+    >
+      {/* Dataset origen */}
+      <rect x="24" y="76" width="110" height="72" rx="12" fill="#F7F8FA" stroke="#111827" strokeWidth="1.8" />
+      <text x="79" y="106" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>Dataset</text>
+      <text x="79" y="124" textAnchor="middle" fontSize="10" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>y = 10</text>
+      <text x="79" y="139" textAnchor="middle" fontSize="9" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>σ² = 16</text>
+
+      {/* 4 ramas bootstrap -> árboles -> promedio */}
+      {[
+        { y: 26, label: "D₁ → Árbol 1", pred: "13", c: "#2563EB" },
+        { y: 76, label: "D₂ → Árbol 2", pred: "7", c: "#D97706" },
+        { y: 126, label: "D₃ → Árbol 3", pred: "12", c: "#2563EB" },
+        { y: 176, label: "D₄ → Árbol 4", pred: "8", c: "#D97706" },
+      ].map((row) => (
+        <g key={row.label}>
+          <path d={`M 134 112 C 175 112 175 ${row.y + 18} 214 ${row.y + 18}`} fill="none" stroke="#CBD5E1" strokeWidth="1.8" />
+          <rect x="216" y={row.y} width="166" height="36" rx="10" fill="#FFFFFF" stroke={row.c} strokeWidth="1.6" />
+          <text x="278" y={row.y + 22} textAnchor="middle" fontSize="11" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+            {row.label}
+          </text>
+          <text x="356" y={row.y + 22} textAnchor="middle" fontSize="11.5" fontWeight="700" fill={row.c} style={{ fontFamily: "var(--font-mono)" }}>
+            {row.pred}
+          </text>
+          <path d={`M 382 ${row.y + 18} C 422 ${row.y + 18} 422 112 458 112`} fill="none" stroke="#CBD5E1" strokeWidth="1.8" />
+        </g>
+      ))}
+
+      {/* Nodo promedio */}
+      <rect x="460" y="70" width="156" height="84" rx="14" fill="#D1FAE5" stroke="#059669" strokeWidth="2.2" />
+      <text x="538" y="96" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#065F46" style={{ fontFamily: "var(--font-sans)" }}>Promedio Bagging</text>
+      <text x="538" y="122" textAnchor="middle" fontSize="18" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>ŷ = 10,0</text>
+      <text x="538" y="142" textAnchor="middle" fontSize="10" fontWeight="600" fill="#065F46" style={{ fontFamily: "var(--font-mono)" }}>Var = 16 / 4 = 4,0</text>
+    </svg>
+  );
+}
+
+function RandomForestDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Comparativa de varianza entre Bagging con alta correlación entre árboles y Random Forest con subconjuntos aleatorios de variables"
+    >
+      {/* Bagging */}
+      <g>
+        <text x="165" y="24" textAnchor="middle" fontSize="13" fontWeight="600" fill="#DC2626" style={{ fontFamily: "var(--font-sans)" }}>
+          Bagging puro (todas las features)
+        </text>
+        <rect x="40" y="38" width="250" height="148" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        <text x="165" y="64" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+          Correlación entre árboles ρ = 0,70
+        </text>
+        {/* Barra piso ρσ² */}
+        <rect x="65" y="92" width="194" height="34" rx="7" fill="#FEE2E2" stroke="#DC2626" />
+        <rect x="65" y="92" width="188" height="34" rx="7" fill="#DC2626" fillOpacity="0.82" />
+        <text x="159" y="114" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#FFFFFF" style={{ fontFamily: "var(--font-mono)" }}>
+          piso ρσ² = 7,00
+        </text>
+        <text x="165" y="156" textAnchor="middle" fontSize="12" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>
+          Var total (B=20) = 7,15
+        </text>
+      </g>
+
+      {/* Random Forest */}
+      <g>
+        <text x="475" y="24" textAnchor="middle" fontSize="13" fontWeight="600" fill="#059669" style={{ fontFamily: "var(--font-sans)" }}>
+          Random Forest (max_features ≈ √d)
+        </text>
+        <rect x="350" y="38" width="250" height="148" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        <text x="475" y="64" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+          Correlación entre árboles ρ = 0,20
+        </text>
+        {/* Barra reducida (escala misma: 7.15 -> 194px, 2.40 -> 65px) */}
+        <rect x="375" y="92" width="194" height="34" rx="7" fill="#E2E6EC" />
+        <rect x="375" y="92" width="54" height="34" rx="7" fill="#059669" />
+        <rect x="429" y="92" width="12" height="34" rx="2" fill="#2563EB" />
+        <text x="454" y="114" fontSize="11" fontWeight="700" fill="#065F46" style={{ fontFamily: "var(--font-mono)" }}>
+          2,00 + 0,40
+        </text>
+        <text x="475" y="156" textAnchor="middle" fontSize="12" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>
+          Var total (B=20) = 2,40
+        </text>
+      </g>
+
+      <text x="320" y="212" textAnchor="middle" fontSize="11" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Elegir subconjuntos aleatorios por nodo reduce ρ y baja casi 3× la varianza final
+      </text>
+    </svg>
+  );
+}
+
+function AdaBoostDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 220"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Reponderación de ejemplos en AdaBoost entre Ronda 1 y Ronda 2"
+    >
+      {/* Ronda 1 */}
+      <g>
+        <text x="150" y="24" textAnchor="middle" fontSize="13" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Ronda 1 · Pesos iguales
+        </text>
+        <rect x="36" y="38" width="228" height="142" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        <line x1="184" y1="38" x2="184" y2="180" stroke="#111827" strokeWidth="2" strokeDasharray="5 4" />
+        {[
+          { x: 78, y: 108, ok: true },
+          { x: 118, y: 84, ok: true },
+          { x: 148, y: 134, ok: true },
+          { x: 218, y: 108, ok: false },
+        ].map((p, i) => (
+          <g key={i}>
+            <circle cx={p.x} cy={p.y} r="13" fill={p.ok ? "#DBEAFE" : "#FEE2E2"} stroke={p.ok ? "#2563EB" : "#DC2626"} strokeWidth="2" />
+            <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize="9.5" fontWeight="700" fill={p.ok ? "#1E40AF" : "#991B1B"} style={{ fontFamily: "var(--font-mono)" }}>
+              25%
+            </text>
+          </g>
+        ))}
+        <text x="218" y="84" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-sans)" }}>
+          fallo
+        </text>
+        <text x="150" y="202" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+          ε₁ = 0,25 → voto α₁ = 0,549
+        </text>
+      </g>
+
+      {/* Flecha */}
+      <g>
+        <line x1="280" y1="108" x2="352" y2="108" stroke="#D97706" strokeWidth="2.5" />
+        <polygon points="352,102 364,108 352,114" fill="#D97706" />
+        <text x="320" y="94" textAnchor="middle" fontSize="10" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>
+          × e^(±α₁)
+        </text>
+      </g>
+
+      {/* Ronda 2 */}
+      <g>
+        <text x="490" y="24" textAnchor="middle" fontSize="13" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Ronda 2 · Pesos actualizados
+        </text>
+        <rect x="376" y="38" width="228" height="142" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        {[
+          { x: 418, y: 108, r: 10, t: "17%" },
+          { x: 458, y: 84, r: 10, t: "17%" },
+          { x: 488, y: 134, r: 10, t: "17%" },
+        ].map((p, i) => (
+          <g key={i}>
+            <circle cx={p.x} cy={p.y} r={p.r} fill="#DBEAFE" stroke="#2563EB" strokeWidth="1.8" />
+            <text x={p.x} y={p.y + 22} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>
+              {p.t}
+            </text>
+          </g>
+        ))}
+        <circle cx="554" cy="108" r="24" fill="#FEE2E2" stroke="#DC2626" strokeWidth="2.5" />
+        <text x="554" y="112" textAnchor="middle" fontSize="12" fontWeight="700" fill="#991B1B" style={{ fontFamily: "var(--font-mono)" }}>
+          50%
+        </text>
+        <text x="490" y="202" textAnchor="middle" fontSize="10.5" fill="#DC2626" fontWeight="600" style={{ fontFamily: "var(--font-mono)" }}>
+          El error concentra la mitad del peso
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function GradientBoostingDiagram() {
+  const sy = (v: number) => 168 - (v / 28) * 116;
+  const bar = (xBase: number, vals: number[], c: string) =>
+    vals.map((v, i) => (
+      <g key={i}>
+        <rect x={xBase + i * 38} y={sy(v)} width="26" height={168 - sy(v)} rx="5" fill={c} fillOpacity="0.82" />
+        <text x={xBase + i * 38 + 13} y={sy(v) - 5} textAnchor="middle" fontSize="9.5" fontWeight="700" fill={c} style={{ fontFamily: "var(--font-mono)" }}>
+          {v}
+        </text>
+      </g>
+    ));
+
+  return (
+    <svg
+      viewBox="0 0 640 222"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Actualización aditiva de Gradient Boosting sumando una fracción del árbol de residuos al modelo base"
+    >
+      {/* Panel 1: F0 */}
+      <g>
+        <text x="96" y="24" textAnchor="middle" fontSize="12" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-sans)" }}>Base F₀ = 16</text>
+        <rect x="24" y="36" width="144" height="142" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        {bar(44, [16, 16, 16], "#2563EB")}
+        <text x="96" y="200" textAnchor="middle" fontSize="10.5" fill="#DC2626" fontWeight="600" style={{ fontFamily: "var(--font-mono)" }}>MSE₀ = 34,67</text>
+      </g>
+
+      <text x="190" y="114" textAnchor="middle" fontSize="20" fontWeight="700" fill="#6B7280">+</text>
+
+      {/* Panel 2: 0.5 * h1 */}
+      <g>
+        <text x="286" y="24" textAnchor="middle" fontSize="12" fontWeight="600" fill="#D97706" style={{ fontFamily: "var(--font-sans)" }}>η·h₁ (η = 0,5)</text>
+        <rect x="214" y="36" width="144" height="142" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        <line x1="226" y1="112" x2="346" y2="112" stroke="#9CA3AF" strokeDasharray="3 3" />
+        {[
+          { x: 234, v: -2 },
+          { x: 272, v: -2 },
+          { x: 310, v: 4 },
+        ].map((b, i) => (
+          <g key={i}>
+            <rect
+              x={b.x}
+              y={b.v >= 0 ? 112 - b.v * 10 : 112}
+              width="26"
+              height={Math.abs(b.v) * 10}
+              rx="4"
+              fill="#D97706"
+              fillOpacity="0.85"
+            />
+            <text
+              x={b.x + 13}
+              y={b.v >= 0 ? 112 - b.v * 10 - 5 : 112 + Math.abs(b.v) * 10 + 13}
+              textAnchor="middle"
+              fontSize="10"
+              fontWeight="700"
+              fill="#92400E"
+              style={{ fontFamily: "var(--font-mono)" }}
+            >
+              {b.v > 0 ? `+${b.v}` : b.v}
+            </text>
+          </g>
+        ))}
+        <text x="286" y="200" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>corrige residuos</text>
+      </g>
+
+      <text x="380" y="114" textAnchor="middle" fontSize="20" fontWeight="700" fill="#6B7280">=</text>
+
+      {/* Panel 3: F1 */}
+      <g>
+        <text x="486" y="24" textAnchor="middle" fontSize="12" fontWeight="600" fill="#059669" style={{ fontFamily: "var(--font-sans)" }}>F₁ actualizado (vs y=[10,14,24])</text>
+        <rect x="404" y="36" width="164" height="142" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        {bar(434, [14, 14, 20], "#059669")}
+        {/* Marcas reales y = [10, 14, 24] */}
+        {[10, 14, 24].map((yv, i) => (
+          <line key={i} x1={430 + i * 38} y1={sy(yv)} x2={464 + i * 38} y2={sy(yv)} stroke="#111827" strokeWidth="2.2" />
+        ))}
+        <text x="486" y="200" textAnchor="middle" fontSize="10.5" fill="#059669" fontWeight="700" style={{ fontFamily: "var(--font-mono)" }}>MSE₁ = 10,67 (−69,2%)</text>
+      </g>
+    </svg>
+  );
+}
+
+function XgboostStackingDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Izquierda: criterio de poda regularizada por gamma en XGBoost. Derecha: arquitectura de Stacking con meta-modelo."
+    >
+      {/* Izquierda: XGBoost poda */}
+      <g>
+        <text x="155" y="24" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          XGBoost · Poda por γ
+        </text>
+        <rect x="24" y="38" width="262" height="156" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+        <rect x="78" y="54" width="154" height="36" rx="9" fill="#FFFFFF" stroke="#2563EB" strokeWidth="1.6" />
+        <text x="155" y="76" textAnchor="middle" fontSize="11" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+          Mejora bruta = 5,33
+        </text>
+
+        <rect x="44" y="114" width="106" height="58" rx="9" fill="#D1FAE5" stroke="#059669" strokeWidth="1.6" />
+        <text x="97" y="136" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#065F46" style={{ fontFamily: "var(--font-mono)" }}>γ = 2</text>
+        <text x="97" y="156" textAnchor="middle" fontSize="10" fontWeight="600" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>+3,33 ✓ divide</text>
+
+        <rect x="160" y="114" width="106" height="58" rx="9" fill="#FEE2E2" stroke="#DC2626" strokeWidth="1.6" />
+        <text x="213" y="136" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#991B1B" style={{ fontFamily: "var(--font-mono)" }}>γ = 6</text>
+        <text x="213" y="156" textAnchor="middle" fontSize="10" fontWeight="600" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>−0,67 ✕ poda</text>
+
+        <line x1="126" y1="90" x2="97" y2="114" stroke="#059669" strokeWidth="1.6" />
+        <line x1="184" y1="90" x2="213" y2="114" stroke="#DC2626" strokeWidth="1.6" />
+      </g>
+
+      {/* Derecha: Stacking */}
+      <g>
+        <text x="468" y="24" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Stacking · Comité diverso
+        </text>
+        <rect x="316" y="38" width="300" height="156" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+        {[
+          { y: 54, label: "Logística", c: "#2563EB" },
+          { y: 98, label: "Random Forest", c: "#D97706" },
+          { y: 142, label: "Boosting / SVM", c: "#2563EB" },
+        ].map((m) => (
+          <g key={m.label}>
+            <rect x="334" y={m.y} width="114" height="34" rx="9" fill="#FFFFFF" stroke={m.c} strokeWidth="1.6" />
+            <text x="391" y={m.y + 21} textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+              {m.label}
+            </text>
+            <line x1="448" y1={m.y + 17} x2="494" y2="115" stroke="#9CA3AF" strokeWidth="1.6" />
+          </g>
+        ))}
+
+        <rect x="496" y="84" width="104" height="62" rx="11" fill="#D1FAE5" stroke="#059669" strokeWidth="2" />
+        <text x="548" y="110" textAnchor="middle" fontSize="11" fontWeight="700" fill="#065F46" style={{ fontFamily: "var(--font-sans)" }}>Meta-modelo</text>
+        <text x="548" y="128" textAnchor="middle" fontSize="9.5" fill="#065F46" style={{ fontFamily: "var(--font-mono)" }}>out-of-fold</text>
+      </g>
+
+      <text x="320" y="214" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Regularización + histogramas aceleran boosting · Stacking combina familias distintas
+      </text>
+    </svg>
+  );
+}
+
 const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "espacio-features": EspacioFeaturesDiagram,
   "funciones-perdida": FuncionesPerdidaDiagram,
@@ -2002,6 +2322,11 @@ const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   svm: SvmDiagram,
   "arboles-decision": ArbolesDecisionDiagram,
   "lda-qda": LdaQdaDiagram,
+  bagging: BaggingDiagram,
+  "random-forest": RandomForestDiagram,
+  adaboost: AdaBoostDiagram,
+  "gradient-boosting": GradientBoostingDiagram,
+  "xgboost-stacking": XgboostStackingDiagram,
   kmeans: KMeansDiagram,
   mlp: MlpDiagram,
 };

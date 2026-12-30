@@ -22,6 +22,11 @@ export type GuideDiagramId =
   | "svm"
   | "arboles-decision"
   | "lda-qda"
+  | "bagging"
+  | "random-forest"
+  | "adaboost"
+  | "gradient-boosting"
+  | "xgboost-stacking"
   | "kmeans"
   | "mlp";
 
