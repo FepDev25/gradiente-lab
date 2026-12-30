@@ -166,7 +166,7 @@ export function OverfittingWidget() {
             <span className="font-mono-tabular font-semibold text-data-a">{trainMse.toFixed(3)}</span>
           </div>
           <div className="h-1.5 rounded-full bg-line overflow-hidden">
-            <div className="h-full bg-data-a" style={{ width: `${Math.min(100, trainMse * 180)}%` }} />
+            <div className="h-full bg-data-a" style={{ width: `${Math.min(100, trainMse * 180).toFixed(2)}%` }} />
           </div>
         </div>
         <div className="rounded-lg border border-line bg-subtle/60 px-2.5 py-1.5 space-y-1">
@@ -175,7 +175,7 @@ export function OverfittingWidget() {
             <span className="font-mono-tabular font-semibold text-data-b">{Math.min(testMse, 9.99).toFixed(3)}</span>
           </div>
           <div className="h-1.5 rounded-full bg-line overflow-hidden">
-            <div className="h-full bg-data-b" style={{ width: `${Math.min(100, testMse * 180)}%` }} />
+            <div className="h-full bg-data-b" style={{ width: `${Math.min(100, testMse * 180).toFixed(2)}%` }} />
           </div>
         </div>
       </div>

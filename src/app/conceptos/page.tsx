@@ -45,7 +45,7 @@ export default function ConceptosPage() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="lexicon mx-auto max-w-7xl px-4 py-8 sm:py-10 sm:px-6 lg:px-8">
       {/* Header */}
       <header className="max-w-3xl">
         <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
@@ -56,9 +56,7 @@ export default function ConceptosPage() {
           Léxico Visual
         </h1>
         <p className="mt-3 text-base sm:text-lg text-ink-secondary leading-relaxed text-pretty">
-          Los fundamentos que suelen dar por sabidos los cursos de Inteligencia Artificial:
-          explicados en una frase, conectados con cada algoritmo y acompañados de
-          micro-laboratorios que puedes manipular en cinco segundos.
+          Busca un término, prueba su ejemplo y descubre en qué algoritmos se usa.
         </p>
       </header>
 
@@ -73,7 +71,8 @@ export default function ConceptosPage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Buscar por término (ej. gradiente, coseno, overfitting, Gini...)"
+              aria-label="Buscar concepto"
+              placeholder="Buscar concepto o término en inglés"
               className="w-full rounded-lg border border-line bg-canvas py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-data-a focus:outline-none focus:ring-2 focus:ring-data-a/15"
             />
           </div>
@@ -183,7 +182,7 @@ export default function ConceptosPage() {
               <section key={family.id} className="space-y-4">
                 <div className="flex flex-col gap-1 border-b border-line pb-3 sm:flex-row sm:items-end sm:justify-between">
                   <div>
-                    <h2 className="font-editorial text-2xl font-semibold text-ink">
+                    <h2 className="font-editorial text-3xl font-semibold text-ink">
                       {family.title}
                     </h2>
                     <p className="text-sm text-ink-secondary">{family.description}</p>
@@ -244,7 +243,7 @@ function ConceptCard({
             {family?.shortTitle} ·{" "}
             <span className="font-mono-tabular">{concept.englishTerm}</span>
           </span>
-          <h3 className="mt-1 font-editorial text-xl font-semibold text-ink leading-snug">
+          <h3 className="mt-1 font-editorial text-2xl font-semibold text-ink leading-snug">
             {concept.term}
           </h3>
         </div>

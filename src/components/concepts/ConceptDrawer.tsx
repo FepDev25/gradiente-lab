@@ -51,7 +51,7 @@ export function ConceptDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-line bg-surface shadow-2xl"
+            className="lexicon relative z-10 flex h-full w-full max-w-xl flex-col border-l border-line bg-surface shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
               <div>
@@ -62,7 +62,7 @@ export function ConceptDrawer() {
                 )}
                 <h2
                   id="concept-drawer-title"
-                  className="mt-1 font-editorial text-2xl font-semibold text-ink leading-tight"
+                  className="mt-1 font-editorial text-3xl font-semibold text-ink leading-tight"
                 >
                   {concept.term}
                 </h2>
