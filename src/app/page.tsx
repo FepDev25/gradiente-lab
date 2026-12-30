@@ -33,7 +33,7 @@ export default function HomePage() {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
                 <span className="h-2 w-2 rounded-full bg-data-ok" aria-hidden="true" />
-                <span>Fase 2 · 6 laboratorios activos en el navegador</span>
+                <span>Fase 3 · 13 laboratorios activos + Modo Versus</span>
               </div>
 
               <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-ink leading-[1.08] text-balance max-w-[680px]">
@@ -55,16 +55,22 @@ export default function HomePage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
+                  href="/versus"
+                  className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-medium text-ink hover:bg-subtle hover:border-line-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-a"
+                >
+                  <span>Modo Versus</span>
+                </Link>
+                <Link
                   href="/conceptos"
                   className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-5 py-2.5 text-sm font-medium text-ink hover:bg-subtle hover:border-line-strong transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-a"
                 >
-                  <span>Ver Léxico Visual</span>
+                  <span>Léxico Visual</span>
                 </Link>
               </div>
 
               <div className="grid grid-cols-3 gap-4 border-t border-line pt-6 max-w-md">
                 <div>
-                  <p className="font-mono-tabular text-2xl font-semibold text-data-ok">6</p>
+                  <p className="font-mono-tabular text-2xl font-semibold text-data-ok">13</p>
                   <p className="text-xs text-ink-muted">Labs activos</p>
                 </div>
                 <div>

@@ -231,7 +231,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Transforma una combinación lineal en probabilidades mediante sigmoide y softmax.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["descenso-gradiente"],
     conceptIds: ["frontera-decision", "funcion-perdida", "roc-auc"],
   },
@@ -261,7 +261,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Visualiza campanas gaussianas por clase y cómo se combinan probabilidades condicionales.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["espacio-features"],
     conceptIds: ["distribucion-normal", "varianza-desviacion", "frontera-decision"],
   },
@@ -285,7 +285,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Inspecciona cada división rectangular comparando Gini y entropía con poda interactiva.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["metricas-evaluacion"],
     conceptIds: ["entropia-gini", "frontera-decision", "overfitting-underfitting"],
   },
@@ -323,7 +323,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Combina 1, 5, 20 o 100 árboles aleatorizados y comprueba cómo se suaviza la frontera.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["bagging"],
     conceptIds: ["sesgo-varianza", "entropia-gini", "frontera-decision"],
   },
@@ -347,7 +347,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Avanza iteración por iteración viendo cómo cada nuevo árbol corrige los residuos acumulados.",
     difficulty: "Avanzado",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["adaboost", "descenso-gradiente"],
     conceptIds: ["gradiente", "learning-rate", "sesgo-varianza"],
   },
@@ -385,7 +385,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Descubre clústeres de formas arbitrarias por densidad ajustando ε y mínimo de vecinos.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["kmeans"],
     conceptIds: ["distancia-euclidiana", "outlier", "parametro-hiperparametro"],
   },
@@ -421,7 +421,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Rota ejes 3D para encontrar las direcciones de máxima varianza y mide la información retenida.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["espacio-features"],
     conceptIds: ["vector-espacio", "varianza-desviacion", "normalizacion"],
   },

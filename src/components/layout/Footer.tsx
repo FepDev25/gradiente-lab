@@ -36,6 +36,24 @@ export function Footer() {
             <Link href="/tema/kmeans" className="hover:text-ink transition-colors">
               K-Means
             </Link>
+            <Link href="/versus" className="hover:text-ink transition-colors font-medium text-ink">
+              Modo Versus
+            </Link>
+            <Link href="/tema/arboles-decision" className="hover:text-ink transition-colors">
+              Árboles
+            </Link>
+            <Link href="/tema/random-forest" className="hover:text-ink transition-colors">
+              Random Forest
+            </Link>
+            <Link href="/tema/gradient-boosting" className="hover:text-ink transition-colors">
+              Boosting
+            </Link>
+            <Link href="/tema/dbscan" className="hover:text-ink transition-colors">
+              DBSCAN
+            </Link>
+            <Link href="/tema/pca" className="hover:text-ink transition-colors">
+              PCA
+            </Link>
             <Link href="/tema/mlp" className="hover:text-ink transition-colors">
               MLP
             </Link>
@@ -43,7 +61,7 @@ export function Footer() {
         </div>
         <div className="mt-8 flex flex-col gap-2 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>Ejecución 100% en el cliente · Sin servidor ni dependencias de GPU.</p>
-          <p className="font-mono-tabular">Fase 2 · 6 laboratorios activos · Edición en español</p>
+          <p className="font-mono-tabular">Fase 3 · 13 laboratorios activos + Modo Versus</p>
         </div>
       </div>
     </footer>

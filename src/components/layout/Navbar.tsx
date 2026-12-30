@@ -6,9 +6,9 @@ import { BookOpen, FlaskConical, Menu, Search, X } from "lucide-react";
 import { useState } from "react";
 
 const NAV_ITEMS = [
-  { href: "/#mapa", label: "Mapa de Temas", match: "/" },
+  { href: "/#mapa", label: "Laboratorios (13)", match: "/" },
+  { href: "/versus", label: "Modo Versus", match: "/versus" },
   { href: "/conceptos", label: "Léxico Visual", match: "/conceptos" },
-  { href: "/#mapa", label: "Laboratorios (6)", match: "/tema" },
 ];
 
 export function Navbar() {
