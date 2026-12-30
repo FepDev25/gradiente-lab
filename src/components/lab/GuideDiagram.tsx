@@ -2780,6 +2780,221 @@ function BackpropagationDiagram() {
   );
 }
 
+function CnnDiagram() {
+  const cell = (x: number, y: number, val: string, bg: string, fg: string) => (
+    <g key={`${x}-${y}`}>
+      <rect x={x} y={y} width="38" height="38" rx="6" fill={bg} stroke="#CBD5E1" />
+      <text x={x + 19} y={y + 24} textAnchor="middle" fontSize="13" fontWeight="700" fill={fg} style={{ fontFamily: "var(--font-mono)" }}>
+        {val}
+      </text>
+    </g>
+  );
+
+  return (
+    <svg
+      viewBox="0 0 640 220"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Convolución de un parche con borde vertical por un filtro Sobel 3x3 dando +4, seguido de Max Pooling 2x2"
+    >
+      {/* Parche I */}
+      <text x="86" y="26" textAnchor="middle" fontSize="12" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-sans)" }}>Parche 3×3 (borde)</text>
+      {[0, 0, 1, 0, 0, 1, 0, 0, 1].map((v, i) =>
+        cell(26 + (i % 3) * 42, 42 + Math.floor(i / 3) * 42, String(v), v ? "#DBEAFE" : "#F7F8FA", v ? "#1E40AF" : "#6B7280"),
+      )}
+
+      <text x="172" y="109" textAnchor="middle" fontSize="20" fontWeight="700" fill="#6B7280">∗</text>
+
+      {/* Kernel Sobel */}
+      <text x="256" y="26" textAnchor="middle" fontSize="12" fontWeight="600" fill="#D97706" style={{ fontFamily: "var(--font-sans)" }}>Filtro Sobel K</text>
+      {["−1", "0", "+1", "−2", "0", "+2", "−1", "0", "+1"].map((v, i) =>
+        cell(196 + (i % 3) * 42, 42 + Math.floor(i / 3) * 42, v, v.startsWith("+") ? "#FEF3C7" : v.startsWith("−") ? "#FEE2E2" : "#F7F8FA", v.startsWith("+") ? "#92400E" : v.startsWith("−") ? "#991B1B" : "#6B7280"),
+      )}
+
+      <text x="342" y="109" textAnchor="middle" fontSize="20" fontWeight="700" fill="#6B7280">=</text>
+
+      {/* Activación */}
+      <rect x="364" y="66" width="84" height="72" rx="12" fill="#D1FAE5" stroke="#059669" strokeWidth="2.2" />
+      <text x="406" y="102" textAnchor="middle" fontSize="22" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>+4</text>
+      <text x="406" y="122" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#065F46" style={{ fontFamily: "var(--font-sans)" }}>borde activo</text>
+      <text x="406" y="160" textAnchor="middle" fontSize="9.5" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>plano → 0</text>
+
+      {/* Flecha a MaxPool */}
+      <line x1="454" y1="102" x2="486" y2="102" stroke="#6B7280" strokeWidth="2" />
+      <polygon points="486,97 495,102 486,107" fill="#6B7280" />
+
+      {/* Max Pooling */}
+      <text x="556" y="26" textAnchor="middle" fontSize="12" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>MaxPool 2×2</text>
+      {[4, 1, 0, 2].map((v, i) =>
+        cell(502 + (i % 2) * 42, 42 + Math.floor(i / 2) * 42, String(v), v === 4 ? "#FEF3C7" : "#F7F8FA", v === 4 ? "#92400E" : "#6B7280"),
+      )}
+      <text x="544" y="150" textAnchor="middle" fontSize="12" fontWeight="700" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>↓ máx = 4</text>
+
+      <text x="320" y="202" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-sans)" }}>
+        Un mismo filtro 3×3 se desliza por toda la imagen compartiendo sus pesos
+      </text>
+    </svg>
+  );
+}
+
+function RnnLstmDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 222"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Comparación de memoria tras 10 pasos entre RNN simple y las compuertas selectivas de LSTM"
+    >
+      {/* RNN */}
+      <g>
+        <text x="155" y="24" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#DC2626" style={{ fontFamily: "var(--font-sans)" }}>
+          RNN simple · Amnesia (w_h = 0,6)
+        </text>
+        <rect x="26" y="38" width="258" height="148" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+        {[1.0, 0.6, 0.36, 0.22, 0.13, 0.08, 0.05, 0.03, 0.017, 0.006].map((v, i) => (
+          <rect
+            key={i}
+            x={46 + i * 22}
+            y={156 - v * 92}
+            width="15"
+            height={Math.max(3, v * 92)}
+            rx="3"
+            fill="#DC2626"
+            fillOpacity={0.35 + v * 0.65}
+          />
+        ))}
+        <text x="53" y="56" fontSize="9.5" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>t=0: 100%</text>
+        <text x="268" y="146" textAnchor="end" fontSize="9.5" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>t=10: 0,6%</text>
+      </g>
+
+      {/* LSTM */}
+      <g>
+        <text x="468" y="24" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#059669" style={{ fontFamily: "var(--font-sans)" }}>
+          LSTM · Autopista aditiva c_t
+        </text>
+        <rect x="318" y="38" width="298" height="148" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+        {/* Palabra neutra */}
+        <text x="342" y="72" fontSize="10.5" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-sans)" }}>Neutra (f=0,95, i=0,05)</text>
+        <rect x="342" y="82" width="222" height="24" rx="6" fill="#E2E6EC" />
+        <rect x="342" y="82" width="200" height="24" rx="6" fill="#059669" />
+        <text x="442" y="98" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFFFFF" style={{ fontFamily: "var(--font-mono)" }}>c_t = +0,90 (conserva)</text>
+
+        {/* Giro «pero» */}
+        <text x="342" y="136" fontSize="10.5" fontWeight="700" fill="#D97706" style={{ fontFamily: "var(--font-sans)" }}>«pero» (f=0,10, i=0,90)</text>
+        <rect x="342" y="146" width="222" height="24" rx="6" fill="#E2E6EC" />
+        <rect x="342" y="146" width="178" height="24" rx="6" fill="#D97706" />
+        <text x="431" y="162" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#FFFFFF" style={{ fontFamily: "var(--font-mono)" }}>c_t = −0,80 (actualiza)</text>
+      </g>
+
+      <text x="320" y="210" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Las compuertas permiten recordar a largo plazo y olvidar selectivamente en giros
+      </text>
+    </svg>
+  );
+}
+
+function EmbeddingsDiagram() {
+  // x in [-0.9, 1.2] -> [95, 545], y in [0, 1.0] -> [176, 36]
+  const sx = (x: number) => 95 + ((x + 0.9) / 2.1) * 450;
+  const sy = (y: number) => 176 - y * 140;
+
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Espacio de embeddings 2D mostrando la analogía paralela rey menos hombre más mujer igual reina y el ángulo hacia mesa"
+    >
+      <rect x="75" y="18" width="490" height="176" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+      <line x1={sx(0)} y1="26" x2={sx(0)} y2="186" stroke="#CBD5E1" strokeDasharray="3 3" />
+      <line x1="88" y1={sy(0)} x2="552" y2={sy(0)} stroke="#CBD5E1" />
+
+      {/* Traslaciones paralelas hombre -> rey y mujer -> reina */}
+      <line x1={sx(0.1)} y1={sy(0.8)} x2={sx(0.9) - 8} y2={sy(0.8)} stroke="#2563EB" strokeWidth="2.5" />
+      <polygon points={`${sx(0.9)-8},${sy(0.8)-4} ${sx(0.9)},${sy(0.8)} ${sx(0.9)-8},${sy(0.8)+4}`} fill="#2563EB" />
+      <line x1={sx(0.1)} y1={sy(0.2)} x2={sx(0.9) - 8} y2={sy(0.2)} stroke="#059669" strokeWidth="2.5" />
+      <polygon points={`${sx(0.9)-8},${sy(0.2)-4} ${sx(0.9)},${sy(0.2)} ${sx(0.9)-8},${sy(0.2)+4}`} fill="#059669" />
+
+      {/* Rayos desde el origen hacia rey, reina y mesa */}
+      <line x1={sx(0)} y1={sy(0)} x2={sx(0.9)} y2={sy(0.8)} stroke="#2563EB" strokeOpacity="0.35" strokeDasharray="4 3" />
+      <line x1={sx(0)} y1={sy(0)} x2={sx(0.9)} y2={sy(0.2)} stroke="#059669" strokeOpacity="0.35" strokeDasharray="4 3" />
+      <line x1={sx(0)} y1={sy(0)} x2={sx(-0.6)} y2={sy(0.2)} stroke="#DC2626" strokeOpacity="0.45" strokeDasharray="4 3" />
+
+      {/* Puntos */}
+      {[
+        { x: 0.1, y: 0.8, l: "hombre", c: "#4B5563", dy: -12 },
+        { x: 0.9, y: 0.8, l: "rey", c: "#2563EB", dy: -12 },
+        { x: 0.1, y: 0.2, l: "mujer", c: "#4B5563", dy: 19 },
+        { x: 0.9, y: 0.2, l: "reina", c: "#059669", dy: 19 },
+        { x: -0.6, y: 0.2, l: "mesa", c: "#DC2626", dy: -12 },
+      ].map((p) => (
+        <g key={p.l}>
+          <circle cx={sx(p.x)} cy={sy(p.y)} r="7" fill={p.c} stroke="#FFFFFF" strokeWidth="1.5" />
+          <text x={sx(p.x)} y={sy(p.y) + p.dy} textAnchor="middle" fontSize="11" fontWeight="700" fill={p.c} style={{ fontFamily: "var(--font-mono)" }}>
+            {p.l}
+          </text>
+        </g>
+      ))}
+
+      <text x={sx(0.5)} y={sy(0.8) - 10} textAnchor="middle" fontSize="9.5" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>+realeza</text>
+      <text x={sx(0.5)} y={sy(0.2) + 16} textAnchor="middle" fontSize="9.5" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>+realeza</text>
+      <text x="320" y="213" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        cos(rey, reina) ≈ +0,87 · cos(rey, mesa) ≈ −0,50
+      </text>
+    </svg>
+  );
+}
+
+function AttentionDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Arcos de Self-Attention desde la palabra cansado hacia animal con 88 por ciento y calle con 12 por ciento"
+    >
+      <rect x="28" y="18" width="584" height="174" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      {/* Arcos desde 'cansado' (x=496) hacia 'animal' (x=136) y 'calle' (x=316) */}
+      <path d="M 496 122 C 440 28 192 28 136 122" fill="none" stroke="#059669" strokeWidth="6.5" strokeLinecap="round" strokeOpacity="0.88" />
+      <path d="M 496 122 C 452 72 360 72 316 122" fill="none" stroke="#D97706" strokeWidth="2.2" strokeLinecap="round" strokeOpacity="0.8" />
+
+      {/* Etiquetas de peso */}
+      <rect x="262" y="34" width="110" height="22" rx="11" fill="#D1FAE5" stroke="#059669" strokeOpacity="0.5" />
+      <text x="317" y="49" textAnchor="middle" fontSize="11" fontWeight="700" fill="#065F46" style={{ fontFamily: "var(--font-mono)" }}>
+        88,1% (s=2,0)
+      </text>
+
+      <rect x="366" y="76" width="98" height="20" rx="10" fill="#FEF3C7" stroke="#D97706" strokeOpacity="0.5" />
+      <text x="415" y="90" textAnchor="middle" fontSize="10" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>
+        11,9% (s=0,0)
+      </text>
+
+      {/* Tokens */}
+      {[
+        { x: 136, t: "animal", role: "Key k₁ · Value v₁", bg: "#D1FAE5", st: "#059669", fg: "#065F46" },
+        { x: 316, t: "calle", role: "Key k₂ · Value v₂", bg: "#FEF3C7", st: "#D97706", fg: "#92400E" },
+        { x: 496, t: "cansado", role: "Query q (busca)", bg: "#DBEAFE", st: "#2563EB", fg: "#1E40AF" },
+      ].map((tok) => (
+        <g key={tok.t}>
+          <rect x={tok.x - 58} y="122" width="116" height="40" rx="10" fill={tok.bg} stroke={tok.st} strokeWidth="2" />
+          <text x={tok.x} y="147" textAnchor="middle" fontSize="13.5" fontWeight="700" fill={tok.fg} style={{ fontFamily: "var(--font-sans)" }}>
+            «{tok.t}»
+          </text>
+          <text x={tok.x} y="178" textAnchor="middle" fontSize="9.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+            {tok.role}
+          </text>
+        </g>
+      ))}
+
+      <text x="320" y="213" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Softmax(q·Kᵀ / √d_k) → 0,881·v(animal) + 0,119·v(calle)
+      </text>
+    </svg>
+  );
+}
+
 const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "espacio-features": EspacioFeaturesDiagram,
   "funciones-perdida": FuncionesPerdidaDiagram,
@@ -2812,6 +3027,10 @@ const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "funciones-activacion": FuncionesActivacionDiagram,
   mlp: MlpDiagram,
   backpropagation: BackpropagationDiagram,
+  cnn: CnnDiagram,
+  "rnn-lstm": RnnLstmDiagram,
+  embeddings: EmbeddingsDiagram,
+  "attention-transformers": AttentionDiagram,
 };
 
 export function hasGuideDiagram(diagramId: GuideDiagramId): boolean {

@@ -36,7 +36,11 @@ export type GuideDiagramId =
   | "perceptron"
   | "funciones-activacion"
   | "mlp"
-  | "backpropagation";
+  | "backpropagation"
+  | "cnn"
+  | "rnn-lstm"
+  | "embeddings"
+  | "attention-transformers";
 
 export interface FormulaPart {
   symbolLatex: string;
