@@ -117,7 +117,7 @@ export default function DescensoGradientePage() {
       off = document.createElement("canvas");
       contourRef.current = off;
     }
-    const res = 150;
+    const res = 240;
     off.width = res;
     off.height = res;
     const ctx = off.getContext("2d");
@@ -138,23 +138,39 @@ export default function DescensoGradientePage() {
     }
 
     const levels = 14;
+    const bandValues = new Float32Array(res * res);
     for (let i = 0; i < res * res; i++) {
       const norm = Math.max(0, Math.min(1, (values[i] - minV) / surface.maxContour));
-      let [r, g, b] = lossToRgb(norm);
+      bandValues[i] = Math.sqrt(norm) * levels;
+    }
 
-      // Subtle topographic contour lines
-      const band = Math.sqrt(norm) * levels;
-      if (Math.abs(band - Math.round(band)) < 0.045) {
-        r = Math.round(r * 0.86 + 17 * 0.14);
-        g = Math.round(g * 0.86 + 24 * 0.14);
-        b = Math.round(b * 0.86 + 39 * 0.14);
+    for (let gy = 0; gy < res; gy++) {
+      for (let gx = 0; gx < res; gx++) {
+        const i = gy * res + gx;
+        const norm = Math.max(0, Math.min(1, (values[i] - minV) / surface.maxContour));
+        let [r, g, b] = lossToRgb(norm);
+
+        // Uniform-thickness topographic contour lines using screen-space gradient
+        const bv = bandValues[i];
+        const dx = gx < res - 1 ? bandValues[i + 1] - bv : 0;
+        const dy = gy < res - 1 ? bandValues[i + res] - bv : 0;
+        const grad = Math.hypot(dx, dy);
+        if (grad > 1e-4) {
+          const distToLine = Math.abs(bv - Math.round(bv)) / grad;
+          if (distToLine < 0.85) {
+            const strength = Math.max(0, 1 - distToLine / 0.85) * 0.16;
+            r = Math.round(r * (1 - strength) + 17 * strength);
+            g = Math.round(g * (1 - strength) + 24 * strength);
+            b = Math.round(b * (1 - strength) + 39 * strength);
+          }
+        }
+
+        const idx = i * 4;
+        data[idx] = r;
+        data[idx + 1] = g;
+        data[idx + 2] = b;
+        data[idx + 3] = 255;
       }
-
-      const idx = i * 4;
-      data[idx] = r;
-      data[idx + 1] = g;
-      data[idx + 2] = b;
-      data[idx + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
   }, [surface]);

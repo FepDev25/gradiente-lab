@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import { Crosshair, Eraser, PlusCircle, RotateCcw } from "lucide-react";
 import { ConceptTerm } from "@/components/concepts/ConceptTerm";
 import {
@@ -14,6 +14,10 @@ import { DATASET_PRESETS, generateDataset } from "@/lib/ml/datasets";
 import { computeClassificationMetrics } from "@/lib/ml/math";
 import { trainSvm, type SvmKernel } from "@/lib/ml/svm";
 import type { DataPoint, DatasetId } from "@/lib/ml/types";
+
+const emptySubscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 const KERNEL_OPTIONS: Array<{ id: SvmKernel; label: string; short: string }> = [
   { id: "linear", label: "Lineal", short: "Hiperplano recto" },
@@ -38,6 +42,12 @@ export default function SvmLabPage() {
   // Canvas interaction
   const [mode, setMode] = useState<CanvasMode>("probe");
   const [probe, setProbe] = useState<ProbeCoord | null>({ x: 0.0, y: 0.0 });
+  // SMO iterates on IEEE-754 exp/cos thresholds; run strictly on client to avoid SSR/client ULP hydration drift
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    getClientSnapshot,
+    getServerSnapshot
+  );
 
   const points = useMemo(() => {
     if (datasetId === "custom") return customPoints;
@@ -46,8 +56,20 @@ export default function SvmLabPage() {
   }, [datasetId, noise, seed, customPoints]);
 
   const model = useMemo(
-    () => trainSvm(points, { kernel, c, gamma, degree }),
-    [points, kernel, c, gamma, degree]
+    () =>
+      isClient
+        ? trainSvm(points, { kernel, c, gamma, degree })
+        : {
+            options: { kernel, c, gamma, degree },
+            points,
+            alphas: [],
+            b: 0,
+            supportIndices: [],
+            predictMargin: () => 0,
+            predictProb1: () => 0.5,
+            predictLabel: () => 0 as const,
+          },
+    [isClient, points, kernel, c, gamma, degree]
   );
 
   const metrics = useMemo(
@@ -55,8 +77,10 @@ export default function SvmLabPage() {
     [points, model]
   );
 
-  const probeMargin = probe && points.length > 0 ? model.predictMargin(probe.x, probe.y) : null;
-  const probeProb1 = probe && points.length > 0 ? model.predictProb1(probe.x, probe.y) : null;
+  const probeMargin =
+    isClient && probe && points.length > 0 ? model.predictMargin(probe.x, probe.y) : null;
+  const probeProb1 =
+    isClient && probe && points.length > 0 ? model.predictProb1(probe.x, probe.y) : null;
 
   const drawOverlay = useCallback(
     (
@@ -64,30 +88,57 @@ export default function SvmLabPage() {
       toPx: (x: number, y: number) => { x: number; y: number },
       size: number
     ) => {
-      if (points.length < 2) return;
+      if (!isClient || points.length < 2) return;
 
-      // Margin contours f(x) = -1 and f(x) = +1 sampled lightly
+      // Smooth anti-aliased margin contours f(x) = -1 and f(x) = +1
       if (showMargins) {
-        const res = 54;
-        const cell = size / res;
-        ctx.save();
+        const res = 128;
+        const field = new Float32Array(res * res);
         for (let gy = 0; gy < res; gy++) {
           const y = 1 - ((gy + 0.5) / res) * 2;
           for (let gx = 0; gx < res; gx++) {
             const x = ((gx + 0.5) / res) * 2 - 1;
-            const m = model.predictMargin(x, y);
-            const distNeg = Math.abs(m + 1);
-            const distPos = Math.abs(m - 1);
-            if (distNeg < 0.09) {
-              ctx.fillStyle = "rgba(37, 99, 235, 0.35)";
-              ctx.fillRect(gx * cell, gy * cell, cell * 0.75, cell * 0.75);
-            } else if (distPos < 0.09) {
-              ctx.fillStyle = "rgba(217, 119, 6, 0.38)";
-              ctx.fillRect(gx * cell, gy * cell, cell * 0.75, cell * 0.75);
-            }
+            field[gy * res + gx] = model.predictMargin(x, y);
           }
         }
-        ctx.restore();
+        const off = document.createElement("canvas");
+        off.width = res;
+        off.height = res;
+        const octx = off.getContext("2d");
+        if (octx) {
+          const img = octx.createImageData(res, res);
+          for (let gy = 0; gy < res; gy++) {
+            for (let gx = 0; gx < res; gx++) {
+              const i = gy * res + gx;
+              const v = field[i];
+              const dx = gx < res - 1 ? field[i + 1] - v : 0;
+              const dy = gy < res - 1 ? field[i + res] - v : 0;
+              const grad = Math.hypot(dx, dy);
+              if (grad < 1e-4) continue;
+              const dNeg = Math.abs(v + 1) / grad;
+              const dPos = Math.abs(v - 1) / grad;
+              const idx = i * 4;
+              if (dNeg < 1.15) {
+                const a = Math.round((1 - dNeg / 1.15) * 185);
+                img.data[idx] = 37;
+                img.data[idx + 1] = 99;
+                img.data[idx + 2] = 235;
+                img.data[idx + 3] = a;
+              } else if (dPos < 1.15) {
+                const a = Math.round((1 - dPos / 1.15) * 195);
+                img.data[idx] = 217;
+                img.data[idx + 1] = 119;
+                img.data[idx + 2] = 6;
+                img.data[idx + 3] = a;
+              }
+            }
+          }
+          octx.putImageData(img, 0, 0);
+          ctx.save();
+          ctx.imageSmoothingEnabled = true;
+          ctx.drawImage(off, 0, 0, size, size);
+          ctx.restore();
+        }
       }
 
       // Highlight Support Vectors with high-contrast outer rings
@@ -105,7 +156,7 @@ export default function SvmLabPage() {
         ctx.restore();
       }
     },
-    [points, model, showMargins, showSupportVectors]
+    [isClient, points, model, showMargins, showSupportVectors]
   );
 
   const handleSelectDataset = (id: DatasetId) => {
@@ -120,7 +171,7 @@ export default function SvmLabPage() {
     }
   };
 
-  const heatmapKey = `${datasetId}-${noise}-${seed}-${kernel}-${c}-${gamma}-${degree}-${showMargins}-${showSupportVectors}-${customPoints.length}`;
+  const heatmapKey = `${isClient}-${datasetId}-${noise}-${seed}-${kernel}-${c}-${gamma}-${degree}-${showMargins}-${showSupportVectors}-${customPoints.length}`;
 
   const challenges: GuidedChallenge[] = [
     {
