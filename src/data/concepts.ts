@@ -22,7 +22,10 @@ export type ConceptWidgetId =
   | "correlation"
   | "cross-entropy"
   | "sigmoid-softmax"
-  | "r2-rmse";
+  | "r2-rmse"
+  | "bootstrap"
+  | "kernel-trick"
+  | "curse-dimensionality";
 
 export interface ConceptFamilyDefinition {
   id: ConceptFamilyId;
@@ -145,6 +148,34 @@ const BASE_CONCEPTS: ConceptDefinition[] = [
       "attention-transformers",
     ],
     widgetId: "dot-product",
+  },
+  {
+    id: "kernel-trick",
+    term: "Truco del Kernel",
+    englishTerm: "Kernel Trick",
+    family: "datos-geometria",
+    oneLiner:
+      "Permite separar datos no lineales como si estuvieran proyectados a una dimensión superior sin calcular esa proyección.",
+    intuition:
+      "Si una recta no puede separar dos clases en el plano actual (como un círculo rodeado por un anillo), elevar los puntos a un espacio más alto suele volverlas separables. Una función kernel calcula directamente el producto punto en ese espacio elevado.",
+    formula:
+      "K(\\mathbf{a}, \\mathbf{b}) = \\langle \\phi(\\mathbf{a}),\\, \\phi(\\mathbf{b}) \\rangle",
+    relatedAlgorithms: ["svm", "svr"],
+    widgetId: "kernel-trick",
+  },
+  {
+    id: "maldicion-dimensionalidad",
+    term: "Maldición de la Dimensionalidad",
+    englishTerm: "Curse of Dimensionality",
+    family: "datos-geometria",
+    oneLiner:
+      "Al añadir muchas características el volumen del espacio crece exponencialmente y los datos se vuelven lejanos y dispersos.",
+    intuition:
+      "Lo que en 2D es un vecindario compacto se convierte en un desierto vacío en 50D: casi todos los puntos acaban en el borde y las distancias entre el vecino más cercano y el más lejano dejan de distinguirse.",
+    formula:
+      "l = 0.1^{1/d}",
+    relatedAlgorithms: ["knn", "pca", "tsne-umap", "embeddings"],
+    widgetId: "curse-dimensionality",
   },
   {
     id: "distancia-euclidiana",
@@ -325,6 +356,20 @@ const BASE_CONCEPTS: ConceptDefinition[] = [
     formula:
       "\\text{CV}_K = \\frac{1}{K}\\sum_{k=1}^{K} \\text{Score}_k",
     relatedAlgorithms: ["bias-variance", "regularizacion-ridge-lasso", "xgboost-stacking"],
+  },
+  {
+    id: "bootstrap",
+    term: "Bootstrap (Muestreo con reemplazo)",
+    englishTerm: "Bootstrap Aggregating",
+    family: "mecanica-aprendizaje",
+    oneLiner:
+      "Crea múltiples subconjuntos del mismo tamaño extrayendo ejemplos al azar con reposición para entrenar modelos diversos.",
+    intuition:
+      "Como cada dato se devuelve a la urna tras sacarlo, algunos aparecen repetidos y cerca de un tercio queda fuera (Out-of-Bag). Esos datos excluidos sirven como validación gratuita mientras los modelos se promedian para bajar la varianza.",
+    formula:
+      "P(\\text{OOB}) = \\left(1 - \\frac{1}{N}\\right)^N \\xrightarrow{N\\to\\infty} e^{-1} \\approx 36.8\\%",
+    relatedAlgorithms: ["bagging", "random-forest"],
+    widgetId: "bootstrap",
   },
   {
     id: "overfitting-underfitting",

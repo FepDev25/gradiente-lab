@@ -1396,4 +1396,140 @@ export const CONCEPT_DEEP_DIVES: Record<string, ConceptDeepDiveData> = {
       "La silueta mide si cada punto está mucho más cómodo con sus propios vecinos que con el grupo de al lado.",
     prerequisites: ["distancia-euclidiana"],
   },
+
+  // 7. Conceptos puente para Ensembles, SVM y No Supervisado (3)
+  bootstrap: {
+    deepDive: [
+      "Entrenar un solo árbol de decisión es arriesgado: si cambias unos pocos puntos de la tabla, el árbol entero puede tomar otra ruta y dar predicciones distintas (alta varianza). Para estabilizarlo necesitaríamos muchos datasets distintos, pero en la práctica solo tenemos uno.",
+      "El bootstrap simula esos datasets alternativos extrayendo N ejemplos al azar con reemplazo desde el mismo conjunto original. Algunos puntos se repiten y otros nunca salen en esa ronda: esas muestras Out-of-Bag (OOB) ofrecen además una evaluación sin gastar datos extra.",
+    ],
+    workedExample: {
+      title: "Muestra bootstrap de N = 5 datos y regla del 36.8% OOB",
+      setup:
+        "Partimos del conjunto original [A, B, C, D, E] y realizamos 5 extracciones devolviendo cada elemento a la bolsa tras sacarlo.",
+      steps: [
+        {
+          label: "1. Una extracción bootstrap concreta",
+          latex:
+            "[\\color{#2563EB}A,\\; \\color{#2563EB}C,\\; \\color{#2563EB}C,\\; \\color{#2563EB}E,\\; \\color{#2563EB}A] \\quad|\\quad \\text{OOB} = \\{\\color{#D97706}B,\\; \\color{#D97706}D\\}",
+          explanation:
+            "A y C se repiten dos veces; B y D nunca fueron elegidos y actúan como mini-validación (Out-of-Bag) para ese modelo.",
+        },
+        {
+          label: "2. Probabilidad de que un dato quede fuera con N = 5",
+          latex:
+            "P(\\text{OOB}) = \\left(1 - \\frac{1}{5}\\right)^5 = 0.8^5 \\approx \\color{#D97706}32.8\\%",
+          explanation:
+            "En cada una de las 5 tiradas tiene un 80% de probabilidad de no ser elegido.",
+        },
+        {
+          label: "3. Límite cuando N es grande",
+          latex:
+            "\\lim_{N \\to \\infty} \\left(1 - \\frac{1}{N}\\right)^N = e^{-1} \\approx \\color{#059669}36.8\\% \\;\\;(\\color{#2563EB}63.2\\%\\text{ únicos})",
+          explanation:
+            "Sin importar si tienes 200 o 200,000 filas, cada muestra bootstrap deja fuera aproximadamente un tercio de los datos.",
+        },
+      ],
+      result:
+        "Cada muestra bootstrap conserva ~63.2% de ejemplos únicos y reserva ~36.8% Out-of-Bag, dando diversidad entre árboles y validación incorporada.",
+    },
+    commonMistakes: [
+      "Hacer muestreo sin reemplazo del mismo tamaño N: eso simplemente devolvería el mismo dataset barajado, sin crear diversidad.",
+      "Pensar que bootstrap crea información nueva real: solo remuestrea la incertidumbre ya presente en tu dataset.",
+      "Confiar en que OOB reemplaza siempre a una validación temporal en series de tiempo (el reemplazo mezcla pasado y futuro).",
+    ],
+    visualTakeaway:
+      "El bootstrap fabrica múltiples versiones ligeramente distintas del mismo dataset para que un comité de modelos se autocorrija.",
+    prerequisites: ["train-val-test", "sesgo-varianza"],
+  },
+
+  "kernel-trick": {
+    deepDive: [
+      "Muchos problemas reales no pueden separarse con una línea recta: por ejemplo, puntos de una clase rodeando a otra en forma de anillo. Si inventas una nueva característica (como z = x² o x₁² + x₂²), de pronto un plano recto sí logra cortarlos limpiamente.",
+      "El problema es que generar millones de combinaciones polinómicas (o infinitas, en el caso del kernel RBF) volvería el cálculo imposible. El truco del kernel aprovecha que SVM solo necesita productos punto entre pares de puntos: la función kernel devuelve exactamente ese producto punto en el espacio elevado sin construir jamás el vector gigante.",
+    ],
+    workedExample: {
+      title: "Separar 1D con z = x² y comprobar el atajo K(2, 1) = (xy + 1)²",
+      setup:
+        "Primero elevamos Clase A {−1, 0, +1} y Clase B {−2, +2} con φ(x) = (x, x²); luego verificamos que el kernel polinómico coincide con el producto punto expandido.",
+      steps: [
+        {
+          label: "1. Elevar las clases de 1D a 2D",
+          latex:
+            "\\color{#2563EB}A: (-1,1),(0,0),(1,1) \\qquad \\color{#D97706}B: (-2,4),(2,4) \\implies z = \\color{#059669}2.5",
+          explanation:
+            "En 1D las dos clases estaban intercaladas; al añadir z = x², la recta horizontal z = 2.5 las separa por completo.",
+        },
+        {
+          label: "2. Calcular el kernel directamente en 1D",
+          latex:
+            "K(\\color{#2563EB}2,\\, \\color{#D97706}1) = (\\color{#2563EB}2 \\cdot \\color{#D97706}1 + 1)^2 = 3^2 = \\color{#059669}9",
+          explanation:
+            "Una multiplicación, una suma y un cuadrado —sin transformar ningún vector.",
+        },
+        {
+          label: "3. Comprobar el producto punto en el espacio 3D expandido",
+          latex:
+            "\\phi(2)\\cdot\\phi(1) = (4,\\, 2\\sqrt{2},\\, 1) \\cdot (1,\\, \\sqrt{2},\\, 1) = 4 + 4 + 1 = \\color{#059669}9",
+          explanation:
+            "El resultado es idéntico (9) pero evitando construir y multiplicar explícitamente los vectores de mayor dimensión.",
+        },
+      ],
+      result:
+        "El atajo K(2, 1) = 9 entrega exactamente el mismo número que proyectar y multiplicar en 3D, abriendo la puerta incluso a espacios de dimensión infinita como RBF.",
+    },
+    commonMistakes: [
+      "Creer que un kernel es un algoritmo completo: en realidad es una función de similitud usada dentro de algoritmos basados en productos punto (SVM, SVR, Kernel PCA).",
+      "Elegir un parámetro γ demasiado alto en el kernel RBF: genera burbujas minúsculas alrededor de cada punto y produce overfitting severo.",
+      "Usar kernels RBF o polinómicos sin normalizar las características: una variable grande dominará el exponente o el producto punto.",
+    ],
+    visualTakeaway:
+      "El truco del kernel calcula la respuesta de una dimensión superior sin tener que viajar nunca a ella.",
+    prerequisites: ["vector-espacio", "producto-punto", "frontera-decision"],
+  },
+
+  "maldicion-dimensionalidad": {
+    deepDive: [
+      "Nuestra intuición geométrica nace en 2 y 3 dimensiones, pero en Machine Learning es habitual trabajar con 50, 500 o miles de columnas. Al añadir dimensiones el volumen crece de forma exponencial, mientras que la cantidad de datos disponibles suele mantenerse fija.",
+      "La consecuencia práctica golpea a algoritmos basados en vecindarios y distancias (KNN, K-Means, DBSCAN): para reunir una fracción pequeña de los datos tienes que abarcar casi todo el largo de cada eje. Por eso casi todos los puntos terminan luciendo igualmente lejanos y cerca del borde.",
+    ],
+    workedExample: {
+      title: "Cuánto eje debes abarcar para capturar solo el 10% del volumen",
+      setup:
+        "En un hipercubo unitario de dimensión d, un subcubo interior de lado l ocupa volumen lᵈ. Despejamos l = 0.10^(1/d) para atrapar el 10% del espacio.",
+      steps: [
+        {
+          label: "1. En 1D y 2D (intuición habitual)",
+          latex:
+            "d=1:\\; l = 0.10^1 = \\color{#059669}10.0\\%, \\qquad d=2:\\; l = 0.10^{1/2} \\approx \\color{#059669}31.6\\%",
+          explanation:
+            "En una recta o un plano, un vecindario con el 10% de los datos sigue siendo genuinamente local.",
+        },
+        {
+          label: "2. En 10 dimensiones",
+          latex:
+            "d=10:\\; l = 0.10^{1/10} \\approx \\color{#D97706}79.4\\%\\text{ de cada eje}",
+          explanation:
+            "¡Para capturar apenas el 10% del volumen hay que extenderse casi al 80% de cada variable!",
+        },
+        {
+          label: "3. En 50 dimensiones",
+          latex:
+            "d=50:\\; l = 0.10^{1/50} \\approx \\color{#DC2626}95.5\\%\\text{ de cada eje}",
+          explanation:
+            "Ya no existe nada verdaderamente «local»: tus vecinos más cercanos están casi al extremo opuesto del espacio.",
+        },
+      ],
+      result:
+        "Al pasar de 1D a 50D, capturar el mismo 10% del volumen exige cubrir del 10.0% al 95.5% de cada eje, explicando por qué KNN se degrada y PCA/embeddings son tan valiosos.",
+    },
+    commonMistakes: [
+      "Suponer que añadir más columnas siempre mejora un modelo: las características irrelevantes o redundantes diluyen las distancias y añaden ruido.",
+      "Usar KNN con distancia euclidiana directamente sobre cientos de variables sin selección de features ni reducción de dimensionalidad.",
+      "Creer que los embeddings o imágenes con miles de píxeles escapan siempre a este problema: funcionan porque los datos reales viven en subespacios mucho más pequeños (variedades).",
+    ],
+    visualTakeaway:
+      "En alta dimensión el espacio se vuelve tan inmenso que incluso tus vecinos más cercanos te quedan lejos.",
+    prerequisites: ["vector-espacio", "distancia-euclidiana"],
+  },
 };

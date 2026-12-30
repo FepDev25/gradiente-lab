@@ -16,6 +16,9 @@ import { CorrelationWidget } from "./CorrelationWidget";
 import { CrossEntropyWidget } from "./CrossEntropyWidget";
 import { SigmoidSoftmaxWidget } from "./SigmoidSoftmaxWidget";
 import { R2Widget } from "./R2Widget";
+import { BootstrapWidget } from "./BootstrapWidget";
+import { KernelTrickWidget } from "./KernelTrickWidget";
+import { CurseOfDimensionalityWidget } from "./CurseOfDimensionalityWidget";
 
 interface ConceptWidgetRendererProps {
   widgetId: ConceptWidgetId;
@@ -53,5 +56,11 @@ export function ConceptWidgetRenderer({ widgetId }: ConceptWidgetRendererProps) 
       return <SigmoidSoftmaxWidget />;
     case "r2-rmse":
       return <R2Widget />;
+    case "bootstrap":
+      return <BootstrapWidget />;
+    case "kernel-trick":
+      return <KernelTrickWidget />;
+    case "curse-dimensionality":
+      return <CurseOfDimensionalityWidget />;
   }
 }
