@@ -230,7 +230,7 @@ export const CONCEPT_DEEP_DIVES: Record<string, ConceptDeepDiveData> = {
     ],
     visualTakeaway:
       "La similitud coseno ignora qué tan largas son las flechas y solo mide si señalan el mismo rumbo.",
-    prerequisites: ["vector-espacio", "distancia-euclidiana"],
+    prerequisites: ["vector-espacio", "producto-punto", "distancia-euclidiana"],
   },
 
   normalizacion: {
@@ -1055,5 +1055,345 @@ export const CONCEPT_DEEP_DIVES: Record<string, ConceptDeepDiveData> = {
     visualTakeaway:
       "AUC mide qué tan bien ordena el modelo a los positivos por encima de los negativos sin casarse con un umbral fijo.",
     prerequisites: ["matriz-confusion", "precision-recall-f1"],
+  },
+
+  // 6. Conceptos transversales y métricas adicionales (8)
+  "producto-punto": {
+    deepDive: [
+      "El producto punto es el puente entre el álgebra y la geometría en casi toda la inteligencia artificial. Cada vez que una regresión pondera variables, una neurona suma entradas por pesos o un Transformer compara una consulta con una clave, la operación subyacente es un producto punto.",
+      "A diferencia de la similitud coseno, el producto punto sí conserva las longitudes: crece tanto cuando dos flechas se alinean como cuando cualquiera de ellas se hace más grande. Por eso funciona como una proyección con escala.",
+    ],
+    workedExample: {
+      title: "Multiplicar entradas por pesos y detectar perpendicularidad",
+      setup:
+        "Evaluamos el dato a = (3, 1) con un vector de pesos w = (2, −1) y lo contrastamos con el vector perpendicular v = (−1, 3).",
+      steps: [
+        {
+          label: "1. Producto punto entre a y w",
+          latex:
+            "\\color{#2563EB}\\mathbf{a} \\cdot \\color{#D97706}\\mathbf{w} = (\\color{#2563EB}3)(\\color{#D97706}2) + (\\color{#2563EB}1)(\\color{#D97706}-1) = 6 - 1 = \\color{#059669}+5",
+          explanation:
+            "El signo positivo (+5) indica que el dato apunta en general hacia el lado favorable definido por los pesos w.",
+        },
+        {
+          label: "2. Producto punto con el vector perpendicular v = (−1, 3)",
+          latex:
+            "\\color{#2563EB}\\mathbf{a} \\cdot \\mathbf{v} = (\\color{#2563EB}3)(-1) + (\\color{#2563EB}1)(3) = -3 + 3 = \\color{#059669}0",
+          explanation:
+            "Un resultado igual a cero demuestra geométricamente que ambos vectores forman un ángulo exacto de 90°.",
+        },
+      ],
+      result:
+        "El producto punto da +5 con w (alineación positiva) y 0 con v (ortogonalidad perfecta); si los vectores tienen distinto tamaño, ese número también refleja su magnitud.",
+    },
+    commonMistakes: [
+      "Confundir el producto punto (devuelve un único número escalar) con la multiplicación elemento a elemento (devuelve otro vector).",
+      "Olvidar que dos vectores solo pueden combinarse con producto punto si tienen exactamente la misma dimensión.",
+      "Interpretar un producto punto muy grande como alineación perfecta sin dividir por las normas (podría deberse solo a vectores enormes).",
+    ],
+    visualTakeaway:
+      "El producto punto mide cuánto de un vector empuja en la misma dirección que el otro, incluyendo su tamaño.",
+    prerequisites: ["vector-espacio"],
+  },
+
+  "covarianza-correlacion": {
+    deepDive: [
+      "La varianza describe cómo se dispersa una sola columna; la covarianza y la correlación describen cómo bailan juntas dos columnas. Cuando ambas crecen al mismo tiempo (como metros cuadrados y precio), su covarianza es positiva; cuando una sube y la otra baja, es negativa.",
+      "El problema práctico de la covarianza es que depende de las unidades (multiplicar una columna por 100 multiplica la covarianza por 100). La correlación de Pearson corrige esto dividiendo por ambas desviaciones estándar, acotando el resultado entre −1 y +1.",
+    ],
+    workedExample: {
+      title: "Calcular covarianza y correlación r de tres pares perfectos",
+      setup:
+        "Analizamos los puntos (1, 2), (2, 4) y (3, 6), donde y siempre es exactamente el doble de x.",
+      steps: [
+        {
+          label: "1. Medias de cada eje",
+          latex:
+            "\\mu_x = \\frac{\\color{#2563EB}1+2+3}{3} = 2, \\qquad \\mu_y = \\frac{\\color{#D97706}2+4+6}{3} = 4",
+          explanation:
+            "Las desviaciones respecto a sus medias son (−1, −2), (0, 0) y (+1, +2).",
+        },
+        {
+          label: "2. Covarianza (promedio del producto de desviaciones)",
+          latex:
+            "\\operatorname{Cov}(x,y) = \\frac{(-1)(-2) + 0\\cdot 0 + (1)(2)}{3} = \\frac{4}{3} \\approx \\color{#059669}+1.33",
+          explanation:
+            "Como los signos coinciden siempre, todos los productos son positivos.",
+        },
+        {
+          label: "3. Normalizar por ambas desviaciones estándar",
+          latex:
+            "\\sigma_x = \\sqrt{\\tfrac{2}{3}},\\; \\sigma_y = \\sqrt{\\tfrac{8}{3}} \\implies r = \\frac{4/3}{\\sqrt{16/9}} = \\frac{4/3}{4/3} = \\color{#059669}+1.00",
+          explanation:
+            "Dividir por σₓ·σᵧ elimina las unidades y confirma una relación lineal positiva perfecta.",
+        },
+      ],
+      result:
+        "La covarianza es +1.33 y la correlación de Pearson es exactamente +1.00: las dos variables crecen en perfecta proporción lineal.",
+    },
+    commonMistakes: [
+      "Concluir que correlación implica causalidad: dos variables pueden subir juntas por una tercera causa común.",
+      "Interpretar r = 0 como «no hay ninguna relación»: Pearson solo detecta relaciones lineales, no curvas como y = x².",
+      "Confundir la covarianza (sin techo fijo, sensible a unidades) con la correlación (siempre en [−1, 1]).",
+    ],
+    visualTakeaway:
+      "La covarianza te dice si dos variables caminan juntas; la correlación te dice qué tan fiel es esa línea sin importar las unidades.",
+    prerequisites: ["varianza-desviacion"],
+  },
+
+  "probabilidad-bayes": {
+    deepDive: [
+      "Razonar bajo incertidumbre requiere mezclar dos fuentes de información: qué tan común es un evento antes de ver pistas (probabilidad a priori) y qué tan probable es observar esa pista si el evento fuera cierto (verosimilitud).",
+      "El teorema de Bayes une ambas piezas de forma exacta y evita la falacia de ignorar la tasa base. Es el fundamento matemático de clasificadores como Naive Bayes y de todo el enfoque probabilístico en aprendizaje automático.",
+    ],
+    workedExample: {
+      title: "Actualizar la probabilidad de spam al leer la palabra «oferta»",
+      setup:
+        "El 20% de los correos recibidos es spam. La palabra «oferta» aparece en el 80% del spam y en el 10% de los correos normales.",
+      steps: [
+        {
+          label: "1. Probabilidad total de ver «oferta»",
+          latex:
+            "P(\\text{oferta}) = \\color{#DC2626}0.20 \\cdot 0.80 + \\color{#2563EB}0.80 \\cdot 0.10 = 0.16 + 0.08 = \\color{#D97706}0.24",
+          explanation:
+            "Sumamos la proporción de correos con «oferta» que provienen de spam (16%) y de correo normal (8%).",
+        },
+        {
+          label: "2. Aplicar el teorema de Bayes (posterior)",
+          latex:
+            "P(\\text{Spam} \\mid \\text{oferta}) = \\frac{0.16}{\\color{#D97706}0.24} = \\frac{2}{3} \\approx \\color{#059669}66.7\\%",
+          explanation:
+            "No es 80%, porque los correos normales son mayoría (80% del total) y también aportan varios casos con la palabra.",
+        },
+      ],
+      result:
+        "Ver la palabra «oferta» eleva la sospecha de spam desde el 20% inicial hasta el 66.7% (y no al 80%, por efecto de la tasa base).",
+    },
+    commonMistakes: [
+      "Confundir P(A | B) con P(B | A): saber que el 80% del spam dice «oferta» no significa que el 80% de los correos con «oferta» sean spam.",
+      "Ignorar la probabilidad a priori (tasa base) cuando una clase es muy rara.",
+      "Suponer que «Naive» en Naive Bayes significa inútil; asume independencia entre rasgos y aun así funciona muy bien en texto y datos rápidos.",
+    ],
+    visualTakeaway:
+      "Bayes pondera la nueva pista contra qué tan común era el fenómeno antes de observarla.",
+    prerequisites: ["dato-feature"],
+  },
+
+  "entropia-cruzada": {
+    deepDive: [
+      "Cuando un clasificador predice probabilidades (como 0.05 o 0.90), el error cuadrático MSE no es la mejor guía porque aplana los gradientes cerca de los extremos. La entropía cruzada (log-loss) mide exactamente la sorpresa de la etiqueta real bajo la probabilidad predicha.",
+      "Su ventaja decisiva es la asimetría logarítmica: acertar con 90% casi no cuesta nada, pero equivocarse con 95% de seguridad genera una penalización enorme que empuja con fuerza al gradiente para corregir el modelo.",
+    ],
+    workedExample: {
+      title: "Comparar el castigo de −ln(p) para una etiqueta real y = 1",
+      setup:
+        "El ejemplo verdadero pertenece a la clase 1. Evaluamos tres predicciones distintas: segura correcta (0.90), indecisa (0.50) y segura equivocada (0.05).",
+      steps: [
+        {
+          label: "1. Predicción acertada y segura (p = 0.90)",
+          latex:
+            "L(\\color{#059669}0.90) = -\\ln(0.90) \\approx \\color{#059669}0.105",
+          explanation:
+            "Casi no hay penalización: el modelo confió en la clase correcta.",
+        },
+        {
+          label: "2. Predicción indecisa (p = 0.50)",
+          latex:
+            "L(\\color{#D97706}0.50) = -\\ln(0.50) \\approx \\color{#D97706}0.693",
+          explanation:
+            "Adivinar al azar produce una pérdida moderada (~6.6 veces mayor que 0.90).",
+        },
+        {
+          label: "3. Predicción equivocada con alta confianza (p = 0.05)",
+          latex:
+            "L(\\color{#DC2626}0.05) = -\\ln(0.05) \\approx \\color{#DC2626}2.996 \\quad (\\approx 28\\times\\text{ mayor})",
+          explanation:
+            "Estar muy equivocado y muy seguro dispara el error hasta casi 3.0 en un solo ejemplo.",
+        },
+      ],
+      result:
+        "Con la misma etiqueta real y = 1, pasar de p = 0.90 a p = 0.05 multiplica la pérdida por más de 28 veces (de 0.105 a 2.996).",
+    },
+    commonMistakes: [
+      "Alimentar log(p) directamente con probabilidades exactas 0 o 1 sin acotar (epsilon): −ln(0) es infinito y produce valores NaN.",
+      "Confundir la entropía cruzada (pérdida de entrenamiento) con la entropía de Shannon usada en árboles de decisión.",
+      "Olvidar que en clasificación binaria los valores de log-loss de un modelo al azar rondan 0.693 (no 0.50).",
+    ],
+    visualTakeaway:
+      "La entropía cruzada perdona la duda prudente, pero castiga sin piedad la equivocación arrogante.",
+    prerequisites: ["funcion-perdida", "sigmoide-softmax"],
+  },
+
+  "sigmoide-softmax": {
+    deepDive: [
+      "Las combinaciones lineales w·x + b producen números reales sin límite (logits): pueden valer −15, +2 o +40. Para interpretar esos resultados como probabilidades hace falta una función que los comprima limpiamente entre 0 y 1.",
+      "Sigmoide resuelve el caso de dos clases produciendo una sola probabilidad p. Softmax extiende esa misma idea a 3 o más clases: aplica exponenciales para asegurar valores positivos y luego divide por la suma total para garantizar que todas las clases sumen exactamente 100%.",
+    ],
+    workedExample: {
+      title: "Convertir logits [2.0, 1.0, 0.0] en probabilidades con Softmax",
+      setup:
+        "Un clasificador de 3 clases entrega puntuaciones crudas z = [2.0, 1.0, 0.0] antes de normalizar.",
+      steps: [
+        {
+          label: "1. Exponenciar cada logit",
+          latex:
+            "e^{\\color{#2563EB}2.0} \\approx 7.39,\\quad e^{\\color{#D97706}1.0} \\approx 2.72,\\quad e^{0.0} = 1.00",
+          explanation:
+            "La exponencial convierte cualquier número negativo o positivo en una cantidad estrictamente positiva.",
+        },
+        {
+          label: "2. Sumar y dividir (normalización)",
+          latex:
+            "\\Sigma = 11.11 \\implies \\left[\\frac{7.39}{11.11},\\; \\frac{2.72}{11.11},\\; \\frac{1.00}{11.11}\\right] = [\\color{#2563EB}66.5\\%,\\; \\color{#D97706}24.5\\%,\\; \\color{#059669}9.0\\%]",
+          explanation:
+            "Las tres probabilidades suman exactamente 100% y amplifican la ventaja de la clase con mayor logit.",
+        },
+        {
+          label: "3. Caso binario equivalente (Sigmoide en z = 2)",
+          latex:
+            "\\sigma(\\color{#2563EB}2) = \\frac{1}{1 + e^{-2}} \\approx \\color{#059669}88.1\\%",
+          explanation:
+            "Cuando solo hay 2 clases, Softmax(zₐ, zᵦ) produce exactamente el mismo número que Sigmoide(zₐ − zᵦ).",
+        },
+      ],
+      result:
+        "Los logits [2.0, 1.0, 0.0] se transforman en [66.5%, 24.5%, 9.0%], una distribución de probabilidad lista para entropía cruzada o interpretación directa.",
+    },
+    commonMistakes: [
+      "Sumar un mismo número a todos los logits pensando que cambiará Softmax: desplazar todos los z por +c cancela eᶜ arriba y abajo.",
+      "Interpretar una salida Softmax alta (ej. 95%) como certeza real fuera de los datos de entrenamiento (suele sobreestimar confianza).",
+      "Usar Softmax en problemas multietiqueta donde varias clases pueden ser verdaderas a la vez (allí corresponde Sigmoide independiente por clase).",
+    ],
+    visualTakeaway:
+      "Sigmoide y Softmax traducen puntuaciones crudas en un reparto de probabilidades que siempre suma 100%.",
+    prerequisites: ["producto-punto", "frontera-decision"],
+  },
+
+  "validacion-cruzada": {
+    deepDive: [
+      "Cuando un dataset es pequeño o mediano, evaluar con una sola división train/val puede engañarte: si los ejemplos difíciles cayeron todos en validación por azar, descartarás un buen modelo; si cayeron los fáciles, te llevarás una falsa alegría.",
+      "La validación cruzada K-Fold resuelve esa lotería dividiendo el entrenamiento en K bloques iguales. Se entrena K veces rotando qué bloque actúa como validación, y se reporta tanto el promedio como la desviación estándar entre los K resultados.",
+    ],
+    workedExample: {
+      title: "Evaluar 500 datos con validación cruzada K = 5",
+      setup:
+        "Dividimos 500 observaciones en 5 pliegues de 100. En cada ronda, 400 entrenan y 100 validan.",
+      steps: [
+        {
+          label: "1. Registrar los 5 puntajes de validación",
+          latex:
+            "[\\color{#2563EB}84\\%,\\; \\color{#2563EB}88\\%,\\; \\color{#2563EB}82\\%,\\; \\color{#2563EB}86\\%,\\; \\color{#2563EB}85\\%]",
+          explanation:
+            "Cada dato del conjunto tuvo exactamente una oportunidad de ser evaluado como dato nuevo.",
+        },
+        {
+          label: "2. Calcular el promedio final",
+          latex:
+            "\\mu = \\frac{84 + 88 + 82 + 86 + 85}{5} = \\frac{425}{5} = \\color{#059669}85.0\\%",
+          explanation:
+            "Esta media reduce drásticamente la suerte de un corte particular.",
+        },
+        {
+          label: "3. Medir la estabilidad (desviación estándar)",
+          latex:
+            "\\sigma = \\sqrt{\\frac{(-1)^2 + 3^2 + (-3)^2 + 1^2 + 0^2}{5}} = \\sqrt{\\frac{20}{5}} = \\color{#D97706}2.0\\%",
+          explanation:
+            "Una desviación pequeña (±2.0%) confirma que el modelo rinde de manera consistente en todo el dataset.",
+        },
+      ],
+      result:
+        "En lugar de depender de un único corte (que pudo dar 82% o 88%), reportamos un desempeño fiable de 85.0% ± 2.0%.",
+    },
+    commonMistakes: [
+      "Aplicar K-Fold aleatorio a series temporales: eso entrena con datos del futuro para predecir el pasado (debe usarse corte temporal progresivo).",
+      "Normalizar o seleccionar características fuera del bucle K-Fold antes de dividir los pliegues.",
+      "Multiplicar el uso de K-Fold como reemplazo de un conjunto de test final cuando además ajustaste muchos hiperparámetros.",
+    ],
+    visualTakeaway:
+      "K-Fold evita juzgar a un modelo por una sola foto y en cambio lo evalúa en K ángulos distintos.",
+    prerequisites: ["train-val-test", "overfitting-underfitting"],
+  },
+
+  "rmse-r2": {
+    deepDive: [
+      "En problemas de regresión no existe una matriz de confusión: predecimos números continuos como precios, temperaturas o demanda. RMSE devuelve el error cuadrático a las unidades originales del objetivo, facilitando saber si fallar en promedio por 15 dólares es aceptable o grave.",
+      "R² complementa a RMSE con una escala relativa: compara el error de nuestro modelo contra el error de una línea base muy tonta que siempre predice el promedio ȳ. Si R² vale 0.90, el modelo reduce en un 90% el error cuadrático respecto a ese promedio.",
+    ],
+    workedExample: {
+      title: "Calcular RMSE y R² sobre tres valores reales [2, 4, 6]",
+      setup:
+        "Las etiquetas reales son y = [2, 4, 6] (promedio ȳ = 4) y el modelo predice ŷ = [2.5, 3.5, 6.0].",
+      steps: [
+        {
+          label: "1. Suma de errores cuadráticos del modelo (SS_res)",
+          latex:
+            "\\text{SS}_{\\text{res}} = (2-2.5)^2 + (4-3.5)^2 + (6-6.0)^2 = 0.25 + 0.25 + 0 = \\color{#DC2626}0.50",
+          explanation:
+            "Mide cuánto fallan nuestras predicciones frente a la realidad.",
+        },
+        {
+          label: "2. Error cuadrático raíz (RMSE)",
+          latex:
+            "\\text{RMSE} = \\sqrt{\\frac{\\color{#DC2626}0.50}{3}} \\approx \\color{#D97706}0.41",
+          explanation:
+            "El error típico se expresa en la misma unidad que y (~0.41 unidades).",
+        },
+        {
+          label: "3. Comparar contra la media (SS_tot y R²)",
+          latex:
+            "\\text{SS}_{\\text{tot}} = (2-4)^2+(4-4)^2+(6-4)^2 = \\color{#2563EB}8.0 \\implies R^2 = 1 - \\frac{\\color{#DC2626}0.50}{\\color{#2563EB}8.0} = \\color{#059669}0.9375",
+          explanation:
+            "El modelo elimina el 93.75% de la variación cuadrática que quedaría sin explicar al usar solo el promedio.",
+        },
+      ],
+      result:
+        "El ajuste logra RMSE ≈ 0.41 y R² = 0.9375 (93.8% de la varianza explicada respecto a predecir siempre 4).",
+    },
+    commonMistakes: [
+      "Pensar que R² nunca puede ser negativo: en datos de test o con un modelo muy malo, R² < 0 simplemente indica que predice peor que la media.",
+      "Confiar en un R² alto sin revisar residuos ni RMSE: un ajuste puede explicar 95% de varianza y aun así equivocarse por una cantidad inaceptable para el negocio.",
+      "Comparar R² de entrenamiento al añadir variables irrelevantes (R² siempre sube o se mantiene; para comparar usa R² ajustado o validación).",
+    ],
+    visualTakeaway:
+      "RMSE te dice de qué tamaño es el fallo en tus unidades; R² te dice cuánto mejoras respecto a adivinar siempre el promedio.",
+    prerequisites: ["funcion-perdida", "varianza-desviacion"],
+  },
+
+  "inercia-silueta": {
+    deepDive: [
+      "En aprendizaje no supervisado no hay etiquetas correctas contra las cuales medir acierto. Para evaluar si K-Means o Clustering Jerárquico encontraron grupos con sentido, necesitamos métricas geométricas de cohesión (qué tan apretado es cada grupo) y separación (qué tan lejos están los distintos grupos entre sí).",
+      "La inercia solo mide cohesión: al añadir más clústeres siempre baja hasta llegar a 0 (un punto por clúster), por eso se busca un «codo». El coeficiente de silueta equilibra cohesión y separación en un número entre −1 y +1 que sí permite comparar distintos valores de K.",
+    ],
+    workedExample: {
+      title: "Calcular el coeficiente de silueta para un punto bueno y uno mal asignado",
+      setup:
+        "Para cada punto i comparamos su distancia media a su propio clúster (a) y al clúster vecino más cercano (b).",
+      steps: [
+        {
+          label: "1. Punto bien ubicado (a = 1.0, b = 4.0)",
+          latex:
+            "s = \\frac{\\color{#2563EB}4.0 - \\color{#059669}1.0}{\\max(1.0,\\, 4.0)} = \\frac{3.0}{4.0} = \\color{#059669}+0.75",
+          explanation:
+            "Está 4 veces más cerca de sus compañeros que del grupo vecino: asignación sólida.",
+        },
+        {
+          label: "2. Punto mal asignado (a = 3.0, b = 1.5)",
+          latex:
+            "s = \\frac{\\color{#2563EB}1.5 - \\color{#DC2626}3.0}{\\max(3.0,\\, 1.5)} = \\frac{-1.5}{3.0} = \\color{#DC2626}-0.50",
+          explanation:
+            "El signo negativo delata que este punto vive más cerca del otro clúster que del suyo propio.",
+        },
+      ],
+      result:
+        "La silueta promedia estos valores: cerca de +1 revela grupos compactos y bien separados; valores cerca de 0 o negativos advierten solapamiento o mal número de clústeres.",
+    },
+    commonMistakes: [
+      "Elegir el K con la inercia más baja: la inercia siempre prefiere el mayor K posible hasta poner cada punto en su propio grupo.",
+      "Confiar ciegamente en la silueta para formas no convexas (como anillos o lunas detectados por DBSCAN), donde favorece injustamente grupos esféricos.",
+      "Calcular la silueta sobre datos sin normalizar cuando las escalas de los ejes son muy distintas.",
+    ],
+    visualTakeaway:
+      "La silueta mide si cada punto está mucho más cómodo con sus propios vecinos que con el grupo de al lado.",
+    prerequisites: ["distancia-euclidiana"],
   },
 };

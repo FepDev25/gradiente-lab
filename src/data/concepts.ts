@@ -127,6 +127,26 @@ const BASE_CONCEPTS: ConceptDefinition[] = [
     relatedAlgorithms: ["espacio-features", "pca", "embeddings", "svm"],
   },
   {
+    id: "producto-punto",
+    term: "Producto Punto",
+    englishTerm: "Dot Product",
+    family: "datos-geometria",
+    oneLiner:
+      "Multiplica coordenada a coordenada dos vectores y suma los resultados para medir su alineación con escala.",
+    intuition:
+      "Es la operación atómica detrás de casi todo el Machine Learning: cada neurona, regresión lineal, SVM y capa de atención calcula un producto punto entre entradas y pesos. Vale positivo si apuntan hacia el mismo lado, cero si son perpendiculares y negativo si se oponen.",
+    formula:
+      "\\mathbf{a} \\cdot \\mathbf{b} = \\sum_{i=1}^{d} a_i b_i = \\|\\mathbf{a}\\|\\,\\|\\mathbf{b}\\|\\cos(\\theta)",
+    relatedAlgorithms: [
+      "regresion-lineal",
+      "perceptron",
+      "svm",
+      "embeddings",
+      "attention-transformers",
+    ],
+    widgetId: "dot-product",
+  },
+  {
     id: "distancia-euclidiana",
     term: "Distancia Euclidiana",
     englishTerm: "Euclidean Distance (L2)",
@@ -244,6 +264,20 @@ const BASE_CONCEPTS: ConceptDefinition[] = [
     widgetId: "loss-function",
   },
   {
+    id: "entropia-cruzada",
+    term: "Entropía Cruzada (Log-Loss)",
+    englishTerm: "Cross-Entropy Loss",
+    family: "calculo-optimizacion",
+    oneLiner:
+      "La pérdida estándar de clasificación que castiga con dureza las predicciones equivocadas hechas con mucha confianza.",
+    intuition:
+      "Si la etiqueta real es 1 y el modelo predice 0.99, la pérdida casi desaparece. Si predice 0.01 estando convencido de lo contrario, el logaritmo dispara el castigo hacia infinito para forzar una corrección fuerte.",
+    formula:
+      "L = -\\bigl[y\\ln(p) + (1-y)\\ln(1-p)\\bigr]",
+    relatedAlgorithms: ["funciones-perdida", "regresion-logistica", "mlp", "backpropagation"],
+    widgetId: "cross-entropy",
+  },
+  {
     id: "minimo-local-global",
     term: "Mínimo Local vs. Global",
     englishTerm: "Local vs. Global Minimum",
@@ -280,6 +314,19 @@ const BASE_CONCEPTS: ConceptDefinition[] = [
     relatedAlgorithms: ["bias-variance", "regresion-polinomica", "bagging", "series-temporales"],
   },
   {
+    id: "validacion-cruzada",
+    term: "Validación Cruzada (K-Fold)",
+    englishTerm: "K-Fold Cross-Validation",
+    family: "mecanica-aprendizaje",
+    oneLiner:
+      "Divide los datos en K partes y rota cuál actúa como validación para obtener una evaluación más estable.",
+    intuition:
+      "Cuando tienes pocos datos, un único corte de validación puede salir bien o mal por pura suerte. Con K-Fold cada ejemplo se usa una vez para validar y K−1 veces para entrenar, promediando el desempeño y su dispersión.",
+    formula:
+      "\\text{CV}_K = \\frac{1}{K}\\sum_{k=1}^{K} \\text{Score}_k",
+    relatedAlgorithms: ["bias-variance", "regularizacion-ridge-lasso", "xgboost-stacking"],
+  },
+  {
     id: "overfitting-underfitting",
     term: "Overfitting y Underfitting",
     englishTerm: "Overfitting & Underfitting",
@@ -313,6 +360,25 @@ const BASE_CONCEPTS: ConceptDefinition[] = [
       "Cada algoritmo tiene una firma geométrica propia: la regresión logística y LDA trazan rectas; los árboles construyen rectángulos paralelos a los ejes; KNN y SVM con RBF generan curvas suaves que rodean grupos.",
     relatedAlgorithms: ["knn", "svm", "regresion-logistica", "arboles-decision", "mlp"],
     widgetId: "decision-boundary",
+  },
+  {
+    id: "sigmoide-softmax",
+    term: "Sigmoide y Softmax",
+    englishTerm: "Sigmoid & Softmax",
+    family: "mecanica-aprendizaje",
+    oneLiner:
+      "Convierten puntuaciones sin límite (logits) en probabilidades comprensibles entre 0 y 1 que suman 100%.",
+    intuition:
+      "La sigmoide comprime un único número real hacia el intervalo (0, 1) para decisiones binarias. Softmax generaliza esa misma idea a varias clases, elevando e^z para amplificar al ganador y repartiendo un presupuesto total de 1.",
+    formula:
+      "\\sigma(z)=\\frac{1}{1+e^{-z}} \\quad|\\quad \\text{softmax}(z_i)=\\frac{e^{z_i}}{\\sum_j e^{z_j}}",
+    relatedAlgorithms: [
+      "regresion-logistica",
+      "funciones-activacion",
+      "mlp",
+      "attention-transformers",
+    ],
+    widgetId: "sigmoid-softmax",
   },
   {
     id: "regularizacion",
@@ -355,6 +421,33 @@ const BASE_CONCEPTS: ConceptDefinition[] = [
     formula:
       "\\sigma^2 = \\frac{1}{n}\\sum_{i=1}^{n} (x_i - \\mu)^2, \\quad \\sigma = \\sqrt{\\sigma^2}",
     relatedAlgorithms: ["pca", "naive-bayes", "gmm", "regresion-arboles"],
+  },
+  {
+    id: "covarianza-correlacion",
+    term: "Covarianza y Correlación",
+    englishTerm: "Covariance & Correlation",
+    family: "probabilidad-estadistica",
+    oneLiner:
+      "Miden si dos variables tienden a subir juntas, moverse en sentidos opuestos o ser independientes entre sí.",
+    intuition:
+      "La covarianza indica la dirección conjunta, pero depende de las unidades de medida. La correlación de Pearson divide por ambas desviaciones estándar para dejar un número limpio entre −1 y +1 que explica la inclinación de las elipses en PCA, LDA y GMM.",
+    formula:
+      "r = \\frac{\\operatorname{Cov}(x,y)}{\\sigma_x\\,\\sigma_y} \\in [-1, 1]",
+    relatedAlgorithms: ["pca", "gmm", "lda-qda", "espacio-features"],
+    widgetId: "correlation",
+  },
+  {
+    id: "probabilidad-bayes",
+    term: "Probabilidad Condicional y Bayes",
+    englishTerm: "Bayes' Theorem",
+    family: "probabilidad-estadistica",
+    oneLiner:
+      "Regla para actualizar qué tan probable es una hipótesis cuando observas nueva evidencia.",
+    intuition:
+      "Combina lo que sabías antes (prior) con qué tan compatible es la pista observada con cada clase (verosimilitud). Es el motor de Naive Bayes y explica por qué un resultado raro sigue siendo engañoso si la condición base es muy poco frecuente.",
+    formula:
+      "P(A \\mid B) = \\frac{P(B \\mid A)\\,P(A)}{P(B)}",
+    relatedAlgorithms: ["naive-bayes", "lda-qda", "gmm", "regresion-logistica"],
   },
   {
     id: "entropia-gini",
@@ -407,6 +500,39 @@ const BASE_CONCEPTS: ConceptDefinition[] = [
     intuition:
       "Un modelo que adivina al azar tiene AUC = 0.5 (la diagonal). Un separador perfecto logra AUC = 1.0 porque acierta todos los positivos antes de cometer una sola falsa alarma.",
     relatedAlgorithms: ["metricas-evaluacion", "regresion-logistica", "svm"],
+  },
+  {
+    id: "rmse-r2",
+    term: "RMSE y R²",
+    englishTerm: "RMSE & Coefficient of Determination",
+    family: "metricas-evaluacion",
+    oneLiner:
+      "RMSE mide el error típico en las unidades del problema; R² compara el modelo contra predecir siempre el promedio.",
+    intuition:
+      "Un error cuadrático de 400 dólares² cuesta interpretarlo, pero su raíz (RMSE = $20) se entiende al instante. R² = 1 indica ajuste perfecto; R² = 0 equivale a ignorar las variables y responder siempre la media; un R² negativo avisa que el modelo es peor que el promedio.",
+    formula:
+      "R^2 = 1 - \\frac{\\sum (y_i - \\hat{y}_i)^2}{\\sum (y_i - \\bar{y})^2}",
+    relatedAlgorithms: [
+      "regresion-lineal",
+      "regresion-polinomica",
+      "regresion-arboles",
+      "svr",
+      "series-temporales",
+    ],
+    widgetId: "r2-rmse",
+  },
+  {
+    id: "inercia-silueta",
+    term: "Inercia y Coeficiente de Silueta",
+    englishTerm: "Inertia & Silhouette Score",
+    family: "metricas-evaluacion",
+    oneLiner:
+      "Evalúan la calidad de los grupos formados por clustering cuando no existen etiquetas reales.",
+    intuition:
+      "La inercia mide cuán compactos son los grupos (siempre baja al añadir más clústeres). La silueta compara qué tan cerca está cada punto de su propio grupo frente al grupo vecino más cercano: +1 es excelente, 0 es frontera y negativo señala mala asignación.",
+    formula:
+      "s(i) = \\frac{b(i) - a(i)}{\\max\\bigl(a(i),\\, b(i)\\bigr)}",
+    relatedAlgorithms: ["kmeans", "dbscan", "clustering-jerarquico", "gmm"],
   },
 ];
 
