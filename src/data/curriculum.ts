@@ -397,7 +397,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Corta el dendrograma a distintas alturas para elegir el número de grupos y su enlace.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["kmeans"],
     conceptIds: ["distancia-euclidiana", "distancia-manhattan"],
   },
@@ -409,7 +409,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Asigna pertenencia blanda mediante elipses gaussianas actualizadas por Expectation-Maximization.",
     difficulty: "Avanzado",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["kmeans", "naive-bayes"],
     conceptIds: ["distribucion-normal", "varianza-desviacion"],
   },
@@ -433,7 +433,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Proyecta vecindarios de alta dimensión a 2D y detecta puntos raros con Isolation Forest.",
     difficulty: "Avanzado",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["pca", "dbscan"],
     conceptIds: ["similitud-coseno", "outlier", "parametro-hiperparametro"],
   },

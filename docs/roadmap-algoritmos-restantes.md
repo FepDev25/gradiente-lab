@@ -2,7 +2,7 @@
 
 > **Estado inicial:** 16 / 38 laboratorios disponibles · 22 pendientes  
 > **Estado objetivo:** 38 / 38 laboratorios disponibles (8 módulos completos)  
-> **Avance actual:** Fase 3 completada (28 / 38 disponibles · Módulos 1, 2, 3 y 4 completos)
+> **Avance actual:** Fase 4 completada (31 / 38 disponibles · Módulos 1 al 5 completos)
 
 ---
 
@@ -50,11 +50,11 @@
 - [x] `adaboost` — AdaBoost (pesos dinámicos por muestra mal clasificada y voto $\alpha_t$ de cada stump).
 - [x] `xgboost-stacking` — XGBoost, LightGBM y Stacking (regularización/histogramas y meta-modelo en 2 niveles).
 
-### Fase 4 — No Supervisado Avanzado y Dimensionalidad *(Módulo 5: 3 labs → 6/6)*
+### Fase 4 — No Supervisado Avanzado y Dimensionalidad *(Módulo 5: 6/6 — completada)*
 **Motor y componente:** ampliación de `src/lib/ml/unsupervised.ts` + `src/components/lab/Dendrogram.tsx`
-- [ ] `clustering-jerarquico` — Clustering Jerárquico (plano 2D sincronizado con dendrograma interactivo y tipos de enlace).
-- [ ] `gmm` — Gaussian Mixture Models con EM (pertenencia blanda, elipses gaussianas y Log-Likelihood).
-- [ ] `tsne-umap` — t-SNE, UMAP y Anomalías (proyección de vecindarios + pestaña Isolation Forest).
+- [x] `clustering-jerarquico` — Clustering Jerárquico (plano 2D sincronizado con dendrograma interactivo y tipos de enlace).
+- [x] `gmm` — Gaussian Mixture Models con EM (pertenencia blanda, elipses gaussianas y Log-Likelihood).
+- [x] `tsne-umap` — t-SNE, UMAP y Anomalías (proyección de vecindarios + pestaña Isolation Forest).
 
 ### Fase 5 — Fundamentos de Redes Neuronales *(Módulo 6: 3 labs → 4/4)*
 **Motor:** ampliación de `src/lib/ml/mlp.ts`
