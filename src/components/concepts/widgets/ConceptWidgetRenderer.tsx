@@ -19,6 +19,10 @@ import { R2Widget } from "./R2Widget";
 import { BootstrapWidget } from "./BootstrapWidget";
 import { KernelTrickWidget } from "./KernelTrickWidget";
 import { CurseOfDimensionalityWidget } from "./CurseOfDimensionalityWidget";
+import { VanishingGradientWidget } from "./VanishingGradientWidget";
+import { ConvolutionWidget } from "./ConvolutionWidget";
+import { AttentionWidget } from "./AttentionWidget";
+import { ExplorationExploitationWidget } from "./ExplorationExploitationWidget";
 
 interface ConceptWidgetRendererProps {
   widgetId: ConceptWidgetId;
@@ -62,5 +66,13 @@ export function ConceptWidgetRenderer({ widgetId }: ConceptWidgetRendererProps) 
       return <KernelTrickWidget />;
     case "curse-dimensionality":
       return <CurseOfDimensionalityWidget />;
+    case "vanishing-gradient":
+      return <VanishingGradientWidget />;
+    case "convolution":
+      return <ConvolutionWidget />;
+    case "attention-qkv":
+      return <AttentionWidget />;
+    case "exploration-exploitation":
+      return <ExplorationExploitationWidget />;
   }
 }

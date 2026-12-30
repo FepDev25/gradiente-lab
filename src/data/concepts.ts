@@ -25,7 +25,11 @@ export type ConceptWidgetId =
   | "r2-rmse"
   | "bootstrap"
   | "kernel-trick"
-  | "curse-dimensionality";
+  | "curse-dimensionality"
+  | "vanishing-gradient"
+  | "convolution"
+  | "attention-qkv"
+  | "exploration-exploitation";
 
 export interface ConceptFamilyDefinition {
   id: ConceptFamilyId;
