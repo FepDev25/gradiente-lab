@@ -297,7 +297,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Contrasta fronteras lineales con covarianza compartida frente a fronteras cuadráticas por clase.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["naive-bayes"],
     conceptIds: ["distribucion-normal", "varianza-desviacion", "frontera-decision"],
   },
@@ -311,7 +311,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Entrena modelos sobre submuestras con reemplazo para ver reducirse la varianza al promediarlos.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["arboles-decision"],
     conceptIds: ["sesgo-varianza", "train-val-test"],
   },
@@ -335,7 +335,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Observa cómo crecen de tamaño los puntos mal clasificados para guiar al siguiente clasificador débil.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["arboles-decision"],
     conceptIds: ["funcion-perdida", "sesgo-varianza"],
   },
@@ -359,7 +359,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Intuición visual de regularización en árboles, cortes por histogramas y meta-modelos en capas.",
     difficulty: "Avanzado",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["gradient-boosting"],
     conceptIds: ["regularizacion", "parametro-hiperparametro", "sesgo-varianza"],
   },

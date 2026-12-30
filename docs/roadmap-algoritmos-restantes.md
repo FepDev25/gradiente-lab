@@ -2,7 +2,7 @@
 
 > **Estado inicial:** 16 / 38 laboratorios disponibles · 22 pendientes  
 > **Estado objetivo:** 38 / 38 laboratorios disponibles (8 módulos completos)  
-> **Avance actual:** Fase 2 completada (24 / 38 disponibles · Módulos 1 y 2: 5/5 cada uno)
+> **Avance actual:** Fase 3 completada (28 / 38 disponibles · Módulos 1, 2, 3 y 4 completos)
 
 ---
 
@@ -43,12 +43,12 @@
 - [x] `regresion-arboles` — Regresión con Árboles (ajuste escalonado 1D, profundidad y diagrama de árbol).
 - [x] `svr` — Support Vector Regression (tubo de tolerancia $\varepsilon$, kernels lineal/RBF y vectores de soporte).
 
-### Fase 3 — Discriminantes y Ensembles Completos *(Módulos 3 y 4: 4 labs → 6/6 y 5/5)*
-**Motores:** ampliación de `src/lib/ml/probabilistic.ts` y `src/lib/ml/trees.ts` (o `src/lib/ml/ensembles.ts`)
-- [ ] `lda-qda` — Análisis Discriminante LDA / QDA (elipses de covarianza compartida vs. por clase).
-- [ ] `bagging` — Bagging (submuestras bootstrap con reemplazo y reducción de varianza del comité).
-- [ ] `adaboost` — AdaBoost (pesos dinámicos por muestra mal clasificada y voto $\alpha_t$ de cada stump).
-- [ ] `xgboost-stacking` — XGBoost, LightGBM y Stacking (regularización/histogramas y meta-modelo en 2 niveles).
+### Fase 3 — Discriminantes y Ensembles Completos *(Módulos 3: 6/6 y 4: 5/5 — completada)*
+**Motores:** ampliación de `src/lib/ml/probabilistic.ts` y nuevo `src/lib/ml/ensembles.ts`
+- [x] `lda-qda` — Análisis Discriminante LDA / QDA (elipses de covarianza compartida vs. por clase).
+- [x] `bagging` — Bagging (submuestras bootstrap con reemplazo y reducción de varianza del comité).
+- [x] `adaboost` — AdaBoost (pesos dinámicos por muestra mal clasificada y voto $\alpha_t$ de cada stump).
+- [x] `xgboost-stacking` — XGBoost, LightGBM y Stacking (regularización/histogramas y meta-modelo en 2 niveles).
 
 ### Fase 4 — No Supervisado Avanzado y Dimensionalidad *(Módulo 5: 3 labs → 6/6)*
 **Motor y componente:** ampliación de `src/lib/ml/unsupervised.ts` + `src/components/lab/Dendrogram.tsx`
