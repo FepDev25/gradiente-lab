@@ -534,4 +534,526 @@ export const CONCEPT_DEEP_DIVES: Record<string, ConceptDeepDiveData> = {
       "Con visión solo local, bajar la pendiente más cercana no garantiza haber llegado al punto más bajo del mapa.",
     prerequisites: ["derivada-pendiente", "gradiente", "learning-rate"],
   },
+
+  // 3. Mecánica de Aprendizaje (6)
+  "parametro-hiperparametro": {
+    deepDive: [
+      "Cuando ajustas un algoritmo existen dos tipos de perillas muy distintas. Los parámetros son los números internos que el propio algoritmo calcula a partir de los datos durante el entrenamiento (como la pendiente de una recta o los pesos de una red neuronal).",
+      "Los hiperparámetros, en cambio, los decides tú antes de empezar a entrenar: definen las reglas del juego (qué tan rápido aprende, cuántos vecinos consultar o qué tan profundo puede crecer un árbol). Confundirlos lleva a ajustar a mano lo que debería aprenderse, o a dejar fijas decisiones que requieren validación.",
+    ],
+    workedExample: {
+      title: "Separar parámetros aprendidos e hiperparámetros en una recta",
+      setup:
+        "Queremos ajustar el modelo lineal ŷ = w·x + b sobre los tres puntos (1, 3), (2, 5) y (3, 7).",
+      steps: [
+        {
+          label: "1. Fijar hiperparámetros antes de entrenar",
+          latex:
+            "\\alpha = \\color{#D97706}0.05, \\qquad \\text{épocas} = \\color{#D97706}200",
+          explanation:
+            "La tasa de aprendizaje y el número de iteraciones controlan cómo entrena el optimizador; no se deducen de la ecuación de la recta.",
+        },
+        {
+          label: "2. Aprender parámetros desde los datos",
+          latex:
+            "\\hat{y} = \\color{#2563EB}w\\,x + \\color{#2563EB}b \\longrightarrow w = \\color{#059669}2, \\quad b = \\color{#059669}1",
+          explanation:
+            "El entrenamiento ajusta w y b hasta que el error cae a cero sobre los puntos observados.",
+        },
+        {
+          label: "3. Comprobar la predicción con los parámetros aprendidos",
+          latex:
+            "2(1)+1=\\color{#059669}3, \\quad 2(2)+1=\\color{#059669}5, \\quad 2(3)+1=\\color{#059669}7",
+          explanation:
+            "En otros algoritmos ocurre igual: en KNN el valor K es hiperparámetro, mientras que las coordenadas guardadas definen el modelo.",
+        },
+      ],
+      result:
+        "Tú eliges hiperparámetros como α = 0.05 (o K en KNN); el algoritmo descubre parámetros como w = 2 y b = 1 directamente desde los datos.",
+    },
+    commonMistakes: [
+      "Ajustar hiperparámetros mirando el conjunto de test en lugar del conjunto de validación.",
+      "Llamar «parámetro» a K en KNN o a la profundidad máxima de un árbol: esas son decisiones externas de diseño.",
+      "Suponer que los valores por defecto de los hiperparámetros en una librería son óptimos para cualquier dataset.",
+    ],
+    visualTakeaway:
+      "Los parámetros los aprende el modelo leyendo datos; los hiperparámetros los configuras tú antes de empezar.",
+    prerequisites: ["dato-feature", "learning-rate"],
+  },
+
+  "train-val-test": {
+    deepDive: [
+      "El objetivo real de un modelo no es repetir bien los datos que ya vio, sino acertar en casos futuros que nunca ha observado. Si mides el desempeño sobre el mismo conjunto de entrenamiento, un modelo que simplemente memorizó la tabla parecerá perfecto.",
+      "Por eso se dividen los datos en tres cajones estrictos: entrenamiento (train) para aprender parámetros, validación (val) para comparar modelos y ajustar hiperparámetros, y prueba (test) guardado bajo llave para el veredicto final.",
+    ],
+    workedExample: {
+      title: "Elegir entre dos modelos con 1,000 datos divididos 700 / 150 / 150",
+      setup:
+        "Entrenamos un Modelo A y un Modelo B con las 700 muestras de train y los comparamos sobre las 150 de validación.",
+      steps: [
+        {
+          label: "1. Evaluar en train y validación",
+          latex:
+            "\\text{Modelo A: } \\color{#2563EB}99\\%\\text{ train} \\;|\\; \\color{#DC2626}78\\%\\text{ val} \\qquad \\text{Modelo B: } \\color{#2563EB}89\\%\\text{ train} \\;|\\; \\color{#059669}86\\%\\text{ val}",
+          explanation:
+            "El Modelo A memoriza (brecha de 21 puntos), mientras el Modelo B mantiene casi el mismo rendimiento fuera de train (brecha de 3 puntos).",
+        },
+        {
+          label: "2. Seleccionar el ganador usando validación",
+          latex:
+            "\\color{#059669}86\\% > \\color{#DC2626}78\\% \\implies \\text{elegir Modelo B}",
+          explanation:
+            "Descartamos el Modelo A aunque tenga mejor puntuación en entrenamiento.",
+        },
+        {
+          label: "3. Abrir el conjunto de test una sola vez",
+          latex:
+            "\\text{Test (150 datos nuevos): Modelo B} = \\color{#059669}85\\%",
+          explanation:
+            "Como el test nunca influyó en decisiones previas, 85% es una estimación honesta de cómo rendirá en producción.",
+        },
+      ],
+      result:
+        "El Modelo B gana claramente en datos no vistos (86% en validación, 85% en test) pese a rendir 10 puntos menos que A en entrenamiento.",
+    },
+    commonMistakes: [
+      "Repetir decenas de experimentos mirando el conjunto de test: así también se sobreajusta al test sin darse cuenta.",
+      "Mezclar registros de la misma persona o fechas futuras en train al azar (fuga de datos en series temporales o datos agrupados).",
+      "Escalar o imputar valores faltantes antes de hacer la división train/val/test.",
+    ],
+    visualTakeaway:
+      "Train es estudiar, validación son los simulacros y test es el examen final que solo se abre una vez.",
+    prerequisites: ["dato-feature", "parametro-hiperparametro"],
+  },
+
+  "overfitting-underfitting": {
+    deepDive: [
+      "Todo modelo enfrenta dos extremos fallidos. En el underfitting (subajuste) es demasiado rígido para captar la forma real de los datos: falla tanto en los ejemplos de estudio como en los nuevos.",
+      "En el overfitting (sobreajuste) tiene tanta flexibilidad que empieza a trazar curvas artificiales para encajar incluso el ruido aleatorio de cada punto. En entrenamiento parece infalible, pero al llegar un dato nuevo se equivoca con gravedad.",
+    ],
+    workedExample: {
+      title: "Tres grados de polinomio frente al error de train y validación",
+      setup:
+        "Ajustamos tres polinomios distintos a un conjunto de datos con tendencia cúbica y un poco de ruido.",
+      steps: [
+        {
+          label: "1. Grado 1 (una recta — underfitting)",
+          latex:
+            "\\text{Error train} = \\color{#DC2626}18\\%, \\qquad \\text{Error val} = \\color{#DC2626}19\\%",
+          explanation:
+            "Ambos errores son altos y parecidos: la recta no tiene suficiente flexibilidad para seguir la curva real.",
+        },
+        {
+          label: "2. Grado 3 (equilibrio ideal)",
+          latex:
+            "\\text{Error train} = \\color{#059669}4\\%, \\qquad \\text{Error val} = \\color{#059669}5\\%",
+          explanation:
+            "El modelo captura la tendencia real e ignora el ruido: ambos errores son bajos y muy cercanos.",
+        },
+        {
+          label: "3. Grado 12 (curva en zigzag — overfitting)",
+          latex:
+            "\\text{Error train} = \\color{#2563EB}0.2\\%, \\qquad \\text{Error val} = \\color{#DC2626}31\\% \\quad (\\text{brecha } \\color{#DC2626}30.8\\text{ pts})",
+          explanation:
+            "El error de entrenamiento cae casi a cero, pero la curva oscila bruscamente entre puntos y falla en validación.",
+        },
+      ],
+      result:
+        "El grado 3 (5% en validación) supera tanto al grado 1 rígido (19%) como al grado 12 sobreajustado (31%).",
+    },
+    commonMistakes: [
+      "Celebrar un error de entrenamiento cercano a 0% antes de revisar cómo se comporta en validación.",
+      "Añadir más capas o grado polinómico para arreglar un problema que en realidad es de overfitting (eso lo empeora).",
+      "Intentar corregir underfitting recolectando más datos del mismo tipo en lugar de dar más capacidad o mejores características.",
+    ],
+    visualTakeaway:
+      "Un buen modelo aprende la melodía de los datos; el sobreajuste memoriza también la estática de la grabación.",
+    prerequisites: ["train-val-test", "funcion-perdida"],
+  },
+
+  "sesgo-varianza": {
+    deepDive: [
+      "El error esperado de un modelo en datos nuevos se descompone en sesgo (error sistemático por asumir una forma demasiado simple), varianza (cuánto cambia el modelo si cambian los datos de entrenamiento) y ruido irreducible.",
+      "Al aumentar la complejidad de un modelo el sesgo suele bajar, pero la varianza sube. El arte del ajuste —y la razón de ser de los ensembles como Random Forest o Boosting— consiste en encontrar el equilibrio donde la suma de ambos es mínima.",
+    ],
+    workedExample: {
+      title: "Comparar sesgo y varianza de dos modelos frente al valor real y = 10",
+      setup:
+        "Reentrenamos dos modelos 3 veces con muestras distintas y observamos sus predicciones para el mismo caso real y = 10.",
+      steps: [
+        {
+          label: "1. Modelo A: predicciones [6.1, 5.9, 6.0]",
+          latex:
+            "\\text{Media} = 6.0, \\quad \\text{Sesgo} = 6.0 - 10 = \\color{#DC2626}-4.0, \\quad \\text{Var} = \\frac{0.02}{3} \\approx \\color{#059669}0.007",
+          explanation:
+            "Es muy estable (casi no varía entre muestras), pero siempre falla lejos del blanco: alto sesgo y baja varianza.",
+        },
+        {
+          label: "2. Modelo B: predicciones [4, 15, 11]",
+          latex:
+            "\\text{Media} = 10.0, \\quad \\text{Sesgo} = 10.0 - 10 = \\color{#059669}0, \\quad \\text{Var} = \\frac{36+25+1}{3} = \\color{#DC2626}20.67",
+          explanation:
+            "En promedio acierta el centro, pero cada entrenamiento individual dispara lejos en otra dirección: bajo sesgo y alta varianza.",
+        },
+      ],
+      result:
+        "El Modelo A peca por simplificar demasiado (sesgo² = 16.0); el Modelo B peca por inestabilidad extrema (varianza = 20.67).",
+    },
+    commonMistakes: [
+      "Confundir el sesgo estadístico (bias del modelo) con el sesgo social o de discriminación en los datos: ambos importan, pero no son lo mismo.",
+      "Creer que un modelo con sesgo cero siempre es mejor: si su varianza es enorme, cada predicción individual fallará bastante.",
+      "Olvidar que el ruido irreducible de los datos pone un suelo que ningún algoritmo puede eliminar.",
+    ],
+    visualTakeaway:
+      "Alto sesgo es disparar siempre al mismo lado lejos del centro; alta varianza es acertar en promedio pero desperdigado por toda la diana.",
+    prerequisites: ["overfitting-underfitting", "varianza-desviacion"],
+  },
+
+  "frontera-decision": {
+    deepDive: [
+      "Un clasificador asigna una puntuación o probabilidad a cada punto del espacio. La frontera de decisión es el conjunto exacto de coordenadas donde ambas clases empatan: un paso a un lado cambia la etiqueta predicha.",
+      "Visualizar esa frontera revela la geometría real del algoritmo: modelos lineales como regresión logística solo dibujan rectas o planos; árboles de decisión crean cajas ortogonales; KNN y SVM con kernel RBF trazan contornos curvos.",
+    ],
+    workedExample: {
+      title: "Evaluar puntos frente a la frontera lineal 2x₁ − x₂ − 1 = 0",
+      setup:
+        "Nuestro clasificador lineal asigna Clase A si z > 0, Clase B si z < 0, y queda indeciso sobre la frontera z = 0.",
+      steps: [
+        {
+          label: "1. Evaluar el punto (2, 1)",
+          latex:
+            "z(2,1) = 2(2) - 1 - 1 = \\color{#2563EB}+2 > 0 \\implies \\text{Clase A}",
+          explanation:
+            "El signo positivo indica que cae del lado azul de la recta.",
+        },
+        {
+          label: "2. Evaluar el punto (0, 3)",
+          latex:
+            "z(0,3) = 2(0) - 3 - 1 = \\color{#D97706}-4 < 0 \\implies \\text{Clase B}",
+          explanation:
+            "El signo negativo lo ubica claramente en la región ámbar, más lejos de la frontera que (2, 1).",
+        },
+        {
+          label: "3. Evaluar el punto (1, 1)",
+          latex:
+            "z(1,1) = 2(1) - 1 - 1 = \\color{#059669}0 \\implies \\text{sobre la frontera}",
+          explanation:
+            "Aquí el modelo tiene máxima incertidumbre: equivale a una probabilidad de 50% / 50% en regresión logística.",
+        },
+      ],
+      result:
+        "La frontera es la recta x₂ = 2x₁ − 1: (2, 1) cae en Clase A (+2), (0, 3) en Clase B (−4) y (1, 1) justo en el empate (0).",
+    },
+    commonMistakes: [
+      "Creer que un punto apenas del otro lado de la frontera tiene la misma confianza que uno muy alejado de ella.",
+      "Pensar que todos los algoritmos pueden curvar su frontera: un modelo puramente lineal jamás separará un círculo rodeado por un anillo.",
+      "Confundir una frontera muy retorcida (que rodea cada punto) con un modelo más inteligente: suele ser señal de overfitting.",
+    ],
+    visualTakeaway:
+      "La frontera de decisión es la línea de empate donde el clasificador cambia de opinión.",
+    prerequisites: ["vector-espacio", "overfitting-underfitting"],
+  },
+
+  regularizacion: {
+    deepDive: [
+      "Cuando un modelo dispone de demasiadas características o grados de libertad, puede usar pesos gigantes que se cancelan entre sí para memorizar cada pequeño desvío de entrenamiento. La regularización frena ese exceso sumando una multa proporcional al tamaño de los pesos dentro de la función de pérdida.",
+      "La regularización L2 (Ridge) suma los cuadrados de los pesos y prefiere repartir el esfuerzo en valores pequeños y suaves. La regularización L1 (Lasso) suma los valores absolutos y suele llevar los pesos menos útiles exactamente a cero, actuando como selector automático de variables.",
+    ],
+    workedExample: {
+      title: "Penalización L1 vs. L2 comparando w⁽¹⁾ = [0.5, 0.5] y w⁽²⁾ = [1.0, 0.0]",
+      setup:
+        "Con fuerza de regularización λ = 1, comparamos un vector repartido frente a uno concentrado en una sola característica.",
+      steps: [
+        {
+          label: "1. Penalización L1 (suma de valores absolutos)",
+          latex:
+            "L_1(\\mathbf{w}^{(1)}) = |0.5|+|0.5| = \\color{#2563EB}1.0, \\qquad L_1(\\mathbf{w}^{(2)}) = |1.0|+|0.0| = \\color{#D97706}1.0",
+          explanation:
+            "L1 cobra exactamente la misma multa a ambos: por eso no teme poner un peso en cero si eso ayuda a simplificar el modelo.",
+        },
+        {
+          label: "2. Penalización L2 (suma de cuadrados)",
+          latex:
+            "L_2(\\mathbf{w}^{(1)}) = 0.5^2+0.5^2 = \\color{#059669}0.50, \\qquad L_2(\\mathbf{w}^{(2)}) = 1.0^2+0.0^2 = \\color{#DC2626}1.00",
+          explanation:
+            "L2 penaliza el doble el peso concentrado [1.0, 0.0], empujando al optimizador hacia pesos pequeños y distribuidos.",
+        },
+      ],
+      result:
+        "Para λ = 1, L1 trata por igual a [0.5, 0.5] y [1.0, 0.0] (1.0 vs. 1.0), mientras que L2 favorece claramente al vector repartido (0.50 vs. 1.00).",
+    },
+    commonMistakes: [
+      "Aplicar regularización L1 o L2 sin estandarizar antes las características: la penalización castigaría más a las variables medidas en unidades pequeñas.",
+      "Regularizar el término de sesgo/intercepto (b), desplazando innecesariamente la predicción promedio.",
+      "Subir λ demasiado alto: reduce la varianza pero puede empujar todos los pesos cerca de 0 y provocar underfitting.",
+    ],
+    visualTakeaway:
+      "Regularizar es cobrar un impuesto por usar pesos grandes: L2 los achica todos; L1 apaga los que sobran.",
+    prerequisites: ["funcion-perdida", "overfitting-underfitting", "normalizacion"],
+  },
+
+  // 4. Probabilidad y Estadística (3)
+  "distribucion-normal": {
+    deepDive: [
+      "Cuando muchos factores pequeños e independientes se suman —errores de medición, alturas, ruido de sensores— el resultado suele agruparse en una campana simétrica conocida como distribución normal o gaussiana.",
+      "Solo necesita dos números para describirse por completo: la media (μ) fija el centro de la campana y la desviación estándar (σ) controla su anchura. Esa sencillez permite calcular probabilidades y detectar valores inusuales en segundos.",
+    ],
+    workedExample: {
+      title: "Ubicar calificaciones en una normal con μ = 70 y σ = 10",
+      setup:
+        "Las notas de un examen siguen aproximadamente una campana normal centrada en 70 puntos con desviación estándar de 10.",
+      steps: [
+        {
+          label: "1. Intervalo de ±1 desviación estándar (~68%)",
+          latex:
+            "70 \\pm 1 \\cdot 10 = [\\color{#2563EB}60,\\; \\color{#2563EB}80] \\quad (\\approx \\color{#059669}68\\%\\text{ de la clase})",
+          explanation:
+            "Cerca de dos de cada tres estudiantes obtienen entre 60 y 80 puntos.",
+        },
+        {
+          label: "2. Intervalo de ±2 desviaciones estándar (~95%)",
+          latex:
+            "70 \\pm 2 \\cdot 10 = [\\color{#D97706}50,\\; \\color{#D97706}90] \\quad (\\approx \\color{#059669}95\\%\\text{ de la clase})",
+          explanation:
+            "Solo alrededor del 5% queda por debajo de 50 o por encima de 90.",
+        },
+        {
+          label: "3. Evaluar una nota sobresaliente de 95",
+          latex:
+            "z = \\frac{\\color{#2563EB}95 - 70}{10} = \\color{#059669}+2.5\\sigma",
+          explanation:
+            "Estar a +2.5 desviaciones por encima de la media es un evento raro: supera a más del 99% del grupo.",
+        },
+      ],
+      result:
+        "Con μ = 70 y σ = 10, el 68% cae en [60, 80], el 95% en [50, 90] y un 95 equivale a z = +2.5σ.",
+    },
+    commonMistakes: [
+      "Asumir que todos los datos reales siguen una campana normal (ingresos, clics o tiempos de espera suelen tener colas largas muy asimétricas).",
+      "Confundir la desviación estándar (σ) con la varianza (σ²) al aplicar la regla 68–95–99.7.",
+      "Pensar que la curva gaussiana toca exactamente cero en sus extremos: en realidad se acerca indefinidamente sin llegar nunca a 0.",
+    ],
+    visualTakeaway:
+      "En una campana normal, dos números bastan: μ te dice dónde está el centro y σ qué tan ancha es la montaña.",
+    prerequisites: ["varianza-desviacion"],
+  },
+
+  "varianza-desviacion": {
+    deepDive: [
+      "El promedio por sí solo oculta cuánta variabilidad hay en un grupo: dos conjuntos pueden tener media 7 y ser completamente distintos (uno apretado alrededor de 7 y otro saltando entre 0 y 14). La varianza mide esa dispersión promediando las distancias al cuadrado respecto a la media.",
+      "Como elevar al cuadrado cambia las unidades (por ejemplo, de euros a euros²), la desviación estándar simplemente saca la raíz cuadrada de la varianza para devolver la dispersión a una escala fácil de interpretar.",
+    ],
+    workedExample: {
+      title: "Calcular varianza y desviación estándar de [4, 6, 8, 10]",
+      setup:
+        "Medimos qué tan dispersas están 4 observaciones alrededor de su centro.",
+      steps: [
+        {
+          label: "1. Obtener la media (μ)",
+          latex:
+            "\\mu = \\frac{\\color{#2563EB}4 + \\color{#2563EB}6 + \\color{#2563EB}8 + \\color{#2563EB}10}{4} = \\frac{28}{4} = \\color{#059669}7",
+          explanation:
+            "El punto de equilibrio de los cuatro valores es 7.",
+        },
+        {
+          label: "2. Elevar cada desviación al cuadrado y sumar",
+          latex:
+            "(4-7)^2 + (6-7)^2 + (8-7)^2 + (10-7)^2 = 9 + 1 + 1 + 9 = \\color{#D97706}20",
+          explanation:
+            "Sin elevar al cuadrado, las desviaciones negativas (−3, −1) y positivas (+1, +3) sumarían cero.",
+        },
+        {
+          label: "3. Dividir por n y extraer raíz cuadrada",
+          latex:
+            "\\sigma^2 = \\frac{20}{4} = \\color{#D97706}5, \\qquad \\sigma = \\sqrt{5} \\approx \\color{#059669}2.24",
+          explanation:
+            "La varianza poblacional vale 5 (unidades²) y la desviación estándar vale ~2.24 en las unidades originales.",
+        },
+      ],
+      result:
+        "Para [4, 6, 8, 10] la media es 7, la varianza es 5 y la desviación estándar típica respecto al centro es 2.24.",
+    },
+    commonMistakes: [
+      "Sumar las diferencias sin elevarlas al cuadrado: la suma de (xᵢ − μ) siempre es exactamente 0.",
+      "Confundir la varianza poblacional (divide por n) con la muestral (divide por n − 1, corrección de Bessel).",
+      "Comparar desviaciones estándar entre variables con distintas unidades o escalas sin normalizarlas antes.",
+    ],
+    visualTakeaway:
+      "La varianza mide dispersión en unidades al cuadrado; la desviación estándar le saca la raíz para que vuelvas a leerla en la escala real.",
+    prerequisites: ["dato-feature"],
+  },
+
+  "entropia-gini": {
+    deepDive: [
+      "Cuando un árbol de decisión busca qué pregunta hacer para dividir un grupo de datos, necesita una medida objetiva de «mezcla» o impureza. Un nodo completamente puro (solo puntos de una clase) tiene impureza 0; uno dividido 50% / 50% tiene la impureza máxima.",
+      "Tanto la impureza de Gini como la entropía de Shannon alcanzan su mínimo en 0 y su máximo cuando todas las clases son igual de frecuentes. Gini es ligeramente más rápida de calcular porque evita logaritmos; la entropía se interpreta en bits de incertidumbre.",
+    ],
+    workedExample: {
+      title: "Gini y Entropía de un nodo con 3 puntos azules y 1 ámbar",
+      setup:
+        "Evaluamos la impureza de un grupo de 4 observaciones donde 3 pertenecen a la Clase A y 1 a la Clase B.",
+      steps: [
+        {
+          label: "1. Calcular proporciones por clase",
+          latex:
+            "p_A = \\frac{\\color{#2563EB}3}{4} = \\color{#2563EB}0.75, \\qquad p_B = \\frac{\\color{#D97706}1}{4} = \\color{#D97706}0.25",
+          explanation:
+            "Las probabilidades siempre suman 1 (0.75 + 0.25 = 1.0).",
+        },
+        {
+          label: "2. Impureza de Gini",
+          latex:
+            "\\text{Gini} = 1 - (\\color{#2563EB}0.75^2 + \\color{#D97706}0.25^2) = 1 - (0.5625 + 0.0625) = \\color{#059669}0.375",
+          explanation:
+            "En binario Gini va de 0 (puro) a 0.50 (empate 50/50); 0.375 indica una mezcla moderada.",
+        },
+        {
+          label: "3. Entropía de Shannon (en bits)",
+          latex:
+            "H = -\\bigl(\\color{#2563EB}0.75\\log_2(0.75) + \\color{#D97706}0.25\\log_2(0.25)\\bigr) \\approx 0.311 + 0.500 = \\color{#059669}0.811\\text{ bits}",
+          explanation:
+            "En binario la entropía máxima es 1.0 bit; aquí la mayoría azul reduce algo la incertidumbre a 0.811 bits.",
+        },
+      ],
+      result:
+        "Un nodo 3 vs. 1 tiene Gini = 0.375 y Entropía ≈ 0.811 bits; un corte útil buscará reducir estos valores acercando los hijos a 0.",
+    },
+    commonMistakes: [
+      "Confundir el rango máximo de ambas métricas en clasificación binaria: Gini llega a 0.5 y Entropía llega a 1.0 bit.",
+      "Pensar que la elección entre Gini y entropía cambia radicalmente el árbol: en la práctica suelen producir divisiones casi idénticas.",
+      "Evaluar la impureza en un nodo hijo sin ponderar cuántos datos cayeron en él al calcular la ganancia de información.",
+    ],
+    visualTakeaway:
+      "Gini y entropía valen 0 cuando el grupo es puro y alcanzan su techo cuando las clases están totalmente mezcladas.",
+    prerequisites: ["dato-feature", "frontera-decision"],
+  },
+
+  // 5. Métricas de Evaluación (3)
+  "matriz-confusion": {
+    deepDive: [
+      "En problemas con clases desbalanceadas —como fraude bancario o enfermedades poco comunes— el porcentaje global de acierto (accuracy) resulta engañoso: un modelo perezoso que siempre responde «todo normal» puede parecer brillante y ser completamente inútil.",
+      "La matriz de confusión desglosa el comportamiento en cuatro casillas exactas: aciertos positivos (TP), aciertos negativos (TN), falsas alarmas (FP) y casos reales pasados por alto (FN). Así sabes en qué dirección falla tu modelo antes de ponerlo en marcha.",
+    ],
+    workedExample: {
+      title: "Por qué 99% de accuracy engaña con 990 sanos y 10 enfermos",
+      setup:
+        "Evaluamos un modelo trivial (dice siempre «sano») frente a un modelo útil sobre 1,000 pacientes con solo 10 casos positivos reales.",
+      steps: [
+        {
+          label: "1. Modelo trivial (predice siempre sano)",
+          latex:
+            "\\text{TP}=\\color{#DC2626}0,\\; \\text{FN}=\\color{#DC2626}10,\\; \\text{FP}=0,\\; \\text{TN}=990 \\implies \\text{Acc}=\\frac{990}{1000}=\\color{#D97706}99.0\\%",
+          explanation:
+            "Logra un 99% de exactitud aparente, pero deja pasar los 10 enfermos reales (0% detectados).",
+        },
+        {
+          label: "2. Modelo útil (detecta 8 de 10 enfermos)",
+          latex:
+            "\\text{TP}=\\color{#059669}8,\\; \\text{FN}=\\color{#DC2626}2,\\; \\text{FP}=\\color{#D97706}20,\\; \\text{TN}=970 \\implies \\text{Acc}=\\frac{978}{1000}=\\color{#2563EB}97.8\\%",
+          explanation:
+            "Aunque genera 20 falsas alarmas y su accuracy baja ligeramente a 97.8%, sí identifica el 80% de los casos positivos.",
+        },
+      ],
+      result:
+        "La matriz de confusión expone que un accuracy de 99.0% puede esconder un modelo inútil (TP = 0), mientras que 97.8% detecta 8 de cada 10 enfermos.",
+    },
+    commonMistakes: [
+      "Guiarse únicamente por el accuracy cuando una clase representa menos del 5–10% de los datos.",
+      "Confundir Falso Positivo (falsa alarma, error tipo I) con Falso Negativo (caso perdido, error tipo II).",
+      "No ponderar el costo real de cada error: una falsa alarma suele resolverse con un segundo examen, pero un enfermo no detectado puede ser crítico.",
+    ],
+    visualTakeaway:
+      "La matriz de confusión abre el porcentaje de acierto y te muestra si fallas por alarmas falsas o por casos ignorados.",
+    prerequisites: ["frontera-decision", "train-val-test"],
+  },
+
+  "precision-recall-f1": {
+    deepDive: [
+      "A partir de la matriz de confusión surgen dos preguntas complementarias. Precision pregunta: de todas las veces que el modelo encendió la alarma, ¿cuántas eran realmente positivas? Recall pregunta: de todos los positivos reales que existían, ¿cuántos logró atrapar?",
+      "Subir una suele bajar la otra al mover el umbral de decisión. La métrica F1 los combina mediante la media armónica, que castiga con dureza cuando una de las dos se desploma.",
+    ],
+    workedExample: {
+      title: "Calcular Precision, Recall y F1 sobre el modelo médico útil",
+      setup:
+        "Tomamos la matriz del modelo útil: TP = 8, FP = 20, FN = 2 (y TN = 970, que no entra en estas tres fórmulas).",
+      steps: [
+        {
+          label: "1. Precision (pureza de las alertas)",
+          latex:
+            "P = \\frac{\\color{#059669}8}{\\color{#059669}8 + \\color{#D97706}20} = \\frac{8}{28} \\approx \\color{#D97706}28.6\\%",
+          explanation:
+            "De las 28 personas marcadas como positivas, 8 lo eran de verdad y 20 fueron falsas alarmas.",
+        },
+        {
+          label: "2. Recall (cobertura de positivos reales)",
+          latex:
+            "R = \\frac{\\color{#059669}8}{\\color{#059669}8 + \\color{#DC2626}2} = \\frac{8}{10} = \\color{#059669}80.0\\%",
+          explanation:
+            "El modelo detectó 8 de los 10 enfermos reales y solo dejó pasar 2.",
+        },
+        {
+          label: "3. F1-Score (media armónica)",
+          latex:
+            "F_1 = \\frac{2\\,\\text{TP}}{2\\,\\text{TP} + \\text{FP} + \\text{FN}} = \\frac{16}{16 + 20 + 2} = \\frac{16}{38} = \\frac{8}{19} \\approx \\color{#2563EB}42.1\\%",
+          explanation:
+            "El promedio aritmético daría 54.3%, pero la media armónica baja a 42.1% porque castiga el desequilibrio entre 28.6% y 80.0%.",
+        },
+      ],
+      result:
+        "Con Precision = 28.6% y Recall = 80.0%, el F1 vale 42.1%: refleja fielmente que el modelo atrapa casi todos los casos, aunque a costa de varias falsas alarmas.",
+    },
+    commonMistakes: [
+      "Optimizar solo Recall (basta con predecir «positivo» para todos y sacar 100%, aunque Precision se hunda).",
+      "Optimizar solo Precision (basta con marcar únicamente un caso segurísimo y sacar 100%, perdiendo casi todos los demás).",
+      "Promediar Precision y Recall con la media normal en lugar de la armónica (F1).",
+    ],
+    visualTakeaway:
+      "Precision evita falsas alarmas; Recall evita dejar escapar positivos; F1 exige que ambas funcionen a la vez.",
+    prerequisites: ["matriz-confusion"],
+  },
+
+  "roc-auc": {
+    deepDive: [
+      "Un clasificador probabilístico no solo entrega 0 o 1, sino una puntuación continua (por ejemplo, probabilidad de fraude). Mover el umbral de corte cambia el equilibrio entre verdaderos positivos (TPR / Recall) y falsas alarmas (FPR).",
+      "La curva ROC recorre todos los umbrales posibles de 0 a 1, y el área bajo la curva (AUC) resume toda esa capacidad en un solo número entre 0 y 1: representa exactamente la probabilidad de que el modelo otorgue mayor puntuación a un ejemplo positivo al azar que a un negativo al azar.",
+    ],
+    workedExample: {
+      title: "Calcular el AUC exacto contando pares bien ordenados",
+      setup:
+        "Tenemos 2 ejemplos positivos con puntuaciones [0.9, 0.6] y 2 negativos con puntuaciones [0.7, 0.2].",
+      steps: [
+        {
+          label: "1. Formar todos los pares (positivo, negativo)",
+          latex:
+            "(\\color{#2563EB}0.9,\\, \\color{#D97706}0.7),\\quad (\\color{#2563EB}0.9,\\, \\color{#D97706}0.2),\\quad (\\color{#2563EB}0.6,\\, \\color{#D97706}0.7),\\quad (\\color{#2563EB}0.6,\\, \\color{#D97706}0.2)",
+          explanation:
+            "Con 2 positivos y 2 negativos existen 2 × 2 = 4 comparaciones posibles.",
+        },
+        {
+          label: "2. Verificar en cuántos gana el positivo",
+          latex:
+            "0.9>0.7\\;(\\color{#059669}\\checkmark),\\quad 0.9>0.2\\;(\\color{#059669}\\checkmark),\\quad 0.6<0.7\\;(\\color{#DC2626}\\times),\\quad 0.6>0.2\\;(\\color{#059669}\\checkmark)",
+          explanation:
+            "El modelo ordena bien 3 de los 4 pares; solo invierte el par (0.6, 0.7).",
+        },
+        {
+          label: "3. Dividir pares correctos entre total",
+          latex:
+            "\\text{AUC} = \\frac{\\color{#059669}3}{4} = \\color{#059669}0.75",
+          explanation:
+            "A diferencia del azar (AUC = 0.50), este modelo separa claramente la mayoría de las comparaciones.",
+        },
+      ],
+      result:
+        "Con 3 de 4 pares correctamente ordenados, el AUC es exactamente 0.75, independientemente del umbral final que elijas.",
+    },
+    commonMistakes: [
+      "Creer que un AUC alto (ej. 0.95) garantiza buenas probabilidades calibradas: AUC solo mide el ordenamiento, no si las probabilidades coinciden con frecuencias reales.",
+      "Pensar que AUC = 0.50 significa «50% útil»; equivale a lanzar una moneda al aire sin aprender nada.",
+      "Confiar ciegamente en ROC-AUC cuando hay un desbalance extremo (ej. 0.1% positivos): en esos casos suele convenir revisar también la curva Precision–Recall.",
+    ],
+    visualTakeaway:
+      "AUC mide qué tan bien ordena el modelo a los positivos por encima de los negativos sin casarse con un umbral fijo.",
+    prerequisites: ["matriz-confusion", "precision-recall-f1"],
+  },
 };
