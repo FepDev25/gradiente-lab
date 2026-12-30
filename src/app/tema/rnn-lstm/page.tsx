@@ -90,12 +90,12 @@ export default function RnnLstmLabPage() {
       moduleLabel="Deep Learning"
       title="RNN y LSTM"
       difficulty="Avanzado"
-      conceptIds={["gradiente", "vector-espacio"]}
+      conceptIds={["vanishing-gradient", "regla-cadena", "gradiente", "vector-espacio"]}
       challenges={challenges}
       intuition={
         <p>
-          Una RNN simple sobrescribe su memoria en cada palabra y sufre el desvanecimiento del{" "}
-          <ConceptTerm id="gradiente">gradiente</ConceptTerm>. Una <strong>LSTM</strong> protege
+          Una RNN simple sobrescribe su memoria en cada palabra y sufre el{" "}
+          <ConceptTerm id="vanishing-gradient">desvanecimiento del gradiente</ConceptTerm>. Una <strong>LSTM</strong> protege
           el <ConceptTerm id="vector-espacio">estado de celda cₜ</ConceptTerm> mediante tres
           compuertas que deciden qué olvidar, qué añadir y qué mostrar en cada paso.
         </p>

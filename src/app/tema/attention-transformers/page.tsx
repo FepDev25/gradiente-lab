@@ -110,12 +110,12 @@ export default function AttentionTransformersPage() {
       moduleLabel="Módulo 7 · Deep Learning Moderno"
       title="Self-Attention y Transformers"
       difficulty="Avanzado"
-      conceptIds={["similitud-coseno", "vector-espacio", "gradiente"]}
+      conceptIds={["atencion-qkv", "producto-punto", "sigmoide-softmax", "similitud-coseno", "vector-espacio", "gradiente"]}
       intuition={
         <p>
           En un Transformer cada palabra busca contexto en el resto de la frase comparando
           su vector <strong>Query (Q)</strong> con el vector <strong>Key (K)</strong> de
-          todas las demás mediante producto escalar (análogo a la{" "}
+          todas las demás mediante <ConceptTerm id="atencion-qkv">atención Q·K·V</ConceptTerm> (análogo a la{" "}
           <ConceptTerm id="similitud-coseno">similitud coseno</ConceptTerm>). Haz clic en
           cualquier palabra para ver cómo reparte su atención y activa la{" "}
           <em>máscara causal</em> usada en modelos tipo GPT.

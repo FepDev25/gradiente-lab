@@ -156,11 +156,11 @@ export default function CnnLabPage() {
       moduleLabel="Módulo 7 · Deep Learning Moderno"
       title="Redes Convolucionales (CNN)"
       difficulty="Intermedio"
-      conceptIds={["vector-espacio", "parametro-hiperparametro"]}
+      conceptIds={["convolucion-filtro", "epoca-batch", "vector-espacio", "parametro-hiperparametro"]}
       intuition={
         <p>
           Una CNN analiza imágenes deslizando una pequeña lupa numérica —un{" "}
-          <strong>filtro o kernel 3×3</strong>— por cada posición. Multiplica celda por
+          <ConceptTerm id="convolucion-filtro">filtro o kernel 3×3</ConceptTerm>— por cada posición. Multiplica celda por
           celda, suma el resultado y construye un <em>mapa de activación</em> que
           resalta rasgos concretos (bordes, esquinas o trazos). Haz clic o arrastra para
           pintar píxeles en la imagen 12×12 o inspeccionar cualquier celda de salida.

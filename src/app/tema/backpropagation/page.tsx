@@ -133,12 +133,12 @@ export default function BackpropagationLabPage() {
       moduleLabel="Redes Neuronales"
       title="Backpropagation y Regularización"
       difficulty="Avanzado"
-      conceptIds={["gradiente", "derivada-pendiente", "regularizacion"]}
+      conceptIds={["gradiente", "regla-cadena", "vanishing-gradient", "epoca-batch", "regularizacion"]}
       challenges={challenges}
       intuition={
         <p>
           Retropropagación aplica la{" "}
-          <ConceptTerm id="derivada-pendiente">regla de la cadena</ConceptTerm> hacia atrás para
+          <ConceptTerm id="regla-cadena">regla de la cadena</ConceptTerm> hacia atrás para
           saber cuánto tuvo la culpa cada peso del error final. Alterna entre{" "}
           <strong>Forward</strong> y <strong>Backward</strong> para seguir cada{" "}
           <ConceptTerm id="gradiente">gradiente</ConceptTerm> y prueba cómo{" "}

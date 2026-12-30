@@ -212,6 +212,8 @@ export default function MlpLabPage() {
       conceptIds={[
         "frontera-decision",
         "gradiente",
+        "regla-cadena",
+        "epoca-batch",
         "learning-rate",
         "regularizacion",
         "overfitting-underfitting",

@@ -209,13 +209,13 @@ export default function QLearningLabPage() {
       moduleLabel="Módulo 8 · Aprendizaje por Refuerzo"
       title="Q-Learning (Gridworld)"
       difficulty="Intermedio"
-      conceptIds={["learning-rate", "parametro-hiperparametro"]}
+      conceptIds={["exploracion-explotacion", "politica-recompensa-gamma", "learning-rate", "parametro-hiperparametro"]}
       intuition={
         <p>
           En aprendizaje por refuerzo no hay etiquetas: un agente prueba acciones, recibe
           premios (+10 meta) o castigos (−10 trampa, −0.4 por paso) y actualiza una tabla{" "}
-          <strong>Q(estado, acción)</strong>. Ajusta la exploración (ε), el descuento
-          futuro (γ) o edita muros y trampas en vivo para ver adaptarse la política óptima.
+          <strong>Q(estado, acción)</strong>. Ajusta la <ConceptTerm id="exploracion-explotacion">exploración (ε)</ConceptTerm>, el{" "}
+          <ConceptTerm id="politica-recompensa-gamma">descuento futuro (γ)</ConceptTerm> o edita muros y trampas en vivo para ver adaptarse la política óptima.
         </p>
       }
       canvasSlot={

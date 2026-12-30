@@ -133,7 +133,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Básico",
     status: "disponible",
     prerequisites: ["funciones-perdida"],
-    conceptIds: ["derivada-pendiente", "gradiente", "learning-rate", "minimo-local-global"],
+    conceptIds: ["derivada-pendiente", "gradiente", "learning-rate", "epoca-batch", "minimo-local-global"],
   },
   {
     id: "bias-variance",
@@ -462,7 +462,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Básico",
     status: "disponible",
     prerequisites: ["perceptron"],
-    conceptIds: ["derivada-pendiente", "gradiente"],
+    conceptIds: ["derivada-pendiente", "gradiente", "sigmoide-softmax", "vanishing-gradient"],
   },
   {
     id: "mlp",
@@ -474,7 +474,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Intermedio",
     status: "disponible",
     prerequisites: ["funciones-activacion"],
-    conceptIds: ["frontera-decision", "overfitting-underfitting", "parametro-hiperparametro"],
+    conceptIds: ["frontera-decision", "regla-cadena", "epoca-batch", "overfitting-underfitting", "parametro-hiperparametro"],
   },
   {
     id: "backpropagation",
@@ -486,7 +486,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Avanzado",
     status: "disponible",
     prerequisites: ["mlp", "descenso-gradiente"],
-    conceptIds: ["gradiente", "derivada-pendiente", "regularizacion"],
+    conceptIds: ["gradiente", "derivada-pendiente", "regla-cadena", "vanishing-gradient", "epoca-batch", "regularizacion"],
   },
 
   // Módulo 7: Deep Learning (4 temas)
@@ -500,7 +500,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Intermedio",
     status: "disponible",
     prerequisites: ["mlp"],
-    conceptIds: ["vector-espacio", "parametro-hiperparametro"],
+    conceptIds: ["vector-espacio", "convolucion-filtro", "epoca-batch", "parametro-hiperparametro"],
   },
   {
     id: "rnn-lstm",
@@ -512,7 +512,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Avanzado",
     status: "disponible",
     prerequisites: ["backpropagation"],
-    conceptIds: ["gradiente", "vector-espacio"],
+    conceptIds: ["gradiente", "vanishing-gradient", "regla-cadena", "vector-espacio"],
   },
   {
     id: "embeddings",
@@ -536,7 +536,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Avanzado",
     status: "disponible",
     prerequisites: ["embeddings", "backpropagation"],
-    conceptIds: ["similitud-coseno", "producto-punto", "vector-espacio", "gradiente"],
+    conceptIds: ["similitud-coseno", "producto-punto", "atencion-qkv", "sigmoide-softmax", "vector-espacio", "gradiente"],
   },
 
   // Módulo 8: Refuerzo y Series Temporales (3 temas)
@@ -550,7 +550,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Básico",
     status: "disponible",
     prerequisites: ["espacio-features"],
-    conceptIds: ["parametro-hiperparametro", "distribucion-normal"],
+    conceptIds: ["exploracion-explotacion", "parametro-hiperparametro", "distribucion-normal"],
   },
   {
     id: "q-learning",
@@ -562,7 +562,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Intermedio",
     status: "disponible",
     prerequisites: ["bandits"],
-    conceptIds: ["learning-rate", "parametro-hiperparametro"],
+    conceptIds: ["exploracion-explotacion", "politica-recompensa-gamma", "learning-rate", "parametro-hiperparametro"],
   },
   {
     id: "series-temporales",
@@ -574,7 +574,7 @@ export const TOPICS: TopicDefinition[] = [
     difficulty: "Intermedio",
     status: "disponible",
     prerequisites: ["regresion-lineal"],
-    conceptIds: ["varianza-desviacion", "funcion-perdida", "train-val-test"],
+    conceptIds: ["estacionariedad-autocorrelacion", "rmse-r2", "varianza-desviacion", "funcion-perdida", "train-val-test"],
   },
 ];
 

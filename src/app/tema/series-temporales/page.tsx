@@ -174,7 +174,7 @@ export default function SeriesTemporalesLabPage() {
       moduleLabel="Refuerzo y Series"
       title="Series Temporales y ARIMA"
       difficulty="Intermedio"
-      conceptIds={["varianza-desviacion", "funcion-perdida", "train-val-test"]}
+      conceptIds={["estacionariedad-autocorrelacion", "rmse-r2", "varianza-desviacion", "funcion-perdida", "train-val-test"]}
       challenges={challenges}
       intuition={
         <p>

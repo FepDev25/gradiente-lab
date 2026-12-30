@@ -119,12 +119,12 @@ export default function BanditsLabPage() {
       moduleLabel="Refuerzo y Series"
       title="Multi-Armed Bandits"
       difficulty="Básico"
-      conceptIds={["parametro-hiperparametro", "distribucion-normal"]}
+      conceptIds={["exploracion-explotacion", "parametro-hiperparametro", "distribucion-normal"]}
       challenges={challenges}
       intuition={
         <p>
           Tienes 4 botones con recompensas desconocidas. ¿Pruebas uno nuevo para aprender
-          (<strong>explorar</strong>) o repites el que mejor te fue (<strong>explotar</strong>)?
+          (<ConceptTerm id="exploracion-explotacion">explorar</ConceptTerm>) o repites el que mejor te fue (<strong>explotar</strong>)?
           Ajusta el <ConceptTerm id="parametro-hiperparametro">hiperparámetro</ConceptTerm> ε o
           compara el enfoque probabilístico de <strong>UCB1</strong> y{" "}
           <strong>Thompson Sampling</strong>.

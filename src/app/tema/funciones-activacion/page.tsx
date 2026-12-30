@@ -124,7 +124,7 @@ export default function FuncionesActivacionLabPage() {
       moduleLabel="Redes Neuronales"
       title="Funciones de Activación"
       difficulty="Básico"
-      conceptIds={["derivada-pendiente", "gradiente"]}
+      conceptIds={["derivada-pendiente", "gradiente", "sigmoide-softmax", "vanishing-gradient"]}
       challenges={challenges}
       intuition={
         <p>
