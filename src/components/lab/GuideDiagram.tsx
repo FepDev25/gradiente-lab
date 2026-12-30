@@ -1786,6 +1786,205 @@ function SvrDiagram() {
   );
 }
 
+function NaiveBayesDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Flujo de actualización bayesiana multiplicando priors por verosimilitudes hasta obtener la probabilidad posterior"
+    >
+      {/* Cabeceras de columna */}
+      <text x="95" y="24" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#6B7280" style={{ fontFamily: "var(--font-sans)" }}>
+        1. Prior P(y)
+      </text>
+      <text x="275" y="24" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#6B7280" style={{ fontFamily: "var(--font-sans)" }}>
+        2. Verosimilitudes ×
+      </text>
+      <text x="505" y="24" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#6B7280" style={{ fontFamily: "var(--font-sans)" }}>
+        3. Posterior P(y|x)
+      </text>
+
+      {/* Fila Spam */}
+      <g transform="translate(0, 42)">
+        <rect x="28" y="0" width="134" height="62" rx="12" fill="#FEE2E2" stroke="#DC2626" strokeOpacity="0.5" />
+        <text x="95" y="26" textAnchor="middle" fontSize="12" fontWeight="700" fill="#991B1B" style={{ fontFamily: "var(--font-sans)" }}>Spam</text>
+        <text x="95" y="46" textAnchor="middle" fontSize="12" fontWeight="600" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>0,40</text>
+
+        <line x1="162" y1="31" x2="188" y2="31" stroke="#DC2626" strokeWidth="2" />
+        <polygon points="188,26 196,31 188,36" fill="#DC2626" />
+
+        <rect x="198" y="0" width="154" height="62" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+        <text x="275" y="24" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>«oferta» 0,8 × «premio» 0,5</text>
+        <text x="275" y="46" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>= 0,160</text>
+
+        <line x1="352" y1="31" x2="386" y2="31" stroke="#DC2626" strokeWidth="2" />
+        <polygon points="386,26 394,31 386,36" fill="#DC2626" />
+
+        <rect x="396" y="8" width="218" height="46" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        <rect x="402" y="14" width="202" height="34" rx="7" fill="#059669" />
+        <text x="503" y="36" textAnchor="middle" fontSize="13" fontWeight="700" fill="#FFFFFF" style={{ fontFamily: "var(--font-mono)" }}>98,2% Spam</text>
+      </g>
+
+      {/* Fila Legítimo */}
+      <g transform="translate(0, 126)">
+        <rect x="28" y="0" width="134" height="62" rx="12" fill="#DBEAFE" stroke="#2563EB" strokeOpacity="0.5" />
+        <text x="95" y="26" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1E40AF" style={{ fontFamily: "var(--font-sans)" }}>Legítimo</text>
+        <text x="95" y="46" textAnchor="middle" fontSize="12" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>0,60</text>
+
+        <line x1="162" y1="31" x2="188" y2="31" stroke="#2563EB" strokeWidth="2" />
+        <polygon points="188,26 196,31 188,36" fill="#2563EB" />
+
+        <rect x="198" y="0" width="154" height="62" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+        <text x="275" y="24" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>«oferta» 0,1 × «premio» 0,05</text>
+        <text x="275" y="46" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>= 0,003</text>
+
+        <line x1="352" y1="31" x2="386" y2="31" stroke="#2563EB" strokeWidth="2" />
+        <polygon points="386,26 394,31 386,36" fill="#2563EB" />
+
+        <rect x="396" y="8" width="218" height="46" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        <rect x="402" y="14" width="8" height="34" rx="4" fill="#2563EB" />
+        <text x="422" y="36" fontSize="12" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>1,8% Legítimo</text>
+      </g>
+
+      <text x="320" y="214" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Normalización: suma = 0,160 + 0,003 = 0,163 → las evidencias se multiplican por independencia
+      </text>
+    </svg>
+  );
+}
+
+function SvmDiagram() {
+  // x1 in [-0.5, 4.5] -> [80, 560], x2 in [0, 4] -> [188, 28]
+  const sx = (x: number) => 80 + ((x + 0.5) / 5) * 480;
+  const sy = (y: number) => 188 - (y / 4) * 160;
+
+  return (
+    <svg
+      viewBox="0 0 640 232"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Hiperplano de margen máximo SVM con los vectores de soporte A1 y B1 sosteniendo la calle"
+    >
+      <rect x="65" y="20" width="510" height="174" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      {/* Zonas */}
+      <rect x="65" y="20" width={sx(1) - 65} height="174" rx="10" fill="#FEF3C7" fillOpacity="0.3" />
+      <rect x={sx(3)} y="20" width={575 - sx(3)} height="174" rx="10" fill="#DBEAFE" fillOpacity="0.3" />
+
+      {/* Calle de margen [1, 3] */}
+      <rect x={sx(1)} y="20" width={sx(3) - sx(1)} height="174" fill="#059669" fillOpacity="0.08" />
+      <line x1={sx(1)} y1="20" x2={sx(1)} y2="194" stroke="#D97706" strokeWidth="1.6" strokeDasharray="5 4" />
+      <line x1={sx(3)} y1="20" x2={sx(3)} y2="194" stroke="#2563EB" strokeWidth="1.6" strokeDasharray="5 4" />
+
+      {/* Hiperplano x1 = 2 */}
+      <line x1={sx(2)} y1="20" x2={sx(2)} y2="194" stroke="#111827" strokeWidth="2.8" />
+      <text x={sx(2)} y="38" textAnchor="middle" fontSize="10" fontWeight="700" fill="#111827" style={{ fontFamily: "var(--font-mono)" }}>
+        x₁ = 2 (frontera)
+      </text>
+
+      {/* Flecha ancho de margen */}
+      <line x1={sx(1) + 4} y1={sy(3.2)} x2={sx(3) - 4} y2={sy(3.2)} stroke="#059669" strokeWidth="2" />
+      <polygon points={`${sx(1)+4},${sy(3.2)-4} ${sx(1)},${sy(3.2)} ${sx(1)+4},${sy(3.2)+4}`} fill="#059669" />
+      <polygon points={`${sx(3)-4},${sy(3.2)-4} ${sx(3)},${sy(3.2)} ${sx(3)-4},${sy(3.2)+4}`} fill="#059669" />
+      <rect x={sx(2) - 48} y={sy(3.2) - 22} width="96" height="18" rx="9" fill="#D1FAE5" />
+      <text x={sx(2)} y={sy(3.2) - 9} textAnchor="middle" fontSize="10" fontWeight="700" fill="#065F46" style={{ fontFamily: "var(--font-mono)" }}>
+        Margen = 2,0
+      </text>
+
+      {/* Vectores de soporte B1 y A1 */}
+      <circle cx={sx(1)} cy={sy(1)} r="12" fill="none" stroke="#D97706" strokeWidth="2.2" />
+      <circle cx={sx(1)} cy={sy(1)} r="6.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(1) - 16} y={sy(1) + 4} textAnchor="end" fontSize="10.5" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>
+        B₁ (SV)
+      </text>
+
+      <circle cx={sx(3)} cy={sy(1)} r="12" fill="none" stroke="#2563EB" strokeWidth="2.2" />
+      <circle cx={sx(3)} cy={sy(1)} r="6.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(3) + 16} y={sy(1) + 4} fontSize="10.5" fontWeight="700" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>
+        A₁ (SV)
+      </text>
+
+      {/* Puntos interiores (atenuados) */}
+      <circle cx={sx(0)} cy={sy(2)} r="6" fill="#D97706" fillOpacity="0.45" stroke="#D97706" strokeWidth="1.5" />
+      <text x={sx(0)} y={sy(2) + 18} textAnchor="middle" fontSize="10" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>
+        B₂ (interior)
+      </text>
+
+      <circle cx={sx(4)} cy={sy(3)} r="6" fill="#2563EB" fillOpacity="0.45" stroke="#2563EB" strokeWidth="1.5" />
+      <text x={sx(4)} y={sy(3) + 18} textAnchor="middle" fontSize="10" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>
+        A₂ (interior)
+      </text>
+
+      <text x="320" y="216" textAnchor="middle" fontSize="11" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Mover A₂ o B₂ lejos no altera la frontera: solo A₁ y B₁ sostienen el margen
+      </text>
+    </svg>
+  );
+}
+
+function LdaQdaDiagram() {
+  // x in [-5.5, 9.5] -> [55, 585], density in [0, 0.44] -> [188, 28]
+  const sx = (x: number) => 55 + ((x + 5.5) / 15) * 530;
+  const sy = (p: number) => 188 - (p / 0.44) * 160;
+  const pA = (x: number) => Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI);
+  const pB = (x: number) => Math.exp(-0.5 * ((x - 4) / 2) ** 2) / (2 * Math.sqrt(2 * Math.PI));
+
+  const curveA: string[] = [];
+  const curveB: string[] = [];
+  for (let i = 0; i <= 90; i++) {
+    const x = -5.5 + (i / 90) * 15;
+    curveA.push(`${sx(x).toFixed(1)},${sy(pA(x)).toFixed(1)}`);
+    curveB.push(`${sx(x).toFixed(1)},${sy(pB(x)).toFixed(1)}`);
+  }
+
+  return (
+    <svg
+      viewBox="0 0 640 232"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Comparación de fronteras LDA y QDA entre dos distribuciones gaussianas con distinta varianza"
+    >
+      <rect x="45" y="20" width="550" height="174" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      {/* Curvas */}
+      <polyline points={curveA.join(" ")} fill="none" stroke="#2563EB" strokeWidth="2.8" />
+      <polyline points={curveB.join(" ")} fill="none" stroke="#D97706" strokeWidth="2.8" />
+
+      {/* Frontera LDA en x = 2 */}
+      <line x1={sx(2)} y1="26" x2={sx(2)} y2="190" stroke="#6B7280" strokeWidth="2" strokeDasharray="5 4" />
+      <text x={sx(2) + 6} y="42" fontSize="10" fontWeight="600" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        LDA: x=2,0
+      </text>
+
+      {/* Fronteras QDA en x = 1.66 y x = -4.33 */}
+      <line x1={sx(1.66)} y1="62" x2={sx(1.66)} y2="190" stroke="#059669" strokeWidth="2.2" />
+      <circle cx={sx(1.66)} cy={sy(pA(1.66))} r="5.5" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(1.66) - 6} y="76" textAnchor="end" fontSize="10" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>
+        QDA: 1,66
+      </text>
+
+      <line x1={sx(-4.33)} y1="112" x2={sx(-4.33)} y2="190" stroke="#059669" strokeWidth="2" strokeDasharray="3 3" />
+      <circle cx={sx(-4.33)} cy={sy(pA(-4.33))} r="5" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(-4.33) + 6} y="122" fontSize="9.5" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>
+        QDA: −4,33
+      </text>
+
+      {/* Etiquetas de clase */}
+      <text x={sx(0)} y={sy(pA(0)) - 6} textAnchor="middle" fontSize="11" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+        A: N(0, 1²)
+      </text>
+      <text x={sx(4)} y={sy(pB(4)) - 8} textAnchor="middle" fontSize="11" fontWeight="700" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>
+        B: N(4, 2²)
+      </text>
+
+      <text x="320" y="216" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        QDA envuelve la clase estrecha A entre −4,33 y 1,66 · LDA fija el corte simétrico en 2,0
+      </text>
+    </svg>
+  );
+}
+
 const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "espacio-features": EspacioFeaturesDiagram,
   "funciones-perdida": FuncionesPerdidaDiagram,
@@ -1799,7 +1998,10 @@ const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   svr: SvrDiagram,
   "regresion-logistica": RegresionLogisticaDiagram,
   knn: KnnDiagram,
+  "naive-bayes": NaiveBayesDiagram,
+  svm: SvmDiagram,
   "arboles-decision": ArbolesDecisionDiagram,
+  "lda-qda": LdaQdaDiagram,
   kmeans: KMeansDiagram,
   mlp: MlpDiagram,
 };

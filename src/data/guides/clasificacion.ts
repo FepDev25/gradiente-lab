@@ -339,4 +339,316 @@ export const CLASIFICACION_GUIDES: GuideDefinition[] = [
       "parametro-hiperparametro",
     ],
   },
+  {
+    slug: "naive-bayes",
+    readingMinutes: 6,
+    subtitle:
+      "Clasificación probabilística basada en el Teorema de Bayes y en el supuesto simplificador de independencia condicional entre variables.",
+    problemStory: [
+      "Imagina recibir un correo que contiene las palabras «oferta» y «premio». ¿Cuál es la probabilidad de que sea spam? El Teorema de Bayes permite responder eso invirtiendo la pregunta: primero miras qué tan común es el spam en general (prior) y qué tan frecuentes son esas palabras dentro del spam (verosimilitud).",
+      "Calcular la probabilidad exacta de todas las combinaciones de palabras juntas sería imposible cuando hay miles de columnas. Naive Bayes resuelve el problema haciendo una suposición «ingenua» (naive): asume que, una vez fijada la clase, cada característica es independiente de las demás.",
+      "Aunque en la vida real las palabras sí suelen ir correlacionadas, ese supuesto permite simplemente multiplicar las probabilidades individuales, haciendo el algoritmo ultrarrápido, ligero en memoria y sorprendentemente eficaz en filtrado de texto y alta dimensión.",
+    ],
+    stepByStep: {
+      intro:
+        "Clasifiquemos un correo que contiene simultáneamente las palabras «oferta» y «premio» a partir de las probabilidades estimadas en entrenamiento.",
+      datasetSummary:
+        "Priors: P(Spam)=0,4 · P(Leg)=0,6 · Verosimilitudes: Spam (0,8; 0,5) · Leg (0,1; 0,05)",
+      steps: [
+        {
+          title: "Calcula la puntuación proporcional para la clase Spam",
+          latex:
+            "\\textcolor{#DC2626}{s(\\text{Spam})} = 0{,}4 \\times 0{,}8 \\times 0{,}5 = \\textcolor{#DC2626}{0{,}160}",
+          detail:
+            "Multiplicamos la probabilidad previa de Spam (0,4) por la frecuencia de «oferta» en spam (0,8) y por la de «premio» en spam (0,5).",
+        },
+        {
+          title: "Calcula la puntuación proporcional para la clase Legítimo",
+          latex:
+            "\\textcolor{#2563EB}{s(\\text{Leg})} = 0{,}6 \\times 0{,}1 \\times 0{,}05 = \\textcolor{#2563EB}{0{,}003}",
+          detail:
+            "Aunque los correos legítimos son más frecuentes al inicio (0,6), ver ambas palabras juntas en un correo legítimo es muy raro.",
+        },
+        {
+          title: "Normaliza para obtener la probabilidad posterior",
+          latex:
+            "\\textcolor{#059669}{P(\\text{Spam}\\mid x)} = \\frac{0{,}160}{0{,}160 + 0{,}003} \\approx \\textcolor{#059669}{98{,}2\\%} \\qquad P(\\text{Leg}\\mid x) = \\frac{0{,}003}{0{,}163} \\approx 1{,}8\\%",
+          detail:
+            "Dividir por la suma total garantiza que ambas probabilidades sumen 100%. El correo se clasifica con claridad como Spam.",
+        },
+      ],
+      conclusion:
+        "Naive Bayes solo necesita estimar la frecuencia (o media y varianza en su versión Gaussiana) de cada variable por clase. En la práctica se trabaja en logaritmos para evitar errores numéricos al multiplicar decenas de probabilidades pequeñas.",
+    },
+    formulaBreakdown: {
+      mainLatex:
+        "\\textcolor{#059669}{P(y\\mid x)} \\propto \\textcolor{#D97706}{P(y)} \\prod_{j=1}^{d} \\textcolor{#2563EB}{P(x_j\\mid y)}",
+      parts: [
+        {
+          symbolLatex: "P(y\\mid x)",
+          colorHex: "#059669",
+          name: "Probabilidad posterior",
+          meaning:
+            "La probabilidad de que el ejemplo pertenezca a la clase y después de observar todas sus características x.",
+        },
+        {
+          symbolLatex: "P(y)",
+          colorHex: "#D97706",
+          name: "Probabilidad previa (prior)",
+          meaning:
+            "Qué tan frecuente es la clase y en los datos de entrenamiento antes de mirar el ejemplo.",
+        },
+        {
+          symbolLatex: "P(x_j\\mid y)",
+          colorHex: "#2563EB",
+          name: "Verosimilitud individual",
+          meaning:
+            "Probabilidad de observar el valor x_j dentro de la clase y. En Naive Bayes Gaussiano se modela con una campana normal independiente por eje.",
+        },
+      ],
+      note: "Si una palabra nueva nunca apareció en Spam, su probabilidad sería 0 y anularía todo el producto. El suavizado de Laplace suma un pequeño α (p. ej. 1) a cada conteo para evitarlo.",
+    },
+    diagramId: "naive-bayes",
+    diagramCaption:
+      "Actualización bayesiana paso a paso: el prior favorece inicialmente a Legítimo (0,6 vs 0,4), pero multiplicar las verosimilitudes de ambas palabras inclina la posterior al 98,2% para Spam.",
+    pitfalls: [
+      {
+        mistake:
+          "Olvidar el suavizado de Laplace en variables discretas o texto.",
+        reality:
+          "Basta que una sola palabra tenga probabilidad 0 para que todo el producto se vuelva 0, ignorando el resto de la evidencia.",
+      },
+      {
+        mistake:
+          "Confiar ciegamente en las probabilidades calibradas cuando hay columnas redundantes.",
+        reality:
+          "Si duplicas una variable muy informativa, el modelo «cuenta» la misma evidencia dos veces y produce probabilidades exageradamente cercanas a 0% o 100%, aunque el ranking de clases suele seguir siendo bueno.",
+      },
+      {
+        mistake:
+          "Esperar que Naive Bayes resuelva patrones de interacción pura como XOR.",
+        reality:
+          "Al modelar cada eje de forma independiente, no puede capturar que la clase dependa exclusivamente de la combinación simultánea de x₁ y x₂.",
+      },
+    ],
+    whenNotToUse: [
+      "Problemas donde las clases dependen de interacciones fuertes entre variables (como XOR o imágenes complejas).",
+      "Si necesitas probabilidades perfectamente calibradas en datos tabulares con columnas muy correlacionadas (considera regresión logística o calibración posterior).",
+    ],
+    tryInLab:
+      "Regresa al laboratorio y prueba los tres retos en orden: «Elipses limpias en Lineal», «Por qué falla en XOR» y «Frontera curva en Círculos» para observar cómo las gaussianas alineadas con los ejes definen la frontera.",
+    relatedConceptIds: [
+      "probabilidad-bayes",
+      "distribucion-normal",
+      "frontera-decision",
+      "covarianza-correlacion",
+    ],
+  },
+  {
+    slug: "svm",
+    readingMinutes: 6,
+    subtitle:
+      "Cómo elegir la frontera con el margen de seguridad más ancho posible apoyándose solo en los puntos críticos y doblar el espacio con kernels.",
+    problemStory: [
+      "Cuando dos clases son separables por una línea recta, existen infinitas rectas que logran 100% de acierto en entrenamiento. Pero una recta que roza demasiado cerca a un punto corre el riesgo de equivocarse ante la menor perturbación en datos nuevos.",
+      "Las Máquinas de Vectores de Soporte (SVM) eligen la única recta que maximiza la «calle» o margen de seguridad entre las dos clases. Curiosamente, solo los puntos más cercanos a la calle sostienen la frontera: esos puntos se llaman vectores de soporte; mover o borrar todos los demás no cambia nada.",
+      "Cuando los datos no se pueden separar con una recta (por ejemplo, círculos concéntricos), SVM aplica el truco del kernel (como RBF): calcula similitudes entre puntos como si hubiera proyectado los datos a un espacio de dimensión superior donde sí son separables por un plano.",
+    ],
+    stepByStep: {
+      intro:
+        "Verifiquemos el margen y los vectores de soporte de un hiperplano vertical w = (1, 0), b = −2 (ecuación x₁ = 2) frente a 4 puntos con etiquetas y ∈ {+1, −1}.",
+      datasetSummary:
+        "Azul (+1): A₁=(3,1), A₂=(4,3) · Ámbar (−1): B₁=(1,1), B₂=(0,2) · Frontera: x₁ = 2",
+      steps: [
+        {
+          title: "Evalúa el margen funcional yᵢ(w·xᵢ + b) en cada punto",
+          latex:
+            "\\textcolor{#2563EB}{A_1:\\; (+1)(3-2)=+1}, \\quad A_2:\\; +2 \\qquad \\textcolor{#D97706}{B_1:\\; (-1)(1-2)=+1}, \\quad B_2:\\; +2",
+          detail:
+            "Todos los puntos tienen margen ≥ 1 (están fuera o en el borde de la calle). A₁ y B₁ obtienen exactamente +1: son los vectores de soporte.",
+        },
+        {
+          title: "Calcula el ancho total de la calle (margen geométrico)",
+          latex:
+            "\\textcolor{#059669}{\\text{Margen}} = \\frac{2}{\\|w\\|} = \\frac{2}{\\sqrt{1^2+0^2}} = \\textcolor{#059669}{2{,}0}",
+          detail:
+            "La distancia desde la línea central x₁ = 2 hasta cada borde de la calle es 1/‖w‖ = 1,0, dando un ancho total de 2,0 unidades.",
+        },
+        {
+          title: "Comprueba la robustez frente a puntos interiores",
+          latex:
+            "A_2 = (4,3) \\to (20,3) \\;\\Rightarrow\\; \\text{la frontera } x_1 = 2 \\text{ no cambia}",
+          detail:
+            "Mientras A₂ y B₂ permanezcan detrás de sus respectivos bordes, no ejercen ninguna influencia en la solución óptima. Con margen blando (parámetro C), algunos puntos pueden violar la calle pagando una holgura ξᵢ.",
+        },
+      ],
+      conclusion:
+        "Maximizar el margen reduce la varianza y produce fronteras robustas. El hiperparámetro C regula el pulso entre mantener una calle ancha (C bajo) o clasificar sin errores cada punto de entrenamiento (C alto).",
+    },
+    formulaBreakdown: {
+      mainLatex:
+        "\\min\\; \\frac{1}{2}\\textcolor{#2563EB}{\\|w\\|^2} + \\textcolor{#111827}{C}\\sum_{i=1}^{n} \\textcolor{#DC2626}{\\xi_i} \\quad \\text{s.a. } y_i(w\\cdot x_i + b) \\ge 1 - \\textcolor{#DC2626}{\\xi_i}",
+      parts: [
+        {
+          symbolLatex: "\\|w\\|^2",
+          colorHex: "#2563EB",
+          name: "Inverso del ancho de margen",
+          meaning:
+            "Minimizar ‖w‖² equivale exactamente a maximizar el ancho 2/‖w‖ de la calle que separa ambas clases.",
+        },
+        {
+          symbolLatex: "C",
+          colorHex: "#111827",
+          name: "Costo por violar el margen",
+          meaning:
+            "C alto prohíbe errores (margen estricto, riesgo de sobreajuste); C bajo tolera excepciones para conseguir un margen más amplio y estable.",
+        },
+        {
+          symbolLatex: "\\xi_i",
+          colorHex: "#DC2626",
+          name: "Variable de holgura",
+          meaning:
+            "Vale 0 para puntos bien separados fuera del margen, y mide cuánto se adentra o se equivoca un punto que viola la calle.",
+        },
+      ],
+      note: "Con el kernel RBF, K(x, x′) = exp(−γ‖x − x′‖²), el hiperparámetro γ controla cuánto se localiza la influencia de cada vector de soporte: γ alto curva mucho la frontera.",
+    },
+    diagramId: "svm",
+    diagramCaption:
+      "Hiperplano x₁ = 2 maximizando el margen (ancho 2,0). Solo A₁ y B₁ tocan los bordes de la calle y actúan como vectores de soporte; A₂ y B₂ quedan atrás sin afectar la solución.",
+    pitfalls: [
+      {
+        mistake:
+          "Entrenar SVM (lineal o RBF) sobre variables con escalas muy distintas.",
+        reality:
+          "El ancho del margen y las distancias del kernel dependen directamente de la escala de cada eje; sin estandarizar, la variable más grande domina la frontera.",
+      },
+      {
+        mistake:
+          "Usar simultáneamente C muy alto y γ muy alto en kernel RBF.",
+        reality:
+          "El modelo crea burbujas diminutas alrededor de cada punto de entrenamiento, logrando 100% en train pero colapsando en validación.",
+      },
+    ],
+    whenNotToUse: [
+      "Datasets muy grandes (cientos de miles de filas) con kernel no lineal, donde el entrenamiento se vuelve muy lento.",
+      "Cuando necesitas probabilidades nativas sin un paso extra de calibración (SVM devuelve distancias al margen, no probabilidades).",
+    ],
+    tryInLab:
+      "Cierra esta guía y ejecuta los tres retos del laboratorio: «Lineal falla en Círculos», «Activa RBF y dobla el espacio» y «Margen ancho (C bajo) vs. estricto», fijándote en qué puntos se marcan como vectores de soporte.",
+    relatedConceptIds: [
+      "frontera-decision",
+      "kernel-trick",
+      "normalizacion",
+      "regularizacion",
+      "parametro-hiperparametro",
+    ],
+  },
+  {
+    slug: "lda-qda",
+    readingMinutes: 6,
+    subtitle:
+      "Clasificadores gaussianos hermanos: LDA comparte una sola covarianza para trazar rectas; QDA da forma propia a cada clase para trazar curvas.",
+    problemStory: [
+      "En lugar de buscar directamente una línea separadora como hace la regresión logística, el Análisis Discriminante describe cómo se distribuye cada clase en el espacio ajustándole una campana gaussiana (con su centro μ y su matriz de covarianza Σ) y luego aplica el Teorema de Bayes.",
+      "La diferencia entre sus dos versiones es una sola suposición geométrica. LDA (Linear Discriminant Analysis) asume que todas las clases tienen la misma forma y orientación (Σ común), lo que cancela los términos cuadráticos y deja siempre una frontera recta.",
+      "QDA (Quadratic Discriminant Analysis) permite que cada clase tenga su propia matriz de covarianza Σ_k (una puede ser compacta y circular; la otra, ancha o inclinada). Eso permite fronteras curvas —elipses, parábolas, hipérbolas— capaces incluso de rodear a otra clase.",
+    ],
+    stepByStep: {
+      intro:
+        "Comparemos LDA y QDA en 1D con priors iguales (50%/50%) sobre una clase A estrecha (μ_A = 0, σ_A² = 1) y una clase B el doble de ancha (μ_B = 4, σ_B² = 4).",
+      datasetSummary:
+        "Clase A: N(0, 1²) · Clase B: N(4, 2²) · Priors: π_A = π_B = 0,5",
+      steps: [
+        {
+          title: "Calcula la frontera de LDA (varianza compartida)",
+          latex:
+            "\\textcolor{#6B7280}{x^*_{\\text{LDA}}} = \\frac{\\mu_A + \\mu_B}{2} = \\frac{0 + 4}{2} = \\textcolor{#111827}{2{,}0}",
+          detail:
+            "Al forzar la misma varianza en ambas clases, la frontera cae simétricamente a mitad de camino entre las dos medias.",
+        },
+        {
+          title: "Evalúa ambas densidades reales en x = 2,0 con QDA",
+          latex:
+            "\\textcolor{#2563EB}{p(2\\mid A)} \\approx 0{,}054 \\qquad \\text{vs} \\qquad \\textcolor{#D97706}{p(2\\mid B)} \\approx 0{,}121",
+          detail:
+            "En x = 2,0, la clase A ya está a 2 desviaciones estándar de su centro mientras B está solo a 1 desviación. Con varianzas propias, x = 2,0 es más del doble de probable en B que en A.",
+        },
+        {
+          title: "Encuentra las fronteras cuadráticas exactas de QDA",
+          latex:
+            "p(x\\mid A)=p(x\\mid B) \\;\\Rightarrow\\; \\textcolor{#059669}{x_1 \\approx 1{,}66}, \\qquad \\textcolor{#059669}{x_2 \\approx -4{,}33}",
+          detail:
+            "Como las colas de B decaen más despacio que las de A, B vuelve a ganar incluso muy a la izquierda de A. La clase compacta A queda envuelta dentro de la clase ancha B.",
+        },
+      ],
+      conclusion:
+        "LDA tiene menos parámetros y es más estable con pocos datos; QDA es más flexible y envuelve clases con distinta dispersión. Un parámetro de regularización permite interpolar suavemente entre ambos extremos.",
+    },
+    formulaBreakdown: {
+      mainLatex:
+        "\\textcolor{#059669}{\\delta_k(x)} = -\\frac{1}{2}\\ln|\\textcolor{#D97706}{\\Sigma_k}| - \\frac{1}{2}(x-\\textcolor{#2563EB}{\\mu_k})^T \\textcolor{#D97706}{\\Sigma_k}^{-1} (x-\\textcolor{#2563EB}{\\mu_k}) + \\ln\\textcolor{#111827}{\\pi_k}",
+      parts: [
+        {
+          symbolLatex: "\\delta_k(x)",
+          colorHex: "#059669",
+          name: "Función discriminante",
+          meaning:
+            "Puntuación logarítmica para la clase k; el modelo predice la clase con el δ_k(x) más alto.",
+        },
+        {
+          symbolLatex: "\\mu_k",
+          colorHex: "#2563EB",
+          name: "Media de la clase k",
+          meaning:
+            "El centro geométrico de la nube gaussiana de la clase k.",
+        },
+        {
+          symbolLatex: "\\Sigma_k",
+          colorHex: "#D97706",
+          name: "Matriz de covarianza",
+          meaning:
+            "Describe el ancho y la inclinación de cada clase. Si todas comparten Σ, el término cuadrático se cancela y se obtiene LDA.",
+        },
+        {
+          symbolLatex: "\\pi_k",
+          colorHex: "#111827",
+          name: "Probabilidad previa (prior)",
+          meaning:
+            "Proporción de ejemplos de la clase k en entrenamiento; desplaza la frontera hacia la clase minoritaria.",
+        },
+      ],
+      note: "Al regularizar la covarianza (Σ_reg = (1 − λ)Σ_k + λΣ_común), λ = 0 da QDA puro y λ = 1 recupera LDA.",
+    },
+    diagramId: "lda-qda",
+    diagramCaption:
+      "Con dos gaussianas de distinto ancho, LDA traza una frontera fija en x = 2,0, mientras QDA desplaza la frontera a x ≈ 1,66 (y envuelve la cola izquierda en x ≈ −4,33).",
+    pitfalls: [
+      {
+        mistake:
+          "Usar QDA sin regularización cuando tienes pocas muestras y muchas columnas.",
+        reality:
+          "Estimar una matriz de covarianza completa por cada clase consume muchos parámetros y puede volverse inestable o singular; la regularización o LDA controlan esa varianza.",
+      },
+      {
+        mistake:
+          "Aplicar LDA/QDA a clases formadas por varios grupos separados (multimodales).",
+        reality:
+          "Cada clase se resume en una sola campana gaussiana; si una clase tiene dos islas separadas, su centro caerá justo en el hueco entre ambas.",
+      },
+    ],
+    whenNotToUse: [
+      "Clases con formas arbitrarias no gaussianas o múltiples modas (usa SVM con RBF, KNN, GMM por clase o Random Forest).",
+      "Datasets con variables categóricas puras o distribuciones con colas muy pesadas y outliers extremos que distorsionan la media y covarianza.",
+    ],
+    tryInLab:
+      "Vuelve al laboratorio y prueba los tres retos: «Frontera recta con LDA», «QDA envuelve anillos concéntricos» y «Exceso de regularización» deslizando el control de regularización para ver cómo se transforma la frontera.",
+    relatedConceptIds: [
+      "distribucion-normal",
+      "covarianza-correlacion",
+      "probabilidad-bayes",
+      "frontera-decision",
+      "regularizacion",
+    ],
+  },
 ];

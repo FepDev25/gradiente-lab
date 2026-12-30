@@ -18,7 +18,10 @@ export type GuideDiagramId =
   | "svr"
   | "regresion-logistica"
   | "knn"
+  | "naive-bayes"
+  | "svm"
   | "arboles-decision"
+  | "lda-qda"
   | "kmeans"
   | "mlp";
 
