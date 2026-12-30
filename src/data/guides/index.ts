@@ -2,6 +2,7 @@ import type { GuideDefinition } from "./types";
 import { FUNDAMENTOS_GUIDES } from "./fundamentos";
 import { REGRESION_GUIDES } from "./regresion";
 import { CLASIFICACION_GUIDES } from "./clasificacion";
+import { CORE_EXTRA_GUIDES } from "./core-extra";
 
 export type {
   FormulaPart,
@@ -15,6 +16,7 @@ const ALL_GUIDES: GuideDefinition[] = [
   ...FUNDAMENTOS_GUIDES,
   ...REGRESION_GUIDES,
   ...CLASIFICACION_GUIDES,
+  ...CORE_EXTRA_GUIDES,
 ];
 
 const GUIDES_BY_SLUG = new Map<string, GuideDefinition>(

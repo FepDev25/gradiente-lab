@@ -1307,6 +1307,196 @@ function ArbolesDecisionDiagram() {
   );
 }
 
+function KMeansDiagram() {
+  // Mapeo por panel: x in [-0.5, 6] -> offset + (x + 0.5)/6.5 * 220, y in [0, 4] -> 182 - y/4 * 136
+  const py = (y: number) => 182 - (y / 4) * 136;
+  const pxL = (x: number) => 28 + ((x + 0.5) / 6.5) * 220;
+  const pxR = (x: number) => 392 + ((x + 0.5) / 6.5) * 220;
+
+  return (
+    <svg
+      viewBox="0 0 640 226"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Iteración de K-Means mostrando la asignación inicial, desplazamiento de centroides y reducción de inercia"
+    >
+      {/* Panel izquierdo: Iteración 0 */}
+      <g>
+        <text x="138" y="22" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Paso 1 · Asignación inicial
+        </text>
+        <rect x="28" y="38" width="220" height="150" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        {/* Frontera Voronoi x = 2 */}
+        <rect x="28" y="38" width={pxL(2) - 28} height="150" rx="10" fill="#DBEAFE" fillOpacity="0.45" />
+        <rect x={pxL(2)} y="38" width={248 - pxL(2)} height="150" rx="10" fill="#FEF3C7" fillOpacity="0.45" />
+        <line x1={pxL(2)} y1="38" x2={pxL(2)} y2="188" stroke="#6B7280" strokeWidth="1.5" strokeDasharray="4 3" />
+
+        {/* Líneas a centroides */}
+        <line x1={pxL(1)} y1={py(1)} x2={pxL(0)} y2={py(2)} stroke="#2563EB" strokeOpacity="0.55" strokeWidth="1.5" />
+        <line x1={pxL(1)} y1={py(3)} x2={pxL(0)} y2={py(2)} stroke="#2563EB" strokeOpacity="0.55" strokeWidth="1.5" />
+        <line x1={pxL(5)} y1={py(1)} x2={pxL(4)} y2={py(2)} stroke="#D97706" strokeOpacity="0.55" strokeWidth="1.5" />
+        <line x1={pxL(5)} y1={py(3)} x2={pxL(4)} y2={py(2)} stroke="#D97706" strokeOpacity="0.55" strokeWidth="1.5" />
+
+        {/* Puntos */}
+        <circle cx={pxL(1)} cy={py(1)} r="5.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx={pxL(1)} cy={py(3)} r="5.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx={pxL(5)} cy={py(1)} r="5.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx={pxL(5)} cy={py(3)} r="5.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+
+        {/* Centroides iniciales (rombos) */}
+        <polygon points={`${pxL(0)},${py(2)-8} ${pxL(0)+8},${py(2)} ${pxL(0)},${py(2)+8} ${pxL(0)-8},${py(2)}`} fill="#2563EB" stroke="#FFFFFF" strokeWidth="2" />
+        <polygon points={`${pxL(4)},${py(2)-8} ${pxL(4)+8},${py(2)} ${pxL(4)},${py(2)+8} ${pxL(4)-8},${py(2)}`} fill="#D97706" stroke="#FFFFFF" strokeWidth="2" />
+
+        <text x={pxL(0)} y={py(2) + 20} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>μ₁(0,2)</text>
+        <text x={pxL(4)} y={py(2) + 20} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>μ₂(4,2)</text>
+
+        <text x="138" y="210" textAnchor="middle" fontSize="11" fontWeight="600" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>
+          Inercia J₀ = 8 · frontera x = 2
+        </text>
+      </g>
+
+      {/* Flecha central */}
+      <g>
+        <line x1="270" y1="113" x2="358" y2="113" stroke="#059669" strokeWidth="2.5" />
+        <polygon points="358,107 371,113 358,119" fill="#059669" />
+        <rect x="274" y="80" width="90" height="22" rx="11" fill="#D1FAE5" />
+        <text x="319" y="95" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#065F46" style={{ fontFamily: "var(--font-mono)" }}>
+          Recalcular μ
+        </text>
+        <text x="319" y="133" textAnchor="middle" fontSize="10" fill="#6B7280" style={{ fontFamily: "var(--font-sans)" }}>
+          promedio por grupo
+        </text>
+      </g>
+
+      {/* Panel derecho: Convergencia */}
+      <g>
+        <text x="502" y="22" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Paso 2 · Convergencia
+        </text>
+        <rect x="392" y="38" width="220" height="150" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        {/* Frontera Voronoi x = 3 */}
+        <rect x="392" y="38" width={pxR(3) - 392} height="150" rx="10" fill="#DBEAFE" fillOpacity="0.45" />
+        <rect x={pxR(3)} y="38" width={612 - pxR(3)} height="150" rx="10" fill="#FEF3C7" fillOpacity="0.45" />
+        <line x1={pxR(3)} y1="38" x2={pxR(3)} y2="188" stroke="#059669" strokeWidth="1.75" strokeDasharray="4 3" />
+
+        {/* Líneas a centroides óptimos */}
+        <line x1={pxR(1)} y1={py(1)} x2={pxR(1)} y2={py(2)} stroke="#2563EB" strokeOpacity="0.7" strokeWidth="1.75" />
+        <line x1={pxR(1)} y1={py(3)} x2={pxR(1)} y2={py(2)} stroke="#2563EB" strokeOpacity="0.7" strokeWidth="1.75" />
+        <line x1={pxR(5)} y1={py(1)} x2={pxR(5)} y2={py(2)} stroke="#D97706" strokeOpacity="0.7" strokeWidth="1.75" />
+        <line x1={pxR(5)} y1={py(3)} x2={pxR(5)} y2={py(2)} stroke="#D97706" strokeOpacity="0.7" strokeWidth="1.75" />
+
+        {/* Puntos */}
+        <circle cx={pxR(1)} cy={py(1)} r="5.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx={pxR(1)} cy={py(3)} r="5.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx={pxR(5)} cy={py(1)} r="5.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+        <circle cx={pxR(5)} cy={py(3)} r="5.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+
+        {/* Centroides actualizados */}
+        <polygon points={`${pxR(1)},${py(2)-8} ${pxR(1)+8},${py(2)} ${pxR(1)},${py(2)+8} ${pxR(1)-8},${py(2)}`} fill="#2563EB" stroke="#FFFFFF" strokeWidth="2" />
+        <polygon points={`${pxR(5)},${py(2)-8} ${pxR(5)+8},${py(2)} ${pxR(5)},${py(2)+8} ${pxR(5)-8},${py(2)}`} fill="#D97706" stroke="#FFFFFF" strokeWidth="2" />
+
+        <text x={pxR(1) + 28} y={py(2) + 4} fontSize="9.5" fontWeight="600" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>μ₁(1,2)</text>
+        <text x={pxR(5) - 28} y={py(2) + 4} textAnchor="end" fontSize="9.5" fontWeight="600" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>μ₂(5,2)</text>
+
+        <text x="502" y="210" textAnchor="middle" fontSize="11" fontWeight="600" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>
+          Inercia J₁ = 4 · frontera x = 3
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function MlpDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 242"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Arquitectura de perceptrón multicapa 2 a 2 a 1 con activación ReLU que resuelve la compuerta XOR"
+    >
+      {/* Fondo sutil */}
+      <rect x="20" y="18" width="420" height="206" rx="12" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      {/* Encabezados de capa */}
+      <text x="82" y="40" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#6B7280" style={{ fontFamily: "var(--font-sans)" }}>
+        Entrada
+      </text>
+      <text x="232" y="40" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#6B7280" style={{ fontFamily: "var(--font-sans)" }}>
+        Oculta (ReLU)
+      </text>
+      <text x="376" y="40" textAnchor="middle" fontSize="10.5" fontWeight="600" fill="#6B7280" style={{ fontFamily: "var(--font-sans)" }}>
+        Salida
+      </text>
+
+      {/* Conexiones entrada -> oculta */}
+      <line x1="104" y1="88" x2="206" y2="88" stroke="#2563EB" strokeWidth="2.2" />
+      <line x1="104" y1="88" x2="206" y2="162" stroke="#D97706" strokeWidth="2" strokeOpacity="0.8" />
+      <line x1="104" y1="162" x2="206" y2="88" stroke="#2563EB" strokeWidth="2" strokeOpacity="0.8" />
+      <line x1="104" y1="162" x2="206" y2="162" stroke="#D97706" strokeWidth="2.2" />
+
+      {/* Conexiones oculta -> salida */}
+      <line x1="258" y1="88" x2="352" y2="125" stroke="#059669" strokeWidth="2.4" />
+      <line x1="258" y1="162" x2="352" y2="125" stroke="#DC2626" strokeWidth="2.4" />
+
+      {/* Pesos */}
+      <text x="155" y="80" textAnchor="middle" fontSize="10" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>+1</text>
+      <text x="155" y="176" textAnchor="middle" fontSize="10" fontWeight="600" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>+1</text>
+      <text x="305" y="97" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>+1</text>
+      <text x="305" y="160" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>−2</text>
+
+      {/* Nodos de entrada */}
+      <circle cx="82" cy="88" r="22" fill="#FFFFFF" stroke="#111827" strokeWidth="2" />
+      <text x="82" y="92" textAnchor="middle" fontSize="13" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-mono)" }}>x₁</text>
+      <circle cx="82" cy="162" r="22" fill="#FFFFFF" stroke="#111827" strokeWidth="2" />
+      <text x="82" y="166" textAnchor="middle" fontSize="13" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-mono)" }}>x₂</text>
+
+      {/* Nodos ocultos */}
+      <circle cx="232" cy="88" r="25" fill="#DBEAFE" stroke="#2563EB" strokeWidth="2.2" />
+      <text x="232" y="92" textAnchor="middle" fontSize="13" fontWeight="700" fill="#1E40AF" style={{ fontFamily: "var(--font-mono)" }}>h₁</text>
+      <text x="232" y="124" textAnchor="middle" fontSize="9.5" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>ReLU(x₁+x₂)</text>
+
+      <circle cx="232" cy="162" r="25" fill="#FEF3C7" stroke="#D97706" strokeWidth="2.2" />
+      <text x="232" y="166" textAnchor="middle" fontSize="13" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>h₂</text>
+      <text x="232" y="199" textAnchor="middle" fontSize="9.5" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>ReLU(x₁+x₂−1)</text>
+
+      {/* Nodo salida */}
+      <circle cx="376" cy="125" r="25" fill="#D1FAE5" stroke="#059669" strokeWidth="2.4" />
+      <text x="376" y="129" textAnchor="middle" fontSize="13" fontWeight="700" fill="#065F46" style={{ fontFamily: "var(--font-mono)" }}>ŷ</text>
+      <text x="376" y="166" textAnchor="middle" fontSize="9.5" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>h₁ − 2h₂</text>
+
+      {/* Mini tabla XOR a la derecha */}
+      <g transform="translate(460, 18)">
+        <rect x="0" y="0" width="162" height="206" rx="12" fill="#FFFFFF" stroke="#E2E6EC" />
+        <text x="81" y="26" textAnchor="middle" fontSize="12" fontWeight="600" fill="#111827" style={{ fontFamily: "var(--font-sans)" }}>
+          Tabla XOR exacta
+        </text>
+        <line x1="12" y1="36" x2="150" y2="36" stroke="#E2E6EC" />
+        <text x="28" y="56" textAnchor="middle" fontSize="10" fontWeight="600" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>x₁,x₂</text>
+        <text x="68" y="56" textAnchor="middle" fontSize="10" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>h₁</text>
+        <text x="102" y="56" textAnchor="middle" fontSize="10" fontWeight="600" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>h₂</text>
+        <text x="136" y="56" textAnchor="middle" fontSize="10" fontWeight="600" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>ŷ</text>
+        {[
+          { x: "(0,0)", h1: "0", h2: "0", y: "0" },
+          { x: "(1,0)", h1: "1", h2: "0", y: "1" },
+          { x: "(0,1)", h1: "1", h2: "0", y: "1" },
+          { x: "(1,1)", h1: "2", h2: "1", y: "0" },
+        ].map((row, idx) => {
+          const yPos = 86 + idx * 30;
+          return (
+            <g key={row.x}>
+              <line x1="12" y1={yPos - 18} x2="150" y2={yPos - 18} stroke="#F1F3F7" />
+              <text x="28" y={yPos} textAnchor="middle" fontSize="10.5" fill="#111827" style={{ fontFamily: "var(--font-mono)" }}>{row.x}</text>
+              <text x="68" y={yPos} textAnchor="middle" fontSize="10.5" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>{row.h1}</text>
+              <text x="102" y={yPos} textAnchor="middle" fontSize="10.5" fill="#D97706" style={{ fontFamily: "var(--font-mono)" }}>{row.h2}</text>
+              <text x="136" y={yPos} textAnchor="middle" fontSize="11" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>{row.y}</text>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  );
+}
+
 const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "espacio-features": EspacioFeaturesDiagram,
   "funciones-perdida": FuncionesPerdidaDiagram,
@@ -1317,6 +1507,8 @@ const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "regresion-logistica": RegresionLogisticaDiagram,
   knn: KnnDiagram,
   "arboles-decision": ArbolesDecisionDiagram,
+  kmeans: KMeansDiagram,
+  mlp: MlpDiagram,
 };
 
 export function hasGuideDiagram(diagramId: GuideDiagramId): boolean {
