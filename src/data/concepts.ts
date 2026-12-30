@@ -5,7 +5,8 @@ export type ConceptFamilyId =
   | "calculo-optimizacion"
   | "mecanica-aprendizaje"
   | "probabilidad-estadistica"
-  | "metricas-evaluacion";
+  | "metricas-evaluacion"
+  | "redes-secuencias-agentes";
 
 export type ConceptWidgetId =
   | "distances"
@@ -104,6 +105,13 @@ export const CONCEPT_FAMILIES: ConceptFamilyDefinition[] = [
     shortTitle: "Métricas",
     description:
       "Cómo juzgar con rigor el desempeño de un modelo más allá de un único porcentaje de acierto.",
+  },
+  {
+    id: "redes-secuencias-agentes",
+    title: "Redes, Secuencias y Agentes",
+    shortTitle: "Redes y Agentes",
+    description:
+      "Piezas clave de redes neuronales profundas, atención, aprendizaje por refuerzo y datos temporales.",
   },
 ];
 
@@ -582,6 +590,116 @@ const BASE_CONCEPTS: ConceptDefinition[] = [
     formula:
       "s(i) = \\frac{b(i) - a(i)}{\\max\\bigl(a(i),\\, b(i)\\bigr)}",
     relatedAlgorithms: ["kmeans", "dbscan", "clustering-jerarquico", "gmm"],
+  },
+
+  // 6. Redes, Secuencias y Agentes (8)
+  {
+    id: "regla-cadena",
+    term: "Regla de la Cadena",
+    englishTerm: "Chain Rule",
+    family: "redes-secuencias-agentes",
+    oneLiner:
+      "Permite calcular la derivada de funciones compuestas multiplicando derivadas locales paso a paso.",
+    intuition:
+      "Una red neuronal es una cadena de capas una dentro de otra. Para saber cuánto afecta el primer peso al error final, backpropagation multiplica las sensibilidades locales desde la salida hacia atrás, igual que engranajes conectados.",
+    formula:
+      "\\frac{\\partial L}{\\partial w} = \\frac{\\partial L}{\\partial u}\\cdot\\frac{\\partial u}{\\partial w}",
+    relatedAlgorithms: ["backpropagation", "mlp", "rnn-lstm"],
+  },
+  {
+    id: "epoca-batch",
+    term: "Época, Batch y Mini-Batch",
+    englishTerm: "Epoch, Batch & Mini-Batch",
+    family: "redes-secuencias-agentes",
+    oneLiner:
+      "Organizan cuántas muestras ve el optimizador antes de actualizar los pesos y cuántas pasadas completas da al dataset.",
+    intuition:
+      "Una época equivale a recorrer todos los datos una vez. En lugar de actualizar tras cada ejemplo (ruidoso) o tras todo el dataset (lento y pesado), el mini-batch agrupa bloques equilibrados de muestras (ej. 32 o 64) para avanzar rápido y estable.",
+    formula:
+      "\\text{pasos/época} = \\left\\lceil \\frac{N}{\\text{batch}} \\right\\rceil",
+    relatedAlgorithms: ["descenso-gradiente", "mlp", "backpropagation", "cnn", "rnn-lstm"],
+  },
+  {
+    id: "vanishing-gradient",
+    term: "Desvanecimiento del Gradiente",
+    englishTerm: "Vanishing Gradient",
+    family: "redes-secuencias-agentes",
+    oneLiner:
+      "Fenómeno por el cual la señal de error se encoge hasta casi desaparecer al retroceder por muchas capas o pasos temporales.",
+    intuition:
+      "Al multiplicar repetidamente derivadas menores que 1 (como la de sigmoide, cuyo techo es 0.25), las capas iniciales reciben ajustes minúsculos y dejan de aprender. Es la razón principal por la que se adoptaron ReLU, conexiones residuales y LSTM.",
+    formula:
+      "\\left(0.25\\right)^L \\xrightarrow{L \\text{ grande}} 0",
+    relatedAlgorithms: ["funciones-activacion", "backpropagation", "rnn-lstm"],
+    widgetId: "vanishing-gradient",
+  },
+  {
+    id: "convolucion-filtro",
+    term: "Convolución y Filtro (Kernel 2D)",
+    englishTerm: "Convolution & Filter",
+    family: "redes-secuencias-agentes",
+    oneLiner:
+      "Desliza una pequeña matriz de pesos sobre una imagen para detectar patrones locales como bordes, texturas o esquinas.",
+    intuition:
+      "En vez de conectar cada píxel con cada neurona, el mismo filtro 3×3 recorre toda la imagen multiplicando y sumando celda por celda. Así reduce drásticamente el número de parámetros y reconoce un rasgo sin importar dónde aparezca.",
+    formula:
+      "S(r,c) = \\sum_{i,j} I(r+i,\\, c+j)\\, K(i,j)",
+    relatedAlgorithms: ["cnn"],
+    widgetId: "convolution",
+  },
+  {
+    id: "atencion-qkv",
+    term: "Atención (Query, Key, Value)",
+    englishTerm: "Scaled Dot-Product Attention",
+    family: "redes-secuencias-agentes",
+    oneLiner:
+      "Mecanismo que permite a cada token ponderar dinámicamente qué otras palabras de la secuencia necesita consultar.",
+    intuition:
+      "Es como buscar en una biblioteca: cada palabra lanza una pregunta (Query), la compara con la etiqueta de cada palabra disponible (Key) para calcular pesos de relevancia con Softmax, y combina sus contenidos (Value) según esos pesos.",
+    formula:
+      "\\text{Attn}(Q,K,V) = \\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V",
+    relatedAlgorithms: ["attention-transformers"],
+    widgetId: "attention-qkv",
+  },
+  {
+    id: "exploracion-explotacion",
+    term: "Exploración vs. Explotación",
+    englishTerm: "Exploration vs. Exploitation",
+    family: "redes-secuencias-agentes",
+    oneLiner:
+      "Dilema entre repetir la mejor acción conocida o probar opciones inciertas que podrían dar una recompensa mayor.",
+    intuition:
+      "Si siempre cenas en tu restaurante favorito (explotar), quizá nunca descubras uno mejor. Si pruebas uno distinto cada noche (explorar), desperdicias muchas comidas malas. Estrategias como ε-greedy y UCB equilibran ambos polos.",
+    formula:
+      "P(\\text{mejor}) = 1 - \\varepsilon + \\frac{\\varepsilon}{K}",
+    relatedAlgorithms: ["bandits", "q-learning"],
+    widgetId: "exploration-exploitation",
+  },
+  {
+    id: "politica-recompensa-gamma",
+    term: "Política, Recompensa y Descuento (γ)",
+    englishTerm: "Policy, Reward & Discount Factor",
+    family: "redes-secuencias-agentes",
+    oneLiner:
+      "Definen qué acción elige un agente (política), qué premio recibe y cuánto valora las recompensas futuras frente a las inmediatas.",
+    intuition:
+      "En aprendizaje por refuerzo la meta no es el premio inmediato, sino la suma descontada a largo plazo. Un factor γ cercano a 0 vuelve al agente impaciente; uno cercano a 1 le permite planear varios pasos hacia una gran meta.",
+    formula:
+      "G_t = r_t + \\gamma r_{t+1} + \\gamma^2 r_{t+2} + \\dots",
+    relatedAlgorithms: ["q-learning", "bandits"],
+  },
+  {
+    id: "estacionariedad-autocorrelacion",
+    term: "Estacionariedad y Autocorrelación",
+    englishTerm: "Stationarity & Autocorrelation",
+    family: "redes-secuencias-agentes",
+    oneLiner:
+      "Una serie es estacionaria si su media y varianza no cambian en el tiempo; la autocorrelación mide cuánto depende del pasado.",
+    intuition:
+      "A diferencia de una tabla independiente, hoy depende de ayer (autocorrelación) y una tendencia sostenida desplaza el promedio. Modelos como ARIMA diferencian la serie para estabilizarla antes de pronosticar.",
+    formula:
+      "\\Delta y_t = y_t - y_{t-1}",
+    relatedAlgorithms: ["series-temporales"],
   },
 ];
 

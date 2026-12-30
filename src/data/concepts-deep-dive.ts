@@ -1532,4 +1532,323 @@ export const CONCEPT_DEEP_DIVES: Record<string, ConceptDeepDiveData> = {
       "En alta dimensión el espacio se vuelve tan inmenso que incluso tus vecinos más cercanos te quedan lejos.",
     prerequisites: ["vector-espacio", "distancia-euclidiana"],
   },
+
+  // 8. Redes, Secuencias y Agentes (8)
+  "regla-cadena": {
+    deepDive: [
+      "Una red neuronal encadena sumas ponderadas y activaciones una tras otra: la entrada alimenta a la capa 1, cuya salida alimenta a la capa 2, y así hasta llegar a la función de pérdida. Para ajustar un peso profundo necesitamos saber cuánto se mueve la pérdida cuando movemos ese peso.",
+      "La regla de la cadena descompone esa derivada gigante en multiplicaciones locales sencillas. En lugar de recalcular toda la red para cada parámetro, backpropagation reutiliza las derivadas ya obtenidas en las capas posteriores.",
+    ],
+    workedExample: {
+      title: "Derivar L(w) = (3w − 2)² en w = 2 por pasos locales",
+      setup:
+        "Dividimos la función compuesta en dos eslabones simples: u = 3w − 2 y L = u².",
+      steps: [
+        {
+          label: "1. Paso hacia adelante (evaluar u en w = 2)",
+          latex:
+            "u = 3(\\color{#2563EB}2) - 2 = \\color{#D97706}4 \\implies L = 4^2 = 16",
+          explanation:
+            "Primero guardamos el valor intermedio u = 4 porque lo necesitaremos al retroceder.",
+        },
+        {
+          label: "2. Derivadas locales de cada eslabón",
+          latex:
+            "\\frac{\\partial L}{\\partial u} = 2u = 2(\\color{#D97706}4) = \\color{#DC2626}8, \\qquad \\frac{\\partial u}{\\partial w} = \\color{#2563EB}3",
+          explanation:
+            "Si u sube 1, L sube 8; y si w sube 1, u sube 3.",
+        },
+        {
+          label: "3. Multiplicar siguiendo la cadena hacia atrás",
+          latex:
+            "\\frac{\\partial L}{\\partial w} = \\color{#DC2626}8 \\cdot \\color{#2563EB}3 = \\color{#059669}24",
+          explanation:
+            "Al multiplicar ambas sensibilidades obtenemos el efecto exacto de w sobre L sin expandir la expresión.",
+        },
+      ],
+      result:
+        "En w = 2 la sensibilidad total es 24 (comprobable expandiendo 9w² − 12w + 4 → 18(2) − 12 = 24).",
+    },
+    commonMistakes: [
+      "Sumar las derivadas locales en lugar de multiplicarlas cuando una función está compuesta dentro de otra.",
+      "Olvidar guardar los valores intermedios del paso forward (u), necesarios para evaluar las derivadas en el paso backward.",
+      "Creer que backpropagation es un optimizador distinto al descenso de gradiente: en realidad solo calcula los gradientes con eficiencia.",
+    ],
+    visualTakeaway:
+      "La regla de la cadena multiplica los efectos locales en reversa para repartir la responsabilidad del error.",
+    prerequisites: ["derivada-pendiente", "gradiente"],
+  },
+
+  "epoca-batch": {
+    deepDive: [
+      "Al entrenar con miles o millones de datos surgen dos preguntas operativas: cuántos ejemplos procesar antes de dar un paso con los pesos (batch size) y cuántas veces recorrer todo el conjunto (épocas).",
+      "Actualizar con un solo ejemplo (SGD puro) permite moverse rápido pero en zigzag; usar todo el dataset a la vez (Batch completo) da pasos exactos pero consume demasiada memoria. El mini-batch (ej. 32, 50 o 64 muestras) combina la estabilidad del promedio con la velocidad del paralelismo.",
+    ],
+    workedExample: {
+      title: "Contar pasos y actualizaciones con N = 1,000, batch = 50 y 3 épocas",
+      setup:
+        "Entrenamos una red neuronal sobre 1,000 muestras usando mini-batches de 50 ejemplos durante 3 épocas completas.",
+      steps: [
+        {
+          label: "1. Pasos (iteraciones) por cada época",
+          latex:
+            "\\text{pasos/época} = \\frac{\\color{#2563EB}1{,}000}{\\color{#D97706}50} = \\color{#059669}20",
+          explanation:
+            "El optimizador recorre los 1,000 datos en 20 grupos de 50 muestras.",
+        },
+        {
+          label: "2. Actualizaciones totales en 3 épocas",
+          latex:
+            "20\\text{ pasos/época} \\times \\color{#2563EB}3\\text{ épocas} = \\color{#059669}60\\text{ actualizaciones}",
+          explanation:
+            "En total, los pesos se ajustan 60 veces a lo largo del entrenamiento.",
+        },
+        {
+          label: "3. Comparar con los dos extremos",
+          latex:
+            "\\text{Batch completo: } 3 \\quad|\\quad \\text{Mini-batch (50): } \\color{#059669}60 \\quad|\\quad \\text{SGD (1): } 3{,}000",
+          explanation:
+            "El mini-batch equilibra la lentitud de 3 pasos con el ruido y coste secuencial de 3,000 pasos.",
+        },
+      ],
+      result:
+        "Con 1,000 datos, batch = 50 y 3 épocas realizas 20 iteraciones por época y 60 actualizaciones totales de pesos.",
+    },
+    commonMistakes: [
+      "Confundir época (una pasada por todo el dataset) con iteración o paso (un único mini-batch).",
+      "No barajar los datos al inicio de cada época, haciendo que el modelo aprenda el orden en que aparecen las clases.",
+      "Pensar que aumentar las épocas indefinidamente mejora el modelo: más épocas acaban provocando overfitting en validación.",
+    ],
+    visualTakeaway:
+      "Una época es leer el libro entero; el batch es cuántas páginas lees antes de actualizar tus apuntes.",
+    prerequisites: ["gradiente", "learning-rate"],
+  },
+
+  "vanishing-gradient": {
+    deepDive: [
+      "Debido a la regla de la cadena, el gradiente que llega a las capas tempranas de una red profunda (o a las primeras palabras de una secuencia RNN) es el producto de muchas derivadas locales sucesivas.",
+      "Si cada activación aplasta su derivada por debajo de 1 —por ejemplo, la derivada máxima de Sigmoide es apenas 0.25—, ese producto cae exponencialmente hacia cero. Las últimas capas aprenden con normalidad mientras las primeras quedan congeladas.",
+    ],
+    workedExample: {
+      title: "Multiplicar derivadas a través de 6 capas: Sigmoide vs. ReLU",
+      setup:
+        "Suponemos una red de 6 capas donde cada neurona aporta su derivada máxima (0.25 en Sigmoide y 1.0 en la rama positiva de ReLU).",
+      steps: [
+        {
+          label: "1. Con activación Sigmoide (peor caso óptimo = 0.25)",
+          latex:
+            "(\\color{#DC2626}0.25)^6 = \\frac{1}{4{,}096} \\approx \\color{#DC2626}0.00024 \\quad (0.024\\%)",
+          explanation:
+            "Incluso en el mejor punto posible de la sigmoide, menos de una milésima del gradiente alcanza la entrada.",
+        },
+        {
+          label: "2. Con activación ReLU (rama activa = 1.0)",
+          latex:
+            "(\\color{#059669}1.0)^6 = \\color{#059669}1.0 \\quad (100\\%)",
+          explanation:
+            "Mientras la neurona esté activa, ReLU deja pasar el gradiente intacto sin encogerlo capa tras capa.",
+        },
+      ],
+      result:
+        "Tras solo 6 capas, Sigmoide reduce la señal de aprendizaje a 0.00024, mientras que ReLU preserva el 100% del gradiente en sus unidades activas.",
+    },
+    commonMistakes: [
+      "Pensar que añadir más capas siempre mejora el rendimiento sin cambiar activaciones, normalización o conexiones residuales.",
+      "Confundir desvanecimiento (gradiente → 0, la red deja de aprender) con explosión del gradiente (gradiente → ∞, valores NaN).",
+      "Creer que el problema ocurre solo en redes muy profundas de visión: una RNN simple lo sufre incluso con frases de 15–20 palabras.",
+    ],
+    visualTakeaway:
+      "Multiplicar números menores que 1 varias veces apaga el eco del error antes de llegar al inicio de la red.",
+    prerequisites: ["regla-cadena", "sigmoide-softmax"],
+  },
+
+  "convolucion-filtro": {
+    deepDive: [
+      "En una imagen de 100×100 píxeles en color (30,000 números), una capa totalmente conectada necesitaría millones de pesos solo en la primera capa y además olvidaría la posición espacial de los píxeles vecinos.",
+      "La convolución 2D resuelve ambas limitaciones usando una pequeña ventana de pesos compartidos (por ejemplo 3×3) que se desliza por toda la imagen. En cada posición calcula un producto punto local, generando un mapa de activación que se enciende donde aparece el patrón buscado.",
+    ],
+    workedExample: {
+      title: "Detectar un borde vertical con un filtro Sobel simple 3×3",
+      setup:
+        "Aplicamos el filtro K = [[−1, 0, 1], [−1, 0, 1], [−1, 0, 1]] sobre un parche con borde vertical y sobre un parche uniforme.",
+      steps: [
+        {
+          label: "1. Parche con transición clara → oscura",
+          latex:
+            "3 \\cdot \\bigl(\\color{#2563EB}10(-1) + 10(0) + \\color{#D97706}0(1)\\bigr) = 3(-10) = \\color{#059669}-30",
+          explanation:
+            "El valor de magnitud alta (|−30|) indica claramente un cambio brusco vertical entre la izquierda y la derecha.",
+        },
+        {
+          label: "2. Parche uniforme (todo 10)",
+          latex:
+            "3 \\cdot \\bigl(10(-1) + 10(0) + 10(1)\\bigr) = 3(0) = \\color{#D97706}0",
+          explanation:
+            "Las contribuciones izquierda (−10) y derecha (+10) se cancelan por completo: no hay borde aquí.",
+        },
+      ],
+      result:
+        "El mismo filtro de solo 9 pesos responde con −30 sobre el borde vertical y con 0 sobre la zona plana en cualquier parte de la imagen.",
+    },
+    commonMistakes: [
+      "Pensar que los filtros de una CNN se diseñan siempre a mano: en entrenamiento real la red aprende los valores de cada kernel por backpropagation.",
+      "Olvidar que sin padding una imagen 4×4 filtrada con un kernel 3×3 se reduce a 2×2 (fórmula: N − K + 1).",
+      "Confundir el tamaño del filtro (3×3) con el número de filtros (ej. 32 mapas de activación distintos en paralelo).",
+    ],
+    visualTakeaway:
+      "Una convolución es una lupa numérica de 9 pesos que recorre la imagen encendiéndose donde encuentra su patrón.",
+    prerequisites: ["producto-punto", "vector-espacio"],
+  },
+
+  "atencion-qkv": {
+    deepDive: [
+      "Las redes recurrentes leen una frase palabra por palabra y comprimen todo el pasado en un único vector de memoria, lo que dificulta conectar palabras muy separadas. La auto-atención (self-attention) permite que cualquier palabra consulte directamente a todas las demás en un solo paso paralelo.",
+      "Para lograrlo, cada token proyecta tres vectores: Query (lo que busca), Key (la etiqueta que ofrece para ser encontrado) y Value (la información que comparte si resulta elegido). Los productos punto Q·K escalados por √dₖ pasan por Softmax para decidir el peso exacto de cada Value.",
+    ],
+    workedExample: {
+      title: "Calcular pesos de atención para q = (1, 0) frente a dos claves k₁ y k₂",
+      setup:
+        "Suponemos dimensión dₖ = 4 (por lo que √dₖ = 2), una consulta q = (1, 0) y dos claves k₁ = (2, 0) y k₂ = (0, 2).",
+      steps: [
+        {
+          label: "1. Producto punto escalado por √dₖ",
+          latex:
+            "s_1 = \\frac{\\color{#2563EB}q \\cdot k_1}{2} = \\frac{2}{2} = \\color{#059669}1.0, \\qquad s_2 = \\frac{\\color{#2563EB}q \\cdot k_2}{2} = \\frac{0}{2} = \\color{#D97706}0.0",
+          explanation:
+            "Dividir por √dₖ evita que los productos punto crezcan demasiado y saturen la función Softmax.",
+        },
+        {
+          label: "2. Convertir puntajes a pesos con Softmax",
+          latex:
+            "\\alpha_1 = \\frac{e^{1.0}}{e^{1.0} + e^{0.0}} \\approx \\color{#059669}73.1\\%, \\qquad \\alpha_2 = \\frac{e^{0.0}}{e^{1.0} + e^{0.0}} \\approx \\color{#D97706}26.9\\%",
+          explanation:
+            "La consulta incorpora 73.1% del Value del primer token y 26.9% del segundo, sumando exactamente 100%.",
+        },
+      ],
+      result:
+        "Por estar alineada con q, la clave k₁ recibe 73.1% de la atención frente a 26.9% para k₂; el vector de salida será la suma ponderada 0.731·v₁ + 0.269·v₂.",
+    },
+    commonMistakes: [
+      "Omitir la división por √dₖ: en dimensiones grandes (ej. 64 o 128) los puntajes extremos anulan el gradiente de Softmax.",
+      "Pensar que los pesos de atención son fijos para una palabra: cambian completamente según el contexto de cada oración.",
+      "Olvidar la máscara causal en modelos generativos (tipo GPT), que bloquea que una palabra mire tokens futuros.",
+    ],
+    visualTakeaway:
+      "Atención es una consulta suave: compara tu pregunta (Q) con todas las etiquetas (K) y mezcla los contenidos (V) más relevantes.",
+    prerequisites: ["producto-punto", "sigmoide-softmax", "similitud-coseno"],
+  },
+
+  "exploracion-explotacion": {
+    deepDive: [
+      "En aprendizaje por refuerzo nadie le entrega al agente la respuesta correcta por adelantado: solo descubre qué tan buena es una opción cuando se atreve a probarla. Eso crea una tensión permanente entre aprovechar lo que ya funciona (explotar) e investigar alternativas desconocidas (explorar).",
+      "La estrategia ε-greedy resuelve el dilema de forma transparente: la mayoría de las veces (1 − ε) elige la mejor acción conocida, y una pequeña fracción del tiempo (ε) elige al azar para seguir descubriendo.",
+    ],
+    workedExample: {
+      title: "Reparto de probabilidades ε-greedy con 3 brazos y ε = 0.20",
+      setup:
+        "Las recompensas estimadas actuales son A = 0.40, B = 0.72 (mejor) y C = 0.55. Configuramos ε = 0.20 (20% exploración).",
+      steps: [
+        {
+          label: "1. Repartir el 20% de exploración entre los 3 brazos",
+          latex:
+            "\\frac{\\varepsilon}{K} = \\frac{\\color{#D97706}0.20}{3} \\approx \\color{#D97706}6.7\\%\\text{ por brazo}",
+          explanation:
+            "Incluso A y C conservan un 6.7% de probabilidad de ser probados para actualizar su estimación.",
+        },
+        {
+          label: "2. Sumar el 80% de explotación al mejor brazo (B)",
+          latex:
+            "P(\\color{#059669}B) = \\color{#059669}80.0\\% + \\color{#D97706}6.7\\% = \\color{#059669}86.7\\%",
+          explanation:
+            "El brazo B domina las decisiones, pero no monopoliza el 100% de los intentos.",
+        },
+      ],
+      result:
+        "Con ε = 0.20, el brazo B se elige 86.7% de las veces mientras A y C se prueban 6.7% cada uno (suma 100%).",
+    },
+    commonMistakes: [
+      "Fijar ε = 0% desde el principio: el agente se casa con la primera opción que dio suerte y nunca descubre la óptima.",
+      "Mantener ε muy alto al final del aprendizaje: sigue perdiendo recompensa eligiendo acciones claramente malas.",
+      "Creer que explorar solo sirve al inicio: si el entorno cambia con el tiempo, siempre hace falta algo de exploración.",
+    ],
+    visualTakeaway:
+      "Explotar cobra lo que ya sabes; explorar invierte en descubrir si existe una opción todavía mejor.",
+    prerequisites: ["parametro-hiperparametro"],
+  },
+
+  "politica-recompensa-gamma": {
+    deepDive: [
+      "Un agente en un entorno secuencial (como un laberinto o un juego) sigue una política: la regla que le indica qué acción tomar en cada estado. La recompensa inmediata le da una señal paso a paso, pero muchas decisiones valiosas sacrifican ganancia hoy para cobrar mucho más después.",
+      "El factor de descuento γ (entre 0 y 1) cuantifica cuánto vale una recompensa futura en términos presentes. Además de modelar impaciencia, garantiza matemáticamente que la suma total de recompensas no se dispare a infinito en episodios largos.",
+    ],
+    workedExample: {
+      title: "Valorar las recompensas [+1, +1, +10] con γ = 0.5 vs. γ = 0.9",
+      setup:
+        "Un agente recibe +1 ahora, +1 en el siguiente paso y +10 al alcanzar la meta dos pasos después.",
+      steps: [
+        {
+          label: "1. Agente impaciente (γ = 0.5)",
+          latex:
+            "G = 1 + \\color{#D97706}0.5(1) + \\color{#D97706}0.5^2(10) = 1 + 0.5 + 2.5 = \\color{#D97706}4.0",
+          explanation:
+            "Apenas dos pasos en el futuro, la meta de +10 pierde el 75% de su valor percibido.",
+        },
+        {
+          label: "2. Agente visionario (γ = 0.9)",
+          latex:
+            "G = 1 + \\color{#059669}0.9(1) + \\color{#059669}0.9^2(10) = 1 + 0.9 + 8.1 = \\color{#059669}10.0",
+          explanation:
+            "La meta distante conserva el 81% de su peso y guía con claridad la política del agente.",
+        },
+      ],
+      result:
+        "Sobre exactamente las mismas recompensas [+1, +1, +10], pasar de γ = 0.5 a γ = 0.9 eleva el retorno valorado de 4.0 a 10.0.",
+    },
+    commonMistakes: [
+      "Usar γ = 0 esperando planificación: eso convierte al agente en totalmente miope y solo busca el premio inmediato.",
+      "Confundir la política (qué acción elegir) con la función de valor Q(s, a) (qué tan buena se estima cada acción).",
+      "Diseñar recompensas mal alineadas que premian atajos inesperados en lugar de la meta real.",
+    ],
+    visualTakeaway:
+      "El factor γ decide qué tan lejos en el futuro logra ver el agente al valorar una meta.",
+    prerequisites: ["exploracion-explotacion", "learning-rate"],
+  },
+
+  "estacionariedad-autocorrelacion": {
+    deepDive: [
+      "Casi todos los modelos clásicos suponen que cada fila es independiente de las demás. En series temporales ese supuesto se rompe: la venta de hoy está estrechamente ligada a la de ayer (autocorrelación) y suele mostrar tendencias o ciclos estacionales.",
+      "Una serie estacionaria mantiene su media, varianza y estructura de correlación constantes a lo largo del tiempo. Para lograrlo antes de ajustar modelos como ARIMA, se aplica diferenciación: en vez de modelar el valor absoluto, modelamos el cambio de un paso al siguiente.",
+    ],
+    workedExample: {
+      title: "Convertir una serie con tendencia en estacionaria diferenciándola",
+      setup:
+        "Observamos 4 días consecutivos de demanda creciente: y = [10, 12, 14, 16].",
+      steps: [
+        {
+          label: "1. Detectar la no estacionariedad original",
+          latex:
+            "y = [\\color{#DC2626}10,\\; 12,\\; 14,\\; 16] \\quad (\\text{sube } +2\\text{ cada día})",
+          explanation:
+            "La media se desplaza hacia arriba constantemente: el promedio de los dos primeros días (11) no coincide con el de los dos últimos (15).",
+        },
+        {
+          label: "2. Aplicar primera diferenciación (Δyₜ = yₜ − yₜ₋₁)",
+          latex:
+            "\\Delta y = [12-10,\\; 14-12,\\; 16-14] = [\\color{#059669}2,\\; \\color{#059669}2,\\; \\color{#059669}2]",
+          explanation:
+            "Ahora la serie transformada tiene media constante (2) y varianza constante (0): es estacionaria.",
+        },
+      ],
+      result:
+        "La diferenciación elimina la tendencia lineal y transforma [10, 12, 14, 16] en [2, 2, 2], lista para pronosticar con modelos AR/MA.",
+    },
+    commonMistakes: [
+      "Usar train_test_split aleatorio sobre una serie temporal, filtrando datos del futuro hacia el entrenamiento.",
+      "Confundir autocorrelación (una serie consigo misma retrasada k pasos) con correlación entre dos variables distintas.",
+      "Diferenciar demasiadas veces una serie ya estacionaria, introduciendo varianza innecesaria y ruido.",
+    ],
+    visualTakeaway:
+      "Si una serie no para de subir o cambiar de ritmo, modela los saltos (Δy) en vez del nivel absoluto.",
+    prerequisites: ["varianza-desviacion", "covarianza-correlacion"],
+  },
 };
