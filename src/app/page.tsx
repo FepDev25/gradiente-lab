@@ -33,7 +33,7 @@ export default function HomePage() {
             <div className="lg:col-span-6 space-y-6">
               <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
                 <span className="h-2 w-2 rounded-full bg-data-ok" aria-hidden="true" />
-                <span>Fase 1 · Laboratorio abierto en el navegador</span>
+                <span>Fase 2 · 6 laboratorios activos en el navegador</span>
               </div>
 
               <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold tracking-tight text-ink leading-[1.08] text-balance max-w-[680px]">
@@ -48,10 +48,10 @@ export default function HomePage() {
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
-                  href="/tema/knn"
+                  href="/#mapa"
                   className="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-medium text-white hover:bg-ink/90 active:scale-[0.98] transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-a focus-visible:ring-offset-2"
                 >
-                  <span>Abrir laboratorio KNN</span>
+                  <span>Explorar laboratorios</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
@@ -64,8 +64,8 @@ export default function HomePage() {
 
               <div className="grid grid-cols-3 gap-4 border-t border-line pt-6 max-w-md">
                 <div>
-                  <p className="font-mono-tabular text-2xl font-semibold text-ink">8</p>
-                  <p className="text-xs text-ink-muted">Módulos</p>
+                  <p className="font-mono-tabular text-2xl font-semibold text-data-ok">6</p>
+                  <p className="text-xs text-ink-muted">Labs activos</p>
                 </div>
                 <div>
                   <p className="font-mono-tabular text-2xl font-semibold text-ink">38</p>

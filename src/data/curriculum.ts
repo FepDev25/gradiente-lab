@@ -131,7 +131,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Compara Batch, SGD, Momentum y Adam descendiendo por superficies de error 2D y 3D.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["funciones-perdida"],
     conceptIds: ["derivada-pendiente", "gradiente", "learning-rate", "minimo-local-global"],
   },
@@ -181,7 +181,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Aumenta el grado del polinomio y comprueba el momento exacto en que memoriza el ruido.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["regresion-lineal"],
     conceptIds: ["overfitting-underfitting", "sesgo-varianza", "train-val-test"],
   },
@@ -273,7 +273,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Ajusta el margen suave C y aplica el kernel trick (lineal, RBF, polinómico) para doblar el plano.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["regresion-logistica"],
     conceptIds: ["frontera-decision", "regularizacion", "parametro-hiperparametro"],
   },
@@ -373,7 +373,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Ejecuta paso a paso la asignación y movimiento de centroides junto con el método del codo.",
     difficulty: "Básico",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["espacio-features"],
     conceptIds: ["distancia-euclidiana", "normalizacion", "parametro-hiperparametro"],
   },
@@ -471,7 +471,7 @@ export const TOPICS: TopicDefinition[] = [
     shortDescription:
       "Agrega capas y neuronas e inspecciona la frontera parcial que aporta cada unidad oculta.",
     difficulty: "Intermedio",
-    status: "proximamente",
+    status: "disponible",
     prerequisites: ["funciones-activacion"],
     conceptIds: ["frontera-decision", "overfitting-underfitting", "parametro-hiperparametro"],
   },

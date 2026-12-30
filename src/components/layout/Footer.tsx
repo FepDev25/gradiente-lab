@@ -14,21 +14,36 @@ export function Footer() {
               Machine Learning manipulando geometría, datos y parámetros en el navegador.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-secondary">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-secondary">
             <Link href="/#mapa" className="hover:text-ink transition-colors">
               Mapa de Temas
             </Link>
             <Link href="/conceptos" className="hover:text-ink transition-colors">
               Léxico Visual
             </Link>
+            <Link href="/tema/descenso-gradiente" className="hover:text-ink transition-colors">
+              Gradiente
+            </Link>
+            <Link href="/tema/regresion-polinomica" className="hover:text-ink transition-colors">
+              Regresión
+            </Link>
             <Link href="/tema/knn" className="hover:text-ink transition-colors">
-              Laboratorio KNN
+              KNN
+            </Link>
+            <Link href="/tema/svm" className="hover:text-ink transition-colors">
+              SVM
+            </Link>
+            <Link href="/tema/kmeans" className="hover:text-ink transition-colors">
+              K-Means
+            </Link>
+            <Link href="/tema/mlp" className="hover:text-ink transition-colors">
+              MLP
             </Link>
           </div>
         </div>
         <div className="mt-8 flex flex-col gap-2 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
           <p>Ejecución 100% en el cliente · Sin servidor ni dependencias de GPU.</p>
-          <p className="font-mono-tabular">Fase 1 · Edición en español</p>
+          <p className="font-mono-tabular">Fase 2 · 6 laboratorios activos · Edición en español</p>
         </div>
       </div>
     </footer>

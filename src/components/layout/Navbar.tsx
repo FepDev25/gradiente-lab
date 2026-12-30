@@ -8,7 +8,7 @@ import { useState } from "react";
 const NAV_ITEMS = [
   { href: "/#mapa", label: "Mapa de Temas", match: "/" },
   { href: "/conceptos", label: "Léxico Visual", match: "/conceptos" },
-  { href: "/tema/knn", label: "Laboratorio KNN", match: "/tema" },
+  { href: "/#mapa", label: "Laboratorios (6)", match: "/tema" },
 ];
 
 export function Navbar() {
@@ -66,7 +66,7 @@ export function Navbar() {
             const active = isActive(item);
             return (
               <Link
-                key={item.href}
+                key={item.label}
                 href={item.href}
                 className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-a ${
                   active
@@ -89,11 +89,11 @@ export function Navbar() {
             <span>Buscar concepto</span>
           </Link>
           <Link
-            href="/tema/knn"
+            href="/#mapa"
             className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-sm font-medium text-white transition-transform duration-150 hover:bg-ink/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-a focus-visible:ring-offset-2"
           >
             <FlaskConical className="h-3.5 w-3.5" />
-            <span>Abrir lab</span>
+            <span>Explorar labs</span>
           </Link>
         </div>
 
@@ -115,7 +115,7 @@ export function Navbar() {
               const active = isActive(item);
               return (
                 <Link
-                  key={item.href}
+                  key={item.label}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium ${
