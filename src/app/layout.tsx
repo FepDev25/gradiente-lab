@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { ConceptDrawer } from "@/components/concepts/ConceptDrawer";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main className="flex-1 min-h-[calc(100dvh-64px)]">{children}</main>
         <Footer />
+        <ConceptDrawer />
       </body>
     </html>
   );
