@@ -1497,6 +1497,295 @@ function MlpDiagram() {
   );
 }
 
+function RegresionPolinomicaDiagram() {
+  // x in [-1.6, 1.6] -> [65, 575], y in [0, 4] -> [190, 26]
+  const sx = (x: number) => 65 + ((x + 1.6) / 3.2) * 510;
+  const sy = (y: number) => 190 - (y / 4) * 164;
+
+  const deg2Pts: string[] = [];
+  const deg9Pts: string[] = [];
+  for (let i = 0; i <= 64; i++) {
+    const x = -1.5 + (i / 64) * 3.0;
+    deg2Pts.push(`${sx(x).toFixed(1)},${sy(x * x + 1).toFixed(1)}`);
+    const wobble = x * x + 1 + 0.42 * Math.sin(x * Math.PI * 2.1) * (0.35 + 0.3 * x * x);
+    deg9Pts.push(`${sx(x).toFixed(1)},${sy(Math.max(0.2, Math.min(3.9, wobble))).toFixed(1)}`);
+  }
+
+  return (
+    <svg
+      viewBox="0 0 640 230"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Comparación de regresión polinómica grado 1, grado 2 y grado 9 sobre los mismos datos curvos"
+    >
+      <rect x="55" y="20" width="530" height="176" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+      <line x1={sx(0)} y1="20" x2={sx(0)} y2="196" stroke="#E2E6EC" strokeDasharray="3 3" />
+
+      {/* Grado 1: recta horizontal (subajuste) */}
+      <line
+        x1={sx(-1.5)}
+        y1={sy(1.67)}
+        x2={sx(1.5)}
+        y2={sy(1.67)}
+        stroke="#DC2626"
+        strokeWidth="2.4"
+        strokeDasharray="6 4"
+      />
+
+      {/* Grado 9: curva oscilante (sobreajuste) */}
+      <polyline
+        points={deg9Pts.join(" ")}
+        fill="none"
+        stroke="#D97706"
+        strokeWidth="2.2"
+        strokeOpacity="0.9"
+      />
+
+      {/* Grado 2: parábola óptima */}
+      <polyline
+        points={deg2Pts.join(" ")}
+        fill="none"
+        stroke="#059669"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+
+      {/* Puntos reales (-1,2), (0,1), (1,2) */}
+      {[
+        { x: -1, y: 2, label: "(−1, 2)" },
+        { x: 0, y: 1, label: "(0, 1)" },
+        { x: 1, y: 2, label: "(1, 2)" },
+      ].map((p) => (
+        <g key={p.label}>
+          <circle cx={sx(p.x)} cy={sy(p.y)} r="6.5" fill="#111827" stroke="#FFFFFF" strokeWidth="1.5" />
+          <text
+            x={sx(p.x)}
+            y={sy(p.y) + (p.x === 0 ? 20 : -12)}
+            textAnchor="middle"
+            fontSize="10"
+            fontWeight="600"
+            fill="#111827"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            {p.label}
+          </text>
+        </g>
+      ))}
+
+      {/* Leyenda */}
+      <g transform="translate(104, 214)">
+        <line x1="0" y1="0" x2="20" y2="0" stroke="#DC2626" strokeWidth="2.4" strokeDasharray="5 3" />
+        <text x="26" y="4" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-sans)" }}>d = 1 (subajuste)</text>
+        <line x1="150" y1="0" x2="170" y2="0" stroke="#059669" strokeWidth="3" />
+        <text x="176" y="4" fontSize="10.5" fill="#111827" fontWeight="600" style={{ fontFamily: "var(--font-sans)" }}>d = 2 (y = x² + 1)</text>
+        <line x1="312" y1="0" x2="332" y2="0" stroke="#D97706" strokeWidth="2.2" />
+        <text x="338" y="4" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-sans)" }}>d = 9 (sobreajuste)</text>
+      </g>
+    </svg>
+  );
+}
+
+function RegularizacionDiagram() {
+  return (
+    <svg
+      viewBox="0 0 640 232"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Comparación geométrica en el espacio de pesos entre la restricción circular L2 de Ridge y la restricción en rombo L1 de Lasso"
+    >
+      {/* Izquierda: Ridge L2 */}
+      <g>
+        <text x="165" y="22" textAnchor="middle" fontSize="13" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-sans)" }}>
+          Ridge (L2) — Círculo suave
+        </text>
+        <rect x="40" y="34" width="250" height="162" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        {/* Ejes */}
+        <line x1="60" y1="126" x2="270" y2="126" stroke="#CBD5E1" strokeWidth="1.2" />
+        <line x1="155" y1="46" x2="155" y2="186" stroke="#CBD5E1" strokeWidth="1.2" />
+        <text x="268" y="139" textAnchor="end" fontSize="10" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>w₁</text>
+        <text x="161" y="56" fontSize="10" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>w₂</text>
+
+        {/* Región L2 */}
+        <circle cx="155" cy="126" r="38" fill="#DBEAFE" fillOpacity="0.65" stroke="#2563EB" strokeWidth="2.2" />
+
+        {/* Elipses MSE */}
+        <ellipse cx="222" cy="78" rx="58" ry="26" transform="rotate(-18 222 78)" fill="none" stroke="#DC2626" strokeOpacity="0.4" strokeWidth="1.5" />
+        <ellipse cx="222" cy="78" rx="34" ry="15" transform="rotate(-18 222 78)" fill="none" stroke="#DC2626" strokeOpacity="0.65" strokeWidth="1.5" />
+        <circle cx="222" cy="78" r="3.5" fill="#DC2626" />
+        <text x="226" y="72" fontSize="9.5" fill="#DC2626" fontWeight="600" style={{ fontFamily: "var(--font-mono)" }}>OLS</text>
+
+        {/* Punto tangencia (w2 != 0) */}
+        <circle cx="185" cy="102" r="5.5" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="165" y="214" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+          Encoge ambos pesos (w₂ ≠ 0)
+        </text>
+      </g>
+
+      {/* Derecha: Lasso L1 */}
+      <g>
+        <text x="475" y="22" textAnchor="middle" fontSize="13" fontWeight="600" fill="#D97706" style={{ fontFamily: "var(--font-sans)" }}>
+          Lasso (L1) — Rombo con esquinas
+        </text>
+        <rect x="350" y="34" width="250" height="162" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+        {/* Ejes */}
+        <line x1="370" y1="126" x2="580" y2="126" stroke="#CBD5E1" strokeWidth="1.2" />
+        <line x1="465" y1="46" x2="465" y2="186" stroke="#CBD5E1" strokeWidth="1.2" />
+        <text x="578" y="139" textAnchor="end" fontSize="10" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>w₁</text>
+        <text x="471" y="56" fontSize="10" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>w₂</text>
+
+        {/* Región L1 */}
+        <polygon points="465,86 505,126 465,166 425,126" fill="#FEF3C7" fillOpacity="0.7" stroke="#D97706" strokeWidth="2.2" />
+
+        {/* Elipses MSE */}
+        <ellipse cx="536" cy="84" rx="56" ry="26" transform="rotate(32 536 84)" fill="none" stroke="#DC2626" strokeOpacity="0.4" strokeWidth="1.5" />
+        <ellipse cx="536" cy="84" rx="33" ry="15" transform="rotate(32 536 84)" fill="none" stroke="#DC2626" strokeOpacity="0.65" strokeWidth="1.5" />
+        <circle cx="536" cy="84" r="3.5" fill="#DC2626" />
+        <text x="540" y="78" fontSize="9.5" fill="#DC2626" fontWeight="600" style={{ fontFamily: "var(--font-mono)" }}>OLS</text>
+
+        {/* Punto esquina (w2 = 0 exacto) */}
+        <circle cx="505" cy="126" r="6" fill="#059669" stroke="#FFFFFF" strokeWidth="1.5" />
+        <text x="505" y="144" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#059669" style={{ fontFamily: "var(--font-mono)" }}>
+          w₂ = 0
+        </text>
+        <text x="475" y="214" textAnchor="middle" fontSize="10.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+          Toca la esquina y apaga w₂
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+function RegresionArbolesDiagram() {
+  // x in [25, 115] -> [75, 565], y in [75, 255] -> [188, 28]
+  const sx = (x: number) => 75 + ((x - 25) / 90) * 490;
+  const sy = (y: number) => 188 - ((y - 75) / 180) * 160;
+
+  return (
+    <svg
+      viewBox="0 0 640 230"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Árbol de regresión en 1D mostrando el corte en x igual 70 y los dos peldaños horizontales de predicción"
+    >
+      <rect x="65" y="22" width="510" height="172" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      {/* Fondo de hojas */}
+      <rect x="65" y="22" width={sx(70) - 65} height="172" rx="10" fill="#DBEAFE" fillOpacity="0.28" />
+      <rect x={sx(70)} y="22" width={575 - sx(70)} height="172" rx="10" fill="#FEF3C7" fillOpacity="0.28" />
+
+      {/* Corte vertical x = 70 */}
+      <line x1={sx(70)} y1="22" x2={sx(70)} y2="194" stroke="#111827" strokeWidth="2" strokeDasharray="5 4" />
+      <rect x={sx(70) - 34} y="30" width="68" height="20" rx="10" fill="#111827" />
+      <text x={sx(70)} y="44" textAnchor="middle" fontSize="10" fontWeight="600" fill="#FFFFFF" style={{ fontFamily: "var(--font-mono)" }}>
+        x ≤ 70 m²
+      </text>
+
+      {/* Media global raíz */}
+      <line x1="65" y1={sy(162.5)} x2="575" y2={sy(162.5)} stroke="#9CA3AF" strokeWidth="1.2" strokeDasharray="3 4" />
+      <text x="74" y={sy(162.5) - 6} fontSize="9.5" fill="#6B7280" style={{ fontFamily: "var(--font-mono)" }}>
+        raíz ȳ = 162,5
+      </text>
+
+      {/* Peldaño izquierdo ŷ = 105 */}
+      <line x1="65" y1={sy(105)} x2={sx(70)} y2={sy(105)} stroke="#2563EB" strokeWidth="3.2" />
+      <text x={sx(45)} y={sy(105) - 14} textAnchor="middle" fontSize="11" fontWeight="700" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+        Hoja izq: ŷ = 105
+      </text>
+
+      {/* Peldaño derecho ŷ = 220 */}
+      <line x1={sx(70)} y1={sy(220)} x2="575" y2={sy(220)} stroke="#D97706" strokeWidth="3.2" />
+      <text x={sx(95)} y={sy(220) - 14} textAnchor="middle" fontSize="11" fontWeight="700" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>
+        Hoja der: ŷ = 220
+      </text>
+
+      {/* Escalón conector */}
+      <line x1={sx(70)} y1={sy(105)} x2={sx(70)} y2={sy(220)} stroke="#059669" strokeWidth="2.5" />
+
+      {/* Residuos + Puntos */}
+      {[
+        { x: 40, y: 100, yh: 105, c: "#2563EB" },
+        { x: 50, y: 110, yh: 105, c: "#2563EB" },
+        { x: 90, y: 210, yh: 220, c: "#D97706" },
+        { x: 100, y: 230, yh: 220, c: "#D97706" },
+      ].map((p) => (
+        <g key={p.x}>
+          <line x1={sx(p.x)} y1={sy(p.y)} x2={sx(p.x)} y2={sy(p.yh)} stroke="#DC2626" strokeWidth="2.5" />
+          <circle cx={sx(p.x)} cy={sy(p.y)} r="6" fill={p.c} stroke="#FFFFFF" strokeWidth="1.5" />
+          <text x={sx(p.x)} y={sy(p.y) + (p.y < p.yh ? 17 : -11)} textAnchor="middle" fontSize="9.5" fill="#111827" style={{ fontFamily: "var(--font-mono)" }}>
+            ({p.x},{p.y})
+          </text>
+        </g>
+      ))}
+
+      <text x="320" y="216" textAnchor="middle" fontSize="11" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        MSE baja de 3.368,75 (raíz) a 62,5 tras un único corte
+      </text>
+    </svg>
+  );
+}
+
+function SvrDiagram() {
+  // x in [0, 5] -> [75, 565], y in [0, 9] -> [188, 28]
+  const sx = (x: number) => 75 + (x / 5) * 490;
+  const sy = (y: number) => 188 - (y / 9) * 160;
+
+  return (
+    <svg
+      viewBox="0 0 640 232"
+      className="h-auto w-full min-w-[460px]"
+      role="img"
+      aria-label="Regresión SVR mostrando el tubo de tolerancia épsilon, puntos interiores ignorados y vectores de soporte fuera del tubo"
+    >
+      <rect x="65" y="22" width="510" height="172" rx="10" fill="#F7F8FA" stroke="#E2E6EC" />
+
+      {/* Tubo de tolerancia ±ε (ε = 1) alrededor de y = x */}
+      <polygon
+        points={`${sx(0)},${sy(1)} ${sx(5)},${sy(6)} ${sx(5)},${sy(4)} ${sx(0)},${sy(0)}`}
+        fill="#2563EB"
+        fillOpacity="0.14"
+      />
+      <line x1={sx(0)} y1={sy(1)} x2={sx(5)} y2={sy(6)} stroke="#2563EB" strokeWidth="1.5" strokeDasharray="5 4" />
+      <line x1={sx(0)} y1={sy(0)} x2={sx(5)} y2={sy(4)} stroke="#2563EB" strokeWidth="1.5" strokeDasharray="5 4" />
+
+      {/* Recta central ŷ = x */}
+      <line x1={sx(0)} y1={sy(0)} x2={sx(5)} y2={sy(5)} stroke="#2563EB" strokeWidth="2.8" />
+      <text x={sx(4.8)} y={sy(6.3)} textAnchor="end" fontSize="10" fontWeight="600" fill="#2563EB" style={{ fontFamily: "var(--font-mono)" }}>
+        ŷ + ε (margen)
+      </text>
+
+      {/* Puntos dentro del tubo (ignorados) */}
+      <circle cx={sx(1)} cy={sy(1.4)} r="5.5" fill="#9CA3AF" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(1)} y={sy(1.4) - 11} textAnchor="middle" fontSize="9.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        P₁ (ξ=0)
+      </text>
+      <circle cx={sx(2)} cy={sy(1.5)} r="5.5" fill="#9CA3AF" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(2)} y={sy(1.5) + 17} textAnchor="middle" fontSize="9.5" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        P₂ (ξ=0)
+      </text>
+
+      {/* Vectores de soporte fuera del tubo */}
+      <line x1={sx(3)} y1={sy(4)} x2={sx(3)} y2={sy(4.5)} stroke="#D97706" strokeWidth="3" />
+      <circle cx={sx(3)} cy={sy(4.5)} r="6.5" fill="#D97706" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(3) - 10} y={sy(4.5) - 6} textAnchor="end" fontSize="10" fontWeight="600" fill="#92400E" style={{ fontFamily: "var(--font-mono)" }}>
+        P₃ · ξ₃=0,5
+      </text>
+
+      <line x1={sx(4)} y1={sy(5)} x2={sx(4)} y2={sy(8)} stroke="#DC2626" strokeWidth="3" />
+      <circle cx={sx(4)} cy={sy(8)} r="6.5" fill="#DC2626" stroke="#FFFFFF" strokeWidth="1.5" />
+      <text x={sx(4) + 12} y={sy(8) + 4} fontSize="10" fontWeight="600" fill="#DC2626" style={{ fontFamily: "var(--font-mono)" }}>
+        P₄ · ξ₄=3,0
+      </text>
+      <text x={sx(4) + 12} y={sy(6.5)} fontSize="9.5" fill="#DC2626" style={{ fontFamily: "var(--font-sans)" }}>
+        vector de soporte
+      </text>
+
+      <text x="320" y="216" textAnchor="middle" fontSize="11" fill="#4B5563" style={{ fontFamily: "var(--font-mono)" }}>
+        Dentro del tubo ±ε la pérdida es 0 · solo P₃ y P₄ tiran de la curva
+      </text>
+    </svg>
+  );
+}
+
 const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "espacio-features": EspacioFeaturesDiagram,
   "funciones-perdida": FuncionesPerdidaDiagram,
@@ -1504,6 +1793,10 @@ const DIAGRAM_RENDERERS: Partial<Record<GuideDiagramId, () => ReactNode>> = {
   "bias-variance": BiasVarianceDiagram,
   "metricas-evaluacion": MetricasEvaluacionDiagram,
   "regresion-lineal": RegresionLinealDiagram,
+  "regresion-polinomica": RegresionPolinomicaDiagram,
+  "regularizacion-ridge-lasso": RegularizacionDiagram,
+  "regresion-arboles": RegresionArbolesDiagram,
+  svr: SvrDiagram,
   "regresion-logistica": RegresionLogisticaDiagram,
   knn: KnnDiagram,
   "arboles-decision": ArbolesDecisionDiagram,
