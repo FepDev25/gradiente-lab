@@ -38,7 +38,10 @@ export default function AttentionTransformersPage() {
   );
 
   const safeQueryIdx = Math.min(queryIdx, sentence.tokens.length - 1);
-  const activeWeights = matrix[safeQueryIdx] ?? [];
+  const activeWeights = useMemo(
+    () => matrix[safeQueryIdx] ?? [],
+    [matrix, safeQueryIdx]
+  );
 
   // Sorted top attended tokens for breakdown bar chart
   const breakdown = useMemo(
