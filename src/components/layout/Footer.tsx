@@ -1,0 +1,36 @@
+import Link from "next/link";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-line bg-surface">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-editorial text-lg font-semibold text-ink">
+              Gradiente Lab
+            </p>
+            <p className="mt-1 max-w-md text-sm text-ink-secondary text-pretty">
+              Laboratorio editorial interactivo para comprender Inteligencia Artificial y
+              Machine Learning manipulando geometría, datos y parámetros en el navegador.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-secondary">
+            <Link href="/#mapa" className="hover:text-ink transition-colors">
+              Mapa de Temas
+            </Link>
+            <Link href="/conceptos" className="hover:text-ink transition-colors">
+              Léxico Visual
+            </Link>
+            <Link href="/tema/knn" className="hover:text-ink transition-colors">
+              Laboratorio KNN
+            </Link>
+          </div>
+        </div>
+        <div className="mt-8 flex flex-col gap-2 border-t border-line pt-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>Ejecución 100% en el cliente · Sin servidor ni dependencias de GPU.</p>
+          <p className="font-mono-tabular">Fase 1 · Edición en español</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
