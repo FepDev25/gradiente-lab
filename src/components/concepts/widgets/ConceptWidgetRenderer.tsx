@@ -11,6 +11,11 @@ import { CosineSimilarityWidget } from "./CosineSimilarityWidget";
 import { NormalDistributionWidget } from "./NormalDistributionWidget";
 import { EntropyGiniWidget } from "./EntropyGiniWidget";
 import { DecisionBoundaryWidget } from "./DecisionBoundaryWidget";
+import { DotProductWidget } from "./DotProductWidget";
+import { CorrelationWidget } from "./CorrelationWidget";
+import { CrossEntropyWidget } from "./CrossEntropyWidget";
+import { SigmoidSoftmaxWidget } from "./SigmoidSoftmaxWidget";
+import { R2Widget } from "./R2Widget";
 
 interface ConceptWidgetRendererProps {
   widgetId: ConceptWidgetId;
@@ -38,5 +43,15 @@ export function ConceptWidgetRenderer({ widgetId }: ConceptWidgetRendererProps) 
       return <EntropyGiniWidget />;
     case "decision-boundary":
       return <DecisionBoundaryWidget />;
+    case "dot-product":
+      return <DotProductWidget />;
+    case "correlation":
+      return <CorrelationWidget />;
+    case "cross-entropy":
+      return <CrossEntropyWidget />;
+    case "sigmoid-softmax":
+      return <SigmoidSoftmaxWidget />;
+    case "r2-rmse":
+      return <R2Widget />;
   }
 }

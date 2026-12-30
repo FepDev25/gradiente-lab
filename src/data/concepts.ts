@@ -17,7 +17,12 @@ export type ConceptWidgetId =
   | "cosine-similarity"
   | "normal-distribution"
   | "entropy-gini"
-  | "decision-boundary";
+  | "decision-boundary"
+  | "dot-product"
+  | "correlation"
+  | "cross-entropy"
+  | "sigmoid-softmax"
+  | "r2-rmse";
 
 export interface ConceptFamilyDefinition {
   id: ConceptFamilyId;
