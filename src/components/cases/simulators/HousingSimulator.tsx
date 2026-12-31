@@ -6,6 +6,7 @@ import {
   predictHousing,
   type HousingInput,
 } from "@/lib/cases/supervised";
+import { CaseMissionChecklist } from "../CaseMissionChecklist";
 
 const PRESETS: { id: string; label: string; input: HousingInput }[] = [
   {
@@ -233,6 +234,32 @@ export function HousingSimulator() {
           </div>
         </div>
       </div>
+
+      <CaseMissionChecklist
+        caseSlug="tasacion-viviendas"
+        missions={[
+          {
+            id: "housing-m1-target",
+            title: "Tasación objetivo en rango",
+            goal: "Configura una vivienda familiar (≥ 3 habitaciones y ≤ 120 m²) cuya valoración estimada quede entre 240 000 € y 290 000 €.",
+            hint: "Parte del perfil «Piso familiar» y aumenta un poco la distancia al centro o la antigüedad.",
+            satisfied:
+              input.rooms >= 3 &&
+              input.area <= 120 &&
+              pred.price >= 240000 &&
+              pred.price <= 290000,
+            progressLabel: `${formatEur(pred.price)} · ${input.rooms} hab · ${input.area} m²`,
+          },
+          {
+            id: "housing-m2-ridge",
+            title: "Encoge los pesos con Ridge",
+            goal: "Sube la regularización Ridge a λ ≥ 30 para comprobar cómo se modera el impacto de superficie y habitaciones.",
+            hint: "Mueve el deslizador inferior «Regularización Ridge (λ)» hacia la derecha hasta al menos 30.",
+            satisfied: lambda >= 30,
+            progressLabel: `λ = ${lambda.toFixed(0)} / 30`,
+          },
+        ]}
+      />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { forecastEnergyDemand } from "@/lib/cases/unsupervised-rl";
+import { CaseMissionChecklist } from "../CaseMissionChecklist";
 
 const PRESETS = [
   { id: "templada", label: "Semana templada (20 °C)", horizon: 7, season: 1.0, temp: 20 },
@@ -341,6 +342,28 @@ export function EnergySimulator() {
           </div>
         </div>
       </div>
+
+      <CaseMissionChecklist
+        caseSlug="demanda-energetica"
+        missions={[
+          {
+            id: "energy-m1-peak",
+            title: "Estrés por temperatura extrema",
+            goal: "Ajusta la temperatura esperada hasta que el ajuste térmico (U) sume al menos +180 MWh sobre la demanda base.",
+            hint: "Aléjate de los 20 °C hacia una ola de calor (≥ 34 °C) o un frente frío (≤ 6 °C).",
+            satisfied: result.thermalDeltaMwh >= 180,
+            progressLabel: `Ajuste térmico: +${result.thermalDeltaMwh} MWh`,
+          },
+          {
+            id: "energy-m2-horizon-uncertainty",
+            title: "Incertidumbre a largo plazo",
+            goal: "Extiende el horizonte a ≥ 12 días y comprueba cómo el margen ±90% final supera ±75 MWh.",
+            hint: "Aumenta el slider «Horizonte de pronóstico» a 12, 13 o 14 días.",
+            satisfied: horizonDays >= 12 && result.uncertaintyEndMwh >= 75,
+            progressLabel: `${horizonDays} d · margen ±${result.uncertaintyEndMwh} MWh`,
+          },
+        ]}
+      />
     </div>
   );
 }

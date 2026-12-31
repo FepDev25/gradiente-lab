@@ -12,6 +12,7 @@ import {
   type BanditCampaignState,
   type BanditPolicy,
 } from "@/lib/cases/unsupervised-rl";
+import { CaseMissionChecklist } from "../CaseMissionChecklist";
 
 export function BanditsSimulator() {
   const [scenarioId, setScenarioId] =
@@ -328,6 +329,29 @@ export function BanditsSimulator() {
           </div>
         </div>
       </div>
+
+      <CaseMissionChecklist
+        caseSlug="campanas-ab-bandits"
+        missions={[
+          {
+            id: "bandit-m1-beat-ab",
+            title: "Supera al test A/B clásico",
+            goal: "Acumula al menos 100 impresiones logrando más clics totales que el reparto fijo 33/33/33.",
+            hint: "Usa UCB1 (c = 0,60) o ε-greedy bajo en el escenario «Ganador claro» y pulsa «+100» o «Simular 600».",
+            satisfied:
+              state.step >= 100 && state.totalClicks > state.abBaselineClicks,
+            progressLabel: `${state.step} imp. · diff vs A/B: ${totalDiff >= 0 ? "+" : "−"}${Math.abs(totalDiff)}`,
+          },
+          {
+            id: "bandit-m2-trampa",
+            title: "Pon a prueba el «Anuncio trampa»",
+            goal: "Cambia al escenario «Anuncio trampa» y ejecuta al menos 200 impresiones para ver si descubre la variante C.",
+            hint: "Selecciona el chip «Anuncio trampa» arriba y pulsa «Simular 600» o dos veces «+100».",
+            satisfied: scenarioId === "trampa" && state.step >= 200,
+            progressLabel: `Escenario: ${scenario.label} · ${state.step}/200 imp.`,
+          },
+        ]}
+      />
     </div>
   );
 }

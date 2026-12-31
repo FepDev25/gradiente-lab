@@ -6,6 +6,7 @@ import {
   trainChurnForest,
   type ChurnInput,
 } from "@/lib/cases/supervised";
+import { CaseMissionChecklist } from "../CaseMissionChecklist";
 
 const PRESETS: { id: string; label: string; input: ChurnInput }[] = [
   {
@@ -291,6 +292,28 @@ export function ChurnSimulator() {
           </div>
         </div>
       </div>
+
+      <CaseMissionChecklist
+        caseSlug="riesgo-abandono-churn"
+        missions={[
+          {
+            id: "churn-m1-rescue",
+            title: "Protege una cuenta reciente",
+            goal: "Configura un cliente nuevo (antigüedad ≤ 12 meses) con riesgo de baja inferior al 35%.",
+            hint: "Reduce los tickets de soporte a 0–1, sube el uso mensual por encima de 15 h y activa el plan anual.",
+            satisfied: input.tenureMonths <= 12 && pred.probability < 0.35,
+            progressLabel: `${input.tenureMonths} meses · ${(pred.probability * 100).toFixed(1).replace(".", ",")}% riesgo`,
+          },
+          {
+            id: "churn-m2-annual",
+            title: "El plan anual no blinda por completo",
+            goal: "Encuentra una cuenta en plan anual cuya probabilidad de cancelación siga siendo ≥ 40%.",
+            hint: "Selecciona «Anual», dispara los tickets de soporte (6–8) y reduce el uso mensual a ≤ 3 h.",
+            satisfied: input.isAnnualPlan === 1 && pred.probability >= 0.4,
+            progressLabel: `${input.isAnnualPlan === 1 ? "Anual" : "Mensual"} · ${(pred.probability * 100).toFixed(1).replace(".", ",")}% riesgo`,
+          },
+        ]}
+      />
     </div>
   );
 }

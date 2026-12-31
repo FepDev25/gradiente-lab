@@ -7,6 +7,7 @@ import {
   trainClinicalTree,
   type TriageInput,
 } from "@/lib/cases/supervised";
+import { CaseMissionChecklist } from "../CaseMissionChecklist";
 
 const PRESETS: { id: string; label: string; input: TriageInput }[] = [
   {
@@ -249,6 +250,28 @@ export function TriageSimulator() {
           </div>
         </div>
       </div>
+
+      <CaseMissionChecklist
+        caseSlug="triaje-medico"
+        missions={[
+          {
+            id: "triage-m1-alta",
+            title: "Cruza al nivel de urgencia Alta",
+            goal: "Ajusta edad, presión o biomarcador hasta que la hoja final clasifique al paciente como prioridad «Alta».",
+            hint: "Prueba a elevar la presión arterial por encima de 155 mmHg y el biomarcador por encima de 12 mg/L.",
+            satisfied: trace.priority === "Alta",
+            progressLabel: `Prioridad: ${trace.priority}`,
+          },
+          {
+            id: "triage-m2-baja",
+            title: "Paciente joven con riesgo bajo",
+            goal: "Encuentra un perfil de paciente de al menos 40 años que siga siendo clasificado como prioridad «Baja».",
+            hint: "Mantén la presión sistólica controlada (~115 mmHg) y el biomarcador bajo (~2,0 mg/L) aunque subas la edad.",
+            satisfied: input.age >= 40 && trace.priority === "Baja",
+            progressLabel: `${input.age} años · ${trace.priority}`,
+          },
+        ]}
+      />
     </div>
   );
 }

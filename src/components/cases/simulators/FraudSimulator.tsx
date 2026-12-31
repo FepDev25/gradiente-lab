@@ -8,6 +8,7 @@ import {
   predictFraud,
   type FraudInput,
 } from "@/lib/cases/supervised";
+import { CaseMissionChecklist } from "../CaseMissionChecklist";
 
 const PRESETS: { id: string; label: string; input: FraudInput }[] = [
   {
@@ -32,6 +33,14 @@ export function FraudSimulator() {
   const [threshold, setThreshold] = useState<number>(0.3);
 
   const model = useMemo(() => fitFraudLogistic(), []);
+  const bestThresholdCost = useMemo(() => {
+    let min = Infinity;
+    for (let t = 5; t <= 95; t += 5) {
+      const m = evaluateFraudThreshold(model, t / 100, 15, 650);
+      if (m.totalCost < min) min = m.totalCost;
+    }
+    return min;
+  }, [model]);
   const metrics = useMemo(
     () => evaluateFraudThreshold(model, threshold, 15, 650),
     [model, threshold]
@@ -298,6 +307,30 @@ export function FraudSimulator() {
           </div>
         </div>
       </div>
+
+      <CaseMissionChecklist
+        caseSlug="deteccion-fraude"
+        missions={[
+          {
+            id: "fraud-m1-cost",
+            title: "Encuentra el umbral eficiente en costes",
+            goal: `Mueve τ hasta acercarte a ≤ 500 € del coste mínimo posible (${bestThresholdCost.toLocaleString("es-ES")} €) en las 500 operaciones.`,
+            hint: "Como un fraude escapado (650 €) cuesta mucho más que una falsa alarma (15 €), el óptimo suele estar muy por debajo de τ = 50%.",
+            satisfied:
+              metrics.totalCost <= bestThresholdCost + 500 &&
+              metrics.totalCost < metrics.allApproveCost,
+            progressLabel: `Coste: ${metrics.totalCost.toLocaleString("es-ES")} € (mín. ${bestThresholdCost.toLocaleString("es-ES")} €)`,
+          },
+          {
+            id: "fraud-m2-borderline",
+            title: "Construye una operación en zona gris",
+            goal: "Ajusta monto, hora o distancia para que la probabilidad estimada de fraude quede entre 30% y 60%.",
+            hint: "Parte de «Viaje internacional» y sube un poco el monto o acerca la hora a la madrugada.",
+            satisfied: pred.probability >= 0.3 && pred.probability <= 0.6,
+            progressLabel: `Probabilidad: ${(pred.probability * 100).toFixed(1).replace(".", ",")}%`,
+          },
+        ]}
+      />
     </div>
   );
 }

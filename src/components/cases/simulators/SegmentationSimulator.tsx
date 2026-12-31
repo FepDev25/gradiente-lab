@@ -5,6 +5,7 @@ import {
   classifyCustomer,
   fitCustomerSegmentation,
 } from "@/lib/cases/unsupervised-rl";
+import { CaseMissionChecklist } from "../CaseMissionChecklist";
 
 const PRESETS = [
   { id: "ocasional", label: "Ocasional", frequency: 3, avgSpend: 45 },
@@ -340,6 +341,38 @@ export function SegmentationSimulator() {
           </div>
         </div>
       </div>
+
+      <CaseMissionChecklist
+        caseSlug="segmentacion-clientes"
+        missions={[
+          {
+            id: "seg-m1-k4-vip",
+            title: "Descubre el segmento VIP (K = 4)",
+            goal: "Cambia a K = 4 y ubica un cliente dentro del cluster «VIP recurrentes» (alta frecuencia y alto ticket).",
+            hint: "Activa el botón K = 4 y lleva frecuencia a ~19 pedidos/año y gasto medio a ~270 €.",
+            satisfied:
+              k === 4 && classification.label.toLowerCase().includes("vip"),
+            progressLabel: `K = ${k} · ${classification.label}`,
+          },
+          {
+            id: "seg-m2-borderline",
+            title: "Cliente en la frontera entre dos grupos",
+            goal: "Coloca el punto sondeado en una zona ambigua donde los 2 centroides más cercanos difieran en ≤ 0,25 σ.",
+            hint: "Sitúa el cliente a medio camino entre dos centroides (ej. frecuencia ~10 y gasto ~140 €).",
+            satisfied:
+              classification.distances.length >= 2 &&
+              classification.distances[1].distanceZ -
+                classification.distances[0].distanceZ <=
+                0.25,
+            progressLabel: `Δ dist: ${(
+              (classification.distances[1]?.distanceZ ?? 0) -
+              (classification.distances[0]?.distanceZ ?? 0)
+            )
+              .toFixed(2)
+              .replace(".", ",")} σ`,
+          },
+        ]}
+      />
     </div>
   );
 }

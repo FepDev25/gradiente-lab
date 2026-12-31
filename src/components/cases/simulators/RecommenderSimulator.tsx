@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { rankContentByCosine } from "@/lib/cases/unsupervised-rl";
+import { CaseMissionChecklist } from "../CaseMissionChecklist";
 
 type Prefs = [number, number, number, number];
 
@@ -240,6 +241,34 @@ export function RecommenderSimulator() {
           )}
         </div>
       </div>
+
+      <CaseMissionChecklist
+        caseSlug="recomendacion-contenido"
+        missions={[
+          {
+            id: "rec-m1-hybrid",
+            title: "Perfil híbrido equilibrado",
+            goal: "Combina al menos dos géneros con peso ≥ 0,60 cada uno y logra que el título #1 mantenga afinidad cos ≥ 0,85.",
+            hint: "Mezcla Sci-Fi y Documental, o Drama y Comedia, en niveles altos y observa el ángulo θ del primer resultado.",
+            satisfied:
+              prefs.filter((v) => v >= 0.6).length >= 2 &&
+              userNorm > 1e-4 &&
+              (top5[0]?.similarity ?? 0) >= 0.85,
+            progressLabel: `Géneros ≥0,6: ${prefs.filter((v) => v >= 0.6).length} · cos #1: ${(top5[0]?.similarity ?? 0).toFixed(2).replace(".", ",")}`,
+          },
+          {
+            id: "rec-m2-scale-invariance",
+            title: "Prueba la invarianza a la norma",
+            goal: "Reduce la intensidad total de tu perfil a ||u|| ≤ 0,55 (sin dejarlo en 0) y verifica que aún hay una recomendación clara (cos ≥ 0,90).",
+            hint: "Baja todos los sliders a valores bajos (ej. 0,30 en un género y 0,10 en los demás).",
+            satisfied:
+              userNorm > 0.05 &&
+              userNorm <= 0.55 &&
+              (top5[0]?.similarity ?? 0) >= 0.9,
+            progressLabel: `||u|| = ${userNorm.toFixed(2).replace(".", ",")} · cos #1: ${(top5[0]?.similarity ?? 0).toFixed(2).replace(".", ",")}`,
+          },
+        ]}
+      />
     </div>
   );
 }
