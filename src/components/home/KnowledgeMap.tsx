@@ -161,6 +161,13 @@ export function KnowledgeMap() {
             </button>
           );
         })}
+        <Link
+          href="/rutas"
+          className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-data-a hover:underline whitespace-nowrap"
+        >
+          <span>Diagnóstico y mapa de rutas</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </div>
 
       {/* Tarjeta resumen de la ruta activa */}

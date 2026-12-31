@@ -7,6 +7,7 @@ const BASE_URL = "https://gradientelab.es";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${BASE_URL}/`, changeFrequency: "weekly", priority: 1 },
+    { url: `${BASE_URL}/rutas`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/casos`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/conceptos`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/versus`, changeFrequency: "weekly", priority: 0.9 },

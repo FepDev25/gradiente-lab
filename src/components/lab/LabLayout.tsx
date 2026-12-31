@@ -16,8 +16,8 @@ import {
 import { useEffect, useState, type ReactNode } from "react";
 import { ConceptChip } from "@/components/concepts/ConceptChip";
 import { TheoryGuideModal } from "@/components/lab/TheoryGuideModal";
-import type { DifficultyLevel } from "@/data/curriculum";
 import { getGuideBySlug } from "@/data/guides";
+import { getTopicBySlug, type DifficultyLevel } from "@/data/curriculum";
 import { getNextTopicRecommendation } from "@/data/learning-paths";
 import {
   getCasesForTopic,
@@ -85,6 +85,18 @@ export function LabLayout({
     hydrated && resolvedGuideSlug
       ? completedSlugs.includes(resolvedGuideSlug)
       : false;
+  const topicMeta = resolvedGuideSlug ? getTopicBySlug(resolvedGuideSlug) : undefined;
+  const pendingPrereqs =
+    hydrated && topicMeta && !isCompleted
+      ? topicMeta.prerequisites
+          .map((slug) => getTopicBySlug(slug))
+          .filter(
+            (p): p is NonNullable<typeof p> =>
+              Boolean(p) &&
+              p?.status === "disponible" &&
+              !completedSlugs.includes(p.slug)
+          )
+      : [];
   const recommendation = resolvedGuideSlug
     ? getNextTopicRecommendation(
         resolvedGuideSlug,
@@ -159,6 +171,23 @@ export function LabLayout({
           </aside>
         )}
       </header>
+
+      {pendingPrereqs.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-data-b/35 bg-data-b/5 px-4 py-3 text-xs text-ink-secondary">
+          <span className="font-semibold text-data-b">
+            Base recomendada antes de este laboratorio:
+          </span>
+          {pendingPrereqs.map((pre) => (
+            <Link
+              key={pre.slug}
+              href={`/tema/${pre.slug}`}
+              className="rounded-full border border-data-b/30 bg-surface px-2.5 py-1 font-medium text-ink hover:border-data-b/60 hover:text-data-b transition-colors"
+            >
+              {pre.title} →
+            </Link>
+          ))}
+        </div>
+      )}
 
       {/* CAPA 2: Laboratorio principal (Split-Screen) */}
       <section id="experimento" className="scroll-mt-24 grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">

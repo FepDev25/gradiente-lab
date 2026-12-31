@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Briefcase, FlaskConical, Menu, Search, Swords, X } from "lucide-react";
+import { BookOpen, Briefcase, FlaskConical, Menu, Route, Search, Swords, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { GlobalSearchModal } from "./GlobalSearchModal";
 
 const links = [
   { href: "/#mapa", label: "Laboratorios", icon: FlaskConical },
+  { href: "/rutas", label: "Rutas", icon: Route },
   { href: "/casos", label: "Casos reales", icon: Briefcase },
   { href: "/versus", label: "Modo Versus", icon: Swords },
   { href: "/conceptos", label: "Léxico visual", icon: BookOpen },
@@ -48,10 +49,12 @@ export function Navbar() {
                 ? path === "/" || path.startsWith("/tema/")
                 : href === "/casos"
                   ? path === "/casos" || path.startsWith("/casos/")
-                  : path === href;
+                  : href === "/rutas"
+                    ? path === "/rutas" || path.startsWith("/rutas/")
+                    : path === href;
             return (
               <Link key={href} href={href} onClick={() => setOpen(false)}
-                className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-3 text-sm font-medium lg:px-3 xl:px-4 xl:text-base ${active ? "bg-data-a/7 text-data-a" : "text-ink-secondary hover:bg-subtle"}`}>
+                className={`flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-3 text-sm font-medium lg:px-2.5 xl:px-3.5 xl:text-[15px] ${active ? "bg-data-a/7 text-data-a" : "text-ink-secondary hover:bg-subtle"}`}>
                 <Icon size={18} className="shrink-0"/>{label}
               </Link>
             );

@@ -92,6 +92,14 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
       }
       quick.push(
         {
+          key: "sec-rutas",
+          kind: "path",
+          title: "Rutas guiadas y diagnóstico",
+          subtitle: "5 rutas mixtas y mapa de prerrequisitos de los 38 temas",
+          badge: "Sección",
+          onSelect: () => go("/rutas"),
+        },
+        {
           key: "sec-casos",
           kind: "case",
           title: "Catálogo de casos reales",
