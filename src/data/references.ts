@@ -409,6 +409,68 @@ export const TOPIC_CITATIONS: Record<string, CitationEntry[]> = {
       note: "Explica el compromiso entre falsos positivos y falsos negativos, la curva ROC, el resumen AUC y la matriz de confusión.",
     },
   ],
+
+  // Módulo 2: Regresión (5 temas)
+  "regresion-lineal": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 3, §3.1–3.2, pp. 70–82",
+      note: "Presenta regresión lineal simple y múltiple, estimación de coeficientes por mínimos cuadrados (OLS) y evaluación del ajuste.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 3, §3.2, pp. 44–47",
+      note: "Formaliza el modelo lineal matricial, los residuos cuadráticos y sus propiedades geométricas.",
+    },
+  ],
+  "regresion-polinomica": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 7, §7.1, pp. 290–292",
+      note: "Explica cómo ampliar la regresión lineal con potencias de x para capturar curvaturas manteniendo linealidad en los pesos.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 5, §5.1–5.2, pp. 139–141",
+      note: "Enmarca los polinomios como expansiones de base y advierte sobre el comportamiento inestable en los extremos con grados altos.",
+    },
+  ],
+  "regularizacion-ridge-lasso": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 6, §6.2.1–6.2.2, pp. 240–248",
+      note: "Compara Ridge (L2) y Lasso (L1), destacando el encogimiento continuo frente a la selección dispersa de variables y la necesidad de estandarizar.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 3, §3.4.1–3.4.2 y Fig. 3.13, pp. 61–63, 68–69, 73",
+      note: "Desarrolla la geometría de las restricciones L1 y L2 y contrasta sus contornos frente a la penalización Elastic Net.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 18, §18.4, pp. 662–663",
+      note: "Formula la penalización combinada Elastic Net con parámetro de mezcla α para grupos de variables correlacionadas.",
+    },
+  ],
+  "regresion-arboles": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 8, §8.1.1, pp. 331–337",
+      note: "Describe la partición binaria recursiva que minimiza el error cuadrático y asigna la media de cada hoja como predicción.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 9, §9.2.2, pp. 307–308",
+      note: "Formaliza el criterio greedy de división en árboles de regresión y la poda por complejidad de coste.",
+    },
+  ],
+  svr: [
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 12, §12.3.6–12.3.7, pp. 434–437",
+      note: "Define la pérdida ε-insensible, las variables de holgura fuera del tubo, los vectores de soporte y su extensión no lineal mediante kernels.",
+    },
+  ],
 };
 
 /**

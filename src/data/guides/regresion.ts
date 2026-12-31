@@ -520,7 +520,7 @@ export const REGRESION_GUIDES: GuideDefinition[] = [
             "Define el margen de error gratuito. Si ε es demasiado ancho, casi todo cabe dentro y la curva se vuelve indiferente.",
         },
       ],
-      note: "Al combinar SVR con un kernel RBF aparece γ (gamma), que controla el alcance local de cada vector de soporte: valores altos hacen la curva muy sinuosa y propensa al sobreajuste.",
+      note: "Aquí C cumple el papel inverso al parámetro λ de Ridge (más C = menos regularización). Al combinar SVR con un kernel RBF aparece γ (gamma), que controla el alcance local de cada vector de soporte: valores altos hacen la curva muy sinuosa y propensa al sobreajuste.",
     },
     diagramId: "svr",
     diagramCaption:
