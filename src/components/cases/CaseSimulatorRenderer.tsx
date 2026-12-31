@@ -10,6 +10,12 @@ import { SegmentationSimulator } from "./simulators/SegmentationSimulator";
 import { RecommenderSimulator } from "./simulators/RecommenderSimulator";
 import { EnergySimulator } from "./simulators/EnergySimulator";
 import { BanditsSimulator } from "./simulators/BanditsSimulator";
+import { SpamSimulator } from "./simulators/SpamSimulator";
+import { CreditSvmSimulator } from "./simulators/CreditSvmSimulator";
+import { SensorAnomalySimulator } from "./simulators/SensorAnomalySimulator";
+import { VisionCnnSimulator } from "./simulators/VisionCnnSimulator";
+import { WarehouseRlSimulator } from "./simulators/WarehouseRlSimulator";
+import { AttentionSupportSimulator } from "./simulators/AttentionSupportSimulator";
 
 interface CaseSimulatorRendererProps {
   caseStudy: CaseStudyDefinition;
@@ -35,6 +41,18 @@ export function CaseSimulatorRenderer({
       return <EnergySimulator />;
     case "campanas-ab-bandits":
       return <BanditsSimulator />;
+    case "filtro-spam-resenas":
+      return <SpamSimulator />;
+    case "scoring-credito-svm":
+      return <CreditSvmSimulator />;
+    case "anomalias-sensores":
+      return <SensorAnomalySimulator />;
+    case "control-calidad-vision":
+      return <VisionCnnSimulator />;
+    case "rutas-almacen-rl":
+      return <WarehouseRlSimulator />;
+    case "resumen-atencion-soporte":
+      return <AttentionSupportSimulator />;
     default: {
       const inputFeatures = caseStudy.features.filter(
         (f) => f.role === "feature"

@@ -14,6 +14,14 @@ import {
   RecommenderPrepVisual,
   SegmentationPrepVisual,
 } from "./prep/UnsupervisedPrepVisuals";
+import {
+  AttentionPrepVisual,
+  CreditSvmPrepVisual,
+  SensorPrepVisual,
+  SpamPrepVisual,
+  VisionPrepVisual,
+  WarehousePrepVisual,
+} from "./prep/ExtendedPrepVisuals";
 
 interface CasePreparationVisualProps {
   caseStudy: CaseStudyDefinition;
@@ -39,6 +47,18 @@ export function CasePreparationVisual({
       return <EnergyPrepVisual caseStudy={caseStudy} />;
     case "campanas-ab-bandits":
       return <BanditsPrepVisual caseStudy={caseStudy} />;
+    case "filtro-spam-resenas":
+      return <SpamPrepVisual caseStudy={caseStudy} />;
+    case "scoring-credito-svm":
+      return <CreditSvmPrepVisual caseStudy={caseStudy} />;
+    case "anomalias-sensores":
+      return <SensorPrepVisual caseStudy={caseStudy} />;
+    case "control-calidad-vision":
+      return <VisionPrepVisual caseStudy={caseStudy} />;
+    case "rutas-almacen-rl":
+      return <WarehousePrepVisual caseStudy={caseStudy} />;
+    case "resumen-atencion-soporte":
+      return <AttentionPrepVisual caseStudy={caseStudy} />;
     default:
       return (
         <div className="rounded-2xl border border-line bg-surface p-5 sm:p-6 space-y-4">

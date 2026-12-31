@@ -13,6 +13,14 @@ import {
   RecommenderModelVisual,
   SegmentationModelVisual,
 } from "./model/UnsupervisedModelVisuals";
+import {
+  AttentionModelVisual,
+  CreditSvmModelVisual,
+  SensorModelVisual,
+  SpamModelVisual,
+  VisionModelVisual,
+  WarehouseModelVisual,
+} from "./model/ExtendedModelVisuals";
 
 interface CaseModelVisualProps {
   caseStudy: CaseStudyDefinition;
@@ -36,6 +44,18 @@ export function CaseModelVisual({ caseStudy }: CaseModelVisualProps) {
       return <EnergyModelVisual />;
     case "campanas-ab-bandits":
       return <BanditsModelVisual />;
+    case "filtro-spam-resenas":
+      return <SpamModelVisual />;
+    case "scoring-credito-svm":
+      return <CreditSvmModelVisual />;
+    case "anomalias-sensores":
+      return <SensorModelVisual />;
+    case "control-calidad-vision":
+      return <VisionModelVisual />;
+    case "rutas-almacen-rl":
+      return <WarehouseModelVisual />;
+    case "resumen-atencion-soporte":
+      return <AttentionModelVisual />;
     default:
       return null;
   }
