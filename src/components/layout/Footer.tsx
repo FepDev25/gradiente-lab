@@ -21,6 +21,7 @@ export function Footer() {
           <Link href="/#mapa">Laboratorios</Link>
           <Link href="/versus">Modo Versus</Link>
           <Link href="/conceptos">Léxico visual</Link>
+          <Link href="/referencias">Referencias</Link>
         </nav>
       </div>
     </footer>

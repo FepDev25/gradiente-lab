@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/casos`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/conceptos`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${BASE_URL}/versus`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE_URL}/referencias`, changeFrequency: "monthly", priority: 0.85 },
   ];
 
   const caseRoutes: MetadataRoute.Sitemap = CASE_STUDIES.map((c) => ({
