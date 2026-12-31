@@ -9,6 +9,12 @@ export const CASE_LIVE_MISSION_IDS: Record<string, string[]> = {
   "recomendacion-contenido": ["rec-m1-hybrid", "rec-m2-scale-invariance"],
   "demanda-energetica": ["energy-m1-peak", "energy-m2-horizon-uncertainty"],
   "campanas-ab-bandits": ["bandit-m1-beat-ab", "bandit-m2-trampa"],
+  "filtro-spam-resenas": ["spam-m1-laplace", "spam-m2-borderline"],
+  "scoring-credito-svm": ["credit-m1-nonlinear", "credit-m2-gamma"],
+  "anomalias-sensores": ["sensor-m1-calibrate", "sensor-m2-alert"],
+  "control-calidad-vision": ["vision-m1-detect", "vision-m2-draw"],
+  "rutas-almacen-rl": ["rl-m1-converge", "rl-m2-gamma"],
+  "resumen-atencion-soporte": ["att-m1-negation", "att-m2-sharp"],
 };
 
 export const CASE_QUIZZES: Record<string, CaseQuizQuestion[]> = {
@@ -234,6 +240,174 @@ export const CASE_QUIZZES: Record<string, CaseQuizQuestion[]> = {
       correctOptionId: "a",
       explanation:
         "El bandido maximiza exactamente la recompensa que le das. Si premias clics en lugar de compras o retención, aprenderá a enviar todo el presupuesto al anuncio más sensacionalista.",
+    },
+  ],
+  "filtro-spam-resenas": [
+    {
+      id: "spam-q1-zero",
+      prompt:
+        "Un correo legítimo de un banco incluye por primera vez la palabra «oferta» (que nunca estuvo en tu muestra legítima). Sin suavizado de Laplace, ¿qué ocurre?",
+      options: [
+        { id: "a", label: "La verosimilitud de la clase legítima se vuelve 0 y anula todo el resto del mensaje." },
+        { id: "b", label: "Naive Bayes descarta la palabra automáticamente." },
+        { id: "c", label: "La probabilidad de ambas clases se fija en 50%." },
+      ],
+      correctOptionId: "a",
+      explanation:
+        "Al multiplicar probabilidades condicionales, un solo factor igual a cero colapsa el producto completo. El suavizado de Laplace (α > 0) corrige exactamente ese fallo.",
+    },
+    {
+      id: "spam-q2-fp",
+      prompt:
+        "Si un correo legítimo de un cliente cae por error en la carpeta de spam (falso positivo), ¿qué métrica empeora directamente?",
+      options: [
+        { id: "a", label: "La precisión sobre los mensajes marcados como spam." },
+        { id: "b", label: "El número de neuronas ocultas." },
+        { id: "c", label: "La norma L2 del vector de entrada." },
+      ],
+      correctOptionId: "a",
+      explanation:
+        "La precisión mide qué fracción de las alertas de spam eran realmente spam: TP / (TP + FP). Más falsos positivos reducen la precisión y generan quejas de usuarios legítimos.",
+    },
+  ],
+  "scoring-credito-svm": [
+    {
+      id: "credit-q1-scale",
+      prompt:
+        "Entrenas una SVM con kernel RBF pasando ingresos en euros (20 000–120 000) y ratio de deuda en porcentaje (5–65) sin estandarizar. ¿Qué ocurre?",
+      options: [
+        { id: "a", label: "Las distancias del kernel quedan dominadas casi al 100% por los ingresos e ignoran la deuda." },
+        { id: "b", label: "El kernel RBF se convierte automáticamente en un árbol de decisión." },
+        { id: "c", label: "C se ajusta solo para compensar la escala." },
+      ],
+      correctOptionId: "a",
+      explanation:
+        "exp(−γ ||x − xᵢ||²) depende de la distancia euclidiana al cuadrado. Estandarizar todas las columnas es obligatorio antes de ajustar una SVM RBF.",
+    },
+    {
+      id: "credit-q2-gamma",
+      prompt:
+        "Subes γ a un valor muy alto (ej. γ = 15) y la exactitud en entrenamiento llega al 100%, pero en nuevos solicitantes cae. ¿Qué pasó?",
+      options: [
+        { id: "a", label: "Subajuste extremo: la frontera se volvió completamente recta." },
+        { id: "b", label: "Sobreajuste: cada dato crea una isla muy estrecha a su alrededor que no generaliza." },
+        { id: "c", label: "Se perdió el signo de la clase mayoritaria." },
+      ],
+      correctOptionId: "b",
+      explanation:
+        "Un γ demasiado grande reduce el radio de influencia de cada vector soporte y permite que el modelo memorice el ruido del conjunto de entrenamiento.",
+    },
+  ],
+  "anomalias-sensores": [
+    {
+      id: "sensor-q1-eps",
+      prompt:
+        "Durante una semana de mantenimiento se sube ε demasiado para reducir las alertas de los técnicos. ¿Cuál es el peligro oculto?",
+      options: [
+        { id: "a", label: "Las anomalías reales quedan absorbidas dentro de los clústeres normales y aumentan los falsos negativos." },
+        { id: "b", label: "DBSCAN exige conocer K de antemano." },
+        { id: "c", label: "El número de puntos núcleo se reduce a cero." },
+      ],
+      correctOptionId: "a",
+      explanation:
+        "Un radio ε excesivo fusiona modos de operación y clasifica fallos incipientes como vecinos normales, arriesgando una avería costosa sin aviso previo.",
+    },
+    {
+      id: "sensor-q2-multi",
+      prompt:
+        "La fábrica añade 45 sensores adicionales de presión y caudal. ¿Por qué conviene aplicar PCA o selección de variables antes de DBSCAN?",
+      options: [
+        { id: "a", label: "Porque en alta dimensión las distancias euclidianas se concentran y el radio ε pierde poder discriminante." },
+        { id: "b", label: "Porque DBSCAN solo acepta archivos CSV de dos columnas." },
+        { id: "c", label: "Porque PCA convierte anomalías en etiquetas supervisadas." },
+      ],
+      correctOptionId: "a",
+      explanation:
+        "La maldición de la dimensionalidad hace que la distancia al vecino más cercano y al más lejano se parezcan demasiado, dificultando definir qué es una región densa.",
+    },
+  ],
+  "control-calidad-vision": [
+    {
+      id: "vision-q1-shift",
+      prompt:
+        "Una grieta vertical idéntica aparece desplazada 3 píxeles a la izquierda en una nueva foto. ¿Por qué la CNN la sigue detectando?",
+      options: [
+        { id: "a", label: "Porque el mismo kernel 3×3 se comparte por toda la imagen (equivariancia traslacional) y el pooling resume la región." },
+        { id: "b", label: "Porque ReLU centra automáticamente la imagen." },
+        { id: "c", label: "Porque se entrena un filtro distinto para cada píxel." },
+      ],
+      correctOptionId: "a",
+      explanation:
+        "El peso compartido del filtro convolucional reacciona al patrón local en cualquier posición, reduciendo drásticamente los parámetros frente a una red densa.",
+    },
+    {
+      id: "vision-q2-lighting",
+      prompt:
+        "Al cambiar una bombilla en la línea de producción aumenta el brillo en el borde izquierdo y suben los rechazos falsos. ¿Qué mejora la robustez?",
+      options: [
+        { id: "a", label: "Normalizar contraste y entrenar con data augmentation de iluminación antes de desplegar." },
+        { id: "b", label: "Quitar la función ReLU de todas las capas." },
+        { id: "c", label: "Aumentar solo el tamaño de la imagen al doble." },
+      ],
+      correctOptionId: "a",
+      explanation:
+        "Variar exposición y contraste durante el entrenamiento enseña al modelo a ignorar cambios de luz y concentrarse en la geometría real del defecto.",
+    },
+  ],
+  "rutas-almacen-rl": [
+    {
+      id: "rl-q1-gamma",
+      prompt:
+        "Si bajas el factor de descuento γ hacia 0,20 en un almacén grande, ¿qué comportamiento esperas del agente?",
+      options: [
+        { id: "a", label: "Se vuelve miope: ignora la recompensa lejana de la meta y se queda estancado o evita moverse." },
+        { id: "b", label: "Planifica rodeos más largos automáticamente." },
+        { id: "c", label: "La tabla Q converge en 1 episodio." },
+      ],
+      correctOptionId: "a",
+      explanation:
+        "Con γ pequeño, una recompensa a k pasos vale γᵏ veces menos; el objetivo (+20) casi no logra propagarse de vuelta hacia la casilla de salida (0,0).",
+    },
+    {
+      id: "rl-q2-sim",
+      prompt:
+        "¿Por qué en logística industrial casi nunca se entrena un robot desde cero (ε alto) directamente en el almacén físico?",
+      options: [
+        { id: "a", label: "Porque la exploración aleatoria real provoca colisiones, retrasos y desgaste; primero se entrena en simulación." },
+        { id: "b", label: "Porque Q-Learning no funciona en tiempo real." },
+        { id: "c", label: "Porque la ecuación de Bellman prohíbe recompensas negativas." },
+      ],
+      correctOptionId: "a",
+      explanation:
+        "El aprendizaje por refuerzo requiere miles de ensayos erróneos. En producción se usa simulación (sim-to-real) o datos históricos antes de desplegar con exploración muy acotada.",
+    },
+  ],
+  "resumen-atencion-soporte": [
+    {
+      id: "att-q1-scale",
+      prompt:
+        "¿Por qué se divide el producto punto Q·Kᵀ por √dₖ antes de aplicar softmax?",
+      options: [
+        { id: "a", label: "Para evitar que valores grandes saturen softmax en extremos (0 y 1) con gradientes casi nulos." },
+        { id: "b", label: "Para que la atención solo mire las dos primeras palabras." },
+        { id: "c", label: "Para eliminar la necesidad de vectores Value (V)." },
+      ],
+      correctOptionId: "a",
+      explanation:
+        "Cuando la dimensión dₖ crece, la varianza del producto punto crece proporcionalmente. Escalar por √dₖ mantiene las entradas de softmax en un rango bien comportado.",
+    },
+    {
+      id: "att-q2-privacy",
+      prompt:
+        "Un cliente escribe su número de tarjeta completo en un ticket de soporte. ¿Qué paso es obligatorio antes de pasarlo por el modelo en producción?",
+      options: [
+        { id: "a", label: "Anonimizar o enmascarar datos personales (PII) para cumplir privacidad y evitar memorización." },
+        { id: "b", label: "Bajar la temperatura T a 0,1." },
+        { id: "c", label: "Eliminar todas las palabras de negación del ticket." },
+      ],
+      correctOptionId: "a",
+      explanation:
+        "Los modelos de lenguaje y atención nunca deben ingerir o almacenar secretos financieros ni PII sin enmascarado previo en el pipeline de ingestión.",
     },
   ],
 };

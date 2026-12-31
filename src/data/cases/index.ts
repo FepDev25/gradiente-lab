@@ -1,4 +1,5 @@
 import type { CaseStudyDefinition } from "./types";
+import { EXTENDED_CASE_STUDIES } from "./extended";
 
 export type {
   BusinessMetric,
@@ -993,6 +994,7 @@ export const CASE_STUDIES: CaseStudyDefinition[] = [
     relatedLabSlugs: ["bandits", "q-learning"],
     simulatorReady: true,
   },
+  ...EXTENDED_CASE_STUDIES,
 ];
 
 export function getCaseBySlug(slug: string): CaseStudyDefinition | undefined {

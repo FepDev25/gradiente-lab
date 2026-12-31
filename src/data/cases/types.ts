@@ -7,7 +7,9 @@ export type IndustryId =
   | "comercio"
   | "energia"
   | "contenido"
-  | "marketing";
+  | "marketing"
+  | "industria"
+  | "logistica";
 
 export const INDUSTRIES: readonly { id: IndustryId; label: string }[] = [
   { id: "vivienda", label: "Vivienda" },
@@ -17,6 +19,8 @@ export const INDUSTRIES: readonly { id: IndustryId; label: string }[] = [
   { id: "energia", label: "Energía" },
   { id: "contenido", label: "Contenido" },
   { id: "marketing", label: "Marketing" },
+  { id: "industria", label: "Industria" },
+  { id: "logistica", label: "Logística" },
 ];
 
 export interface SampleColumn {

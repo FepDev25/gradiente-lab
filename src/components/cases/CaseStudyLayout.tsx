@@ -14,6 +14,7 @@ import { ConceptChip } from "@/components/concepts/ConceptChip";
 import { ConceptTerm } from "@/components/concepts/ConceptTerm";
 import { MathFormula } from "@/components/ui/MathFormula";
 import {
+  CASE_STUDIES,
   getAdjacentCases,
   getCaseSolvedCount,
   getCaseTotalExercises,
@@ -104,7 +105,8 @@ export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
               Módulo: {caseStudy.moduleLabel}
             </span>
             <span className="font-mono-tabular text-ink-muted">
-              Caso {String(caseStudy.order).padStart(2, "0")} / 08
+              Caso {String(caseStudy.order).padStart(2, "0")} /{" "}
+              {String(CASE_STUDIES.length).padStart(2, "0")}
             </span>
           </div>
           {totalExercises > 0 && (
