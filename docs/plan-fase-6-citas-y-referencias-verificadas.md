@@ -1,6 +1,6 @@
 # Plan — Fase 6: Citas Verificadas y Bibliografía Editorial
 
-> **Estado:** Borrador — pendiente de aprobación  
+> **Estado:** Completado  
 > **Dependencias previas:** Fases 1–5 completadas; bibliografía local descargada en `sources/` (ignorada en `.gitignore`).  
 > **Sistema visual:** Dirección A (*Laboratorio Editorial Científico* — `AGENTS.md`).
 
@@ -135,10 +135,10 @@ En lugar de montar un RAG (sobre-ingeniería para un sitio estático SSG) o leer
 
 ## 5. Criterios de Aceptación (Definition of Done)
 
-- [ ] Todas las citas (`location`: capítulo, sección, páginas) fueron contrastadas contra el texto real en `sources/` o en `otexts.com/fpp3/`.
-- [ ] **39/39 temas** y **43/43 conceptos** cuentan con citas verificadas y cero `sourceId` inválidos.
-- [ ] Las Capas 1–3 de los laboratorios conservan su claridad y ritmo visual sin saturación académica.
-- [ ] `VerifiedReferencesList` aparece en *Bajo el capó*, `TheoryGuideModal` y `ConceptDrawer`.
-- [ ] La página `/referencias` es estática, accesible desde el Footer y figura en `sitemap.ts`.
-- [ ] `npx tsc --noEmit`, `npm run lint` y `npm run build` pasan sin errores.
-- [ ] Ningún PDF ni contenido de `sources/` fue añadido a Git.
+- [x] Todas las citas (`location`: capítulo, sección, páginas) fueron contrastadas contra el texto real en `sources/` o en `otexts.com/fpp3/`.
+- [x] **39/39 temas** y **43/43 conceptos** cuentan con citas verificadas y cero `sourceId` inválidos.
+- [x] Las Capas 1–3 de los laboratorios conservan su claridad y ritmo visual sin saturación académica.
+- [x] `VerifiedReferencesList` aparece en *Bajo el capó*, `TheoryGuideModal` y `ConceptDrawer`.
+- [x] La página `/referencias` es estática, accesible desde el Footer y figura en `sitemap.ts`.
+- [x] `npx tsc --noEmit`, `npm run lint` y `npm run build` pasan sin errores.
+- [x] Ningún PDF ni contenido de `sources/` fue añadido a Git.

@@ -67,17 +67,20 @@ src/
 │   ├── sitemap.ts / robots.ts  # SEO para despliegue estático
 │   ├── page.tsx                # Portada editorial + HeroPlayground + Mapa de Conocimiento
 │   ├── conceptos/page.tsx      # Léxico Visual con buscador, filtros y micro-widgets
+│   ├── referencias/page.tsx    # Bibliografía verificada (18 fuentes, 176 citas) con filtros y anclas
 │   ├── versus/page.tsx         # Modo Versus (comparador lado a lado de 7 clasificadores)
-│   └── tema/[algoritmo]/       # 38 laboratorios interactivos (catálogo completo)
+│   └── tema/[algoritmo]/       # 39 laboratorios interactivos (38 algoritmos + Introducción)
 ├── components/
 │   ├── ui/MathFormula.tsx      # Renderizado KaTeX
 │   ├── layout/                 # Navbar, Footer
 │   ├── home/                   # HeroPlayground, KnowledgeMap, LexiconPreview
 │   ├── concepts/               # ConceptTerm, ConceptChip, ConceptDrawer + widgets/
+│   ├── references/             # VerifiedReferencesList, ReferencesCatalog
 │   └── lab/                    # InteractiveCanvas2D, LabLayout, MetricCurve, NetworkDiagram, TreeDiagram, Dendrogram
 ├── data/
-│   ├── curriculum.ts           # Fuente única de los 8 módulos y 38 temas (38 activos)
-│   └── concepts.ts             # Fuente única del Léxico Visual (5 familias, 24 conceptos)
+│   ├── curriculum.ts           # Fuente única de los 8 módulos y 39 temas (38 algoritmos + Introducción)
+│   ├── concepts.ts             # Fuente única del Léxico Visual (6 familias, 43 conceptos)
+│   └── references.ts           # Catálogo tipado de 18 fuentes y 176 citas verificadas (temas y conceptos)
 ├── lib/ml/                     # Motores ML puros en TS (types, math, datasets, fundamentals, knn, optimization,
 │                               # regression, svm, kmeans, mlp, trees, ensembles, probabilistic, unsupervised, deep, rl, timeseries)
 └── store/useConceptStore.ts    # Estado global Zustand del Drawer contextual de conceptos
