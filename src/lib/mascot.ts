@@ -43,6 +43,7 @@ export type OctopusProp =
 
 const TOPIC_PROP_OVERRIDES: Record<string, OctopusProp> = {
   // 01 Fundamentos (descenso-gradiente -> hill)
+  introduccion: "compass",
   "espacio-features": "axes",
   "bias-variance": "target",
   "funciones-perdida": "gauge",

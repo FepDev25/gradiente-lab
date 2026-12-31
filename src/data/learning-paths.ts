@@ -24,8 +24,9 @@ export const LEARNING_PATHS: LearningPathDefinition[] = [
     audience: "Principiante absoluto",
     description:
       "Construye la intuición geométrica y matemática desde los datos y el gradiente hasta tus primeros clasificadores, regresión, Naive Bayes y clustering con casos reales.",
-    estimatedLabel: "12 labs · 4 casos",
+    estimatedLabel: "13 labs · 4 casos",
     topicSlugs: [
+      "introduccion",
       "espacio-features",
       "funciones-perdida",
       "descenso-gradiente",
@@ -46,6 +47,7 @@ export const LEARNING_PATHS: LearningPathDefinition[] = [
       "segmentacion-clientes",
     ],
     milestones: [
+      { type: "lab", slug: "introduccion" },
       { type: "lab", slug: "espacio-features" },
       { type: "lab", slug: "funciones-perdida" },
       { type: "lab", slug: "descenso-gradiente" },

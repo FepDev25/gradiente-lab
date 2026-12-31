@@ -98,7 +98,24 @@ export const MODULES: ModuleDefinition[] = [
 ];
 
 export const TOPICS: TopicDefinition[] = [
-  // Módulo 1: Fundamentos (5 temas)
+  // Módulo 1: Fundamentos (6 temas)
+  {
+    id: "introduccion",
+    slug: "introduccion",
+    title: "Introducción",
+    moduleId: "fundamentos",
+    shortDescription:
+      "Qué es la IA, en qué se diferencia de programar reglas a mano y cómo sacarle partido a Gradiente Lab.",
+    difficulty: "Básico",
+    status: "disponible",
+    prerequisites: [],
+    conceptIds: [
+      "dato-feature",
+      "frontera-decision",
+      "funcion-perdida",
+      "parametro-hiperparametro",
+    ],
+  },
   {
     id: "espacio-features",
     slug: "espacio-features",

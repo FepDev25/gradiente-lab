@@ -123,7 +123,7 @@ export function LearningPathsView() {
         <div className="max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
             <Route className="h-3.5 w-3.5 text-data-a" aria-hidden="true" />
-            <span>5 rutas mixtas · 38 laboratorios · 14 casos reales</span>
+            <span>5 rutas mixtas · {TOPICS.length} laboratorios · 14 casos reales</span>
           </div>
           <h1 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
             Rutas de aprendizaje
