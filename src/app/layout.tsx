@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gradientelab.es"),
+  metadataBase: new URL("https://gradientelab.fepdev.app"),
   title: {
     default: "Gradiente Lab — Inteligencia Artificial y Machine Learning Visual",
     template: "%s | Gradiente Lab",

@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 import { TOPICS } from "@/data/curriculum";
 import { CASE_STUDIES } from "@/data/cases";
 
-const BASE_URL = "https://gradientelab.es";
+export const dynamic = "force-static";
+
+const BASE_URL = "https://gradientelab.fepdev.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
