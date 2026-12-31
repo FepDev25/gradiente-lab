@@ -11,6 +11,7 @@ import {
   type IndustryId,
 } from "@/data/cases";
 import { MODULES } from "@/data/curriculum";
+import { OctopusMascot } from "@/components/mascot/OctopusMascot";
 import { useHasHydrated, useProgressStore } from "@/store/useProgressStore";
 
 export function CasesCatalog() {
@@ -61,29 +62,36 @@ export function CasesCatalog() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {/* Encabezado */}
-      <header className="max-w-3xl">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
-            <Briefcase className="h-3.5 w-3.5 text-data-a" aria-hidden="true" />
-            <span>Aplicaciones guiadas · {CASE_STUDIES.length} casos reales</span>
-          </div>
-          {effectiveCompletedCount > 0 && (
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-data-ok/35 bg-data-ok/10 px-3 py-1 text-xs font-medium font-mono-tabular text-data-ok">
-              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>
-                {effectiveCompletedCount} / {CASE_STUDIES.length} completados
-              </span>
+      <header className="group flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
+              <Briefcase className="h-3.5 w-3.5 text-data-a" aria-hidden="true" />
+              <span>Aplicaciones guiadas · {CASE_STUDIES.length} casos reales</span>
             </div>
-          )}
+            {effectiveCompletedCount > 0 && (
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-data-ok/35 bg-data-ok/10 px-3 py-1 text-xs font-medium font-mono-tabular text-data-ok">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {effectiveCompletedCount} / {CASE_STUDIES.length} completados
+                </span>
+              </div>
+            )}
+          </div>
+          <h1 className="mt-4 font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
+            Casos reales
+          </h1>
+          <p className="mt-3 text-base sm:text-lg text-ink-secondary leading-relaxed text-pretty">
+            De la tabla cruda a la decisión explicada en vivo. Cada caso conecta
+            un problema cotidiano con el algoritmo que lo resuelve, sus métricas de
+            negocio y sus límites en producción.
+          </p>
         </div>
-        <h1 className="mt-4 font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
-          Casos reales
-        </h1>
-        <p className="mt-3 text-base sm:text-lg text-ink-secondary leading-relaxed text-pretty">
-          De la tabla cruda a la decisión explicada en vivo. Cada caso conecta
-          un problema cotidiano con el algoritmo que lo resuelve, sus métricas de
-          negocio y sus límites en producción.
-        </p>
+        <OctopusMascot
+          prop="briefcase"
+          className="hidden h-24 w-40 shrink-0 sm:block"
+          ariaLabel="Mascota de casos reales"
+        />
       </header>
 
       {/* Barra de filtros */}
@@ -165,7 +173,12 @@ export function CasesCatalog() {
 
       {/* Catálogo de tarjetas */}
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-line bg-surface p-12 text-center">
+        <div className="group mt-10 rounded-2xl border border-line bg-surface p-12 text-center">
+          <OctopusMascot
+            pose="search"
+            className="mx-auto mb-3 h-24 w-28"
+            ariaLabel="Mascota buscando casos reales"
+          />
           <p className="font-editorial text-xl font-semibold text-ink">
             No hay casos que coincidan con ese filtro
           </p>

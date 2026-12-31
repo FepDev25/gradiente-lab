@@ -6,6 +6,7 @@ import { ArrowRight, Download, History, Upload } from "lucide-react";
 import { CASE_STUDIES, getCaseSolvedCount } from "@/data/cases";
 import { CONCEPTS } from "@/data/concepts";
 import { TOPICS } from "@/data/curriculum";
+import { OctopusMascot } from "@/components/mascot/OctopusMascot";
 import { useHasHydrated, useProgressStore } from "@/store/useProgressStore";
 
 export function ContinueBanner() {
@@ -104,21 +105,32 @@ export function ContinueBanner() {
       aria-label="Continuar aprendizaje"
       className="rounded-2xl border border-line bg-surface p-5 sm:p-6 space-y-4"
     >
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="space-y-1 min-w-0">
-          <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-data-a">
-            <History className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Continuar donde lo dejaste</span>
+      <div className="group flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-center gap-3 min-w-0">
+          <OctopusMascot
+            pose={
+              completedSlugs.length + completedCases.length >= 3
+                ? "celebrate"
+                : "side"
+            }
+            className="hidden h-14 w-16 shrink-0 sm:block"
+            ariaLabel="Mascota de bienvenida"
+          />
+          <div className="space-y-1 min-w-0">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-data-a">
+              <History className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Continuar donde lo dejaste</span>
+            </div>
+            {lastVisited ? (
+              <p className="font-editorial text-2xl font-semibold text-ink truncate">
+                {lastVisited.title}
+              </p>
+            ) : (
+              <p className="font-editorial text-2xl font-semibold text-ink">
+                Tu progreso local en Gradiente Lab
+              </p>
+            )}
           </div>
-          {lastVisited ? (
-            <p className="font-editorial text-2xl font-semibold text-ink truncate">
-              {lastVisited.title}
-            </p>
-          ) : (
-            <p className="font-editorial text-2xl font-semibold text-ink">
-              Tu progreso local en Gradiente Lab
-            </p>
-          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">

@@ -14,6 +14,7 @@ import {
 import { ConceptChip } from "@/components/concepts/ConceptChip";
 import { ConceptTerm } from "@/components/concepts/ConceptTerm";
 import { MathFormula } from "@/components/ui/MathFormula";
+import { OctopusMascot } from "@/components/mascot/OctopusMascot";
 import {
   CASE_STUDIES,
   getAdjacentCases,
@@ -390,19 +391,30 @@ export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
       </section>
 
       {/* Progreso local del caso */}
-      <section className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center">
-        <div className="space-y-1">
-          <p className="text-sm font-semibold text-ink">
-            {isCompleted
-              ? "Caso real completado"
-              : "¿Terminaste de explorar este caso?"}
-          </p>
-          <p className="text-xs text-ink-secondary">
-            {totalExercises > 0
-              ? `${solvedExercises} / ${totalExercises} ejercicios resueltos · `
-              : ""}
-            El progreso se guarda localmente en este navegador.
-          </p>
+      <section className="group flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center">
+        <div className="flex items-center gap-3">
+          <OctopusMascot
+            pose={isCompleted ? "celebrate" : "side"}
+            className="h-14 w-16 shrink-0"
+            ariaLabel={
+              isCompleted
+                ? "Mascota celebrando caso completado"
+                : "Mascota saludando"
+            }
+          />
+          <div className="space-y-1">
+            <p className="text-sm font-semibold text-ink">
+              {isCompleted
+                ? "Caso real completado"
+                : "¿Terminaste de explorar este caso?"}
+            </p>
+            <p className="text-xs text-ink-secondary">
+              {totalExercises > 0
+                ? `${solvedExercises} / ${totalExercises} ejercicios resueltos · `
+                : ""}
+              El progreso se guarda localmente en este navegador.
+            </p>
+          </div>
         </div>
         <button
           type="button"

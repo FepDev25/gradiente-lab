@@ -16,6 +16,7 @@ import {
 import { getCaseBySlug } from "@/data/cases";
 import { MODULES, TOPICS, getTopicBySlug } from "@/data/curriculum";
 import { LEARNING_PATHS } from "@/data/learning-paths";
+import { OctopusMascot } from "@/components/mascot/OctopusMascot";
 import { useHasHydrated, useProgressStore } from "@/store/useProgressStore";
 
 type LevelAnswer = "cero" | "base" | "aplicado";
@@ -118,31 +119,49 @@ export function LearningPathsView() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 space-y-12">
       {/* Encabezado */}
-      <header className="max-w-3xl space-y-3">
-        <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
-          <Route className="h-3.5 w-3.5 text-data-a" aria-hidden="true" />
-          <span>5 rutas mixtas · 38 laboratorios · 14 casos reales</span>
+      <header className="group flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
+            <Route className="h-3.5 w-3.5 text-data-a" aria-hidden="true" />
+            <span>5 rutas mixtas · 38 laboratorios · 14 casos reales</span>
+          </div>
+          <h1 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
+            Rutas de aprendizaje
+          </h1>
+          <p className="text-base sm:text-lg text-ink-secondary leading-relaxed text-pretty">
+            Alterna laboratorios matemáticos interactivos, casos reales de
+            industria y duelos en Modo Versus siguiendo un orden claro y
+            guardando tu progreso en el navegador.
+          </p>
         </div>
-        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
-          Rutas de aprendizaje
-        </h1>
-        <p className="text-base sm:text-lg text-ink-secondary leading-relaxed text-pretty">
-          Alterna laboratorios matemáticos interactivos, casos reales de
-          industria y duelos en Modo Versus siguiendo un orden claro y
-          guardando tu progreso en el navegador.
-        </p>
+        <OctopusMascot
+          prop="compass"
+          className="hidden h-24 w-40 shrink-0 sm:block"
+          ariaLabel="Mascota exploradora de rutas"
+        />
       </header>
 
       {/* Bloque 1: Diagnóstico rápido */}
       <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6 space-y-5">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-data-a">
-            <Compass className="h-4 w-4" aria-hidden="true" />
-            <span>Diagnóstico rápido · 3 preguntas</span>
+        <div className="group flex items-center gap-3">
+          <OctopusMascot
+            pose={diagnostic ? "eureka" : "thinking"}
+            className="h-14 w-16 shrink-0"
+            ariaLabel={
+              diagnostic
+                ? "Mascota celebrando tu ruta recomendada"
+                : "Mascota pensando en tu ruta ideal"
+            }
+          />
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-data-a">
+              <Compass className="h-4 w-4" aria-hidden="true" />
+              <span>Diagnóstico rápido · 3 preguntas</span>
+            </div>
+            <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-ink">
+              ¿Qué ruta te conviene ahora?
+            </h2>
           </div>
-          <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-ink">
-            ¿Qué ruta te conviene ahora?
-          </h2>
         </div>
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -277,18 +296,27 @@ export function LearningPathsView() {
             </div>
 
             <div className="flex flex-col gap-3 min-w-56">
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-xs">
-                  <span className="text-ink-secondary">Progreso mixto</span>
-                  <span className="font-mono-tabular font-semibold text-data-ok">
-                    {pathLabDone + pathCaseDone} / {pathTotalUnits} ({pathPct}%)
-                  </span>
-                </div>
-                <div className="h-2 w-full rounded-full bg-subtle overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-data-ok transition-[width] duration-300"
-                    style={{ width: `${pathPct}%` }}
+              <div className="flex items-center gap-2.5">
+                {pathPct === 100 && (
+                  <OctopusMascot
+                    pose="celebrate"
+                    className="h-12 w-14 shrink-0"
+                    ariaLabel="Mascota celebrando ruta completada"
                   />
+                )}
+                <div className="flex-1 space-y-1.5">
+                  <div className="flex justify-between text-xs">
+                    <span className="text-ink-secondary">Progreso mixto</span>
+                    <span className="font-mono-tabular font-semibold text-data-ok">
+                      {pathLabDone + pathCaseDone} / {pathTotalUnits} ({pathPct}%)
+                    </span>
+                </div>
+                  <div className="h-2 w-full rounded-full bg-subtle overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-data-ok transition-[width] duration-300"
+                      style={{ width: `${pathPct}%` }}
+                    />
+                  </div>
                 </div>
               </div>
 

@@ -48,17 +48,24 @@ export default function ConceptosPage() {
   return (
     <div className="lexicon mx-auto max-w-7xl px-4 py-8 sm:py-10 sm:px-6 lg:px-8">
       {/* Header */}
-      <header className="max-w-3xl">
-        <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
-          <BookOpen className="h-3.5 w-3.5 text-data-a" />
-          <span>Vocabulario interactivo · {CONCEPTS.length} conceptos</span>
+      <header className="group flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-3xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
+            <BookOpen className="h-3.5 w-3.5 text-data-a" />
+            <span>Vocabulario interactivo · {CONCEPTS.length} conceptos</span>
+          </div>
+          <h1 className="mt-4 font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
+            Léxico Visual
+          </h1>
+          <p className="mt-3 text-base sm:text-lg text-ink-secondary leading-relaxed text-pretty">
+            Busca un término, prueba su ejemplo y descubre en qué algoritmos se usa.
+          </p>
         </div>
-        <h1 className="mt-4 font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
-          Léxico Visual
-        </h1>
-        <p className="mt-3 text-base sm:text-lg text-ink-secondary leading-relaxed text-pretty">
-          Busca un término, prueba su ejemplo y descubre en qué algoritmos se usa.
-        </p>
+        <OctopusMascot
+          prop="book"
+          className="hidden h-24 w-40 shrink-0 sm:block"
+          ariaLabel="Mascota del Léxico Visual"
+        />
       </header>
 
       {/* Filters bar */}

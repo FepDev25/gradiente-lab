@@ -444,15 +444,24 @@ export function LabLayout({
               }
               className="group flex items-center justify-between gap-4 rounded-2xl border border-data-ok/40 bg-data-ok/5 p-5 transition-colors hover:bg-data-ok/10"
             >
-              <div className="min-w-0 space-y-1">
-                <p className="text-xs font-medium text-data-ok">
-                  Último tema de tu ruta
-                </p>
-                <p className="truncate font-editorial text-xl font-semibold text-ink">
-                  {relatedCases[0]
-                    ? `Aplicar en caso real: ${relatedCases[0].shortTitle}`
-                    : "Explorar otra ruta en Laboratorios"}
-                </p>
+              <div className="flex min-w-0 items-center gap-3">
+                {isCompleted && (
+                  <OctopusMascot
+                    pose="celebrate"
+                    className="hidden h-12 w-14 shrink-0 sm:block"
+                    ariaLabel="Mascota celebrando fin de ruta"
+                  />
+                )}
+                <div className="min-w-0 space-y-1">
+                  <p className="text-xs font-medium text-data-ok">
+                    Último tema de tu ruta
+                  </p>
+                  <p className="truncate font-editorial text-xl font-semibold text-ink">
+                    {relatedCases[0]
+                      ? `Aplicar en caso real: ${relatedCases[0].shortTitle}`
+                      : "Explorar otra ruta en Laboratorios"}
+                  </p>
+                </div>
               </div>
               <ArrowRight
                 className="h-5 w-5 shrink-0 text-data-ok"
