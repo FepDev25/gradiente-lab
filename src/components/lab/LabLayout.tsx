@@ -17,7 +17,9 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ConceptChip } from "@/components/concepts/ConceptChip";
 import { OctopusMascot } from "@/components/mascot/OctopusMascot";
 import { TheoryGuideModal } from "@/components/lab/TheoryGuideModal";
+import { VerifiedReferencesList } from "@/components/references/VerifiedReferencesList";
 import { getGuideBySlug } from "@/data/guides";
+import { getCitationsForTopic } from "@/data/references";
 import { getTopicBySlug, type DifficultyLevel } from "@/data/curriculum";
 import { getNextTopicRecommendation } from "@/data/learning-paths";
 import {
@@ -64,6 +66,9 @@ export function LabLayout({
   const routeSlug = pathname?.match(/^\/tema\/([^/?#]+)/)?.[1];
   const resolvedGuideSlug = guideSlug ?? routeSlug;
   const guide = resolvedGuideSlug ? getGuideBySlug(resolvedGuideSlug) : undefined;
+  const topicCitations = resolvedGuideSlug
+    ? getCitationsForTopic(resolvedGuideSlug)
+    : [];
   const relatedCases = resolvedGuideSlug ? getCasesForTopic(resolvedGuideSlug) : [];
   const isVersus = resolvedGuideSlug ? isVersusClassifier(resolvedGuideSlug) : false;
 
@@ -287,6 +292,11 @@ export function LabLayout({
         {hoodOpen && (
           <div className="border-t border-line px-6 py-6 bg-canvas/60">
             {underTheHoodSlot}
+            {topicCitations.length > 0 && (
+              <div className="mt-6 border-t border-line pt-6">
+                <VerifiedReferencesList citations={topicCitations} />
+              </div>
+            )}
             {guide && (
               <div className="mt-6 border-t border-line pt-4">
                 <button

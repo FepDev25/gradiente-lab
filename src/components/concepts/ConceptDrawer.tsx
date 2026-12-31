@@ -12,9 +12,11 @@ import {
   type ConceptDefinition,
 } from "@/data/concepts";
 import { getTopicBySlug } from "@/data/curriculum";
+import { getCitationsForConcept } from "@/data/references";
 import { getCasesForConcept } from "@/lib/curriculum-links";
 import { MathFormula } from "@/components/ui/MathFormula";
 import { ConceptWidgetRenderer } from "@/components/concepts/widgets/ConceptWidgetRenderer";
+import { VerifiedReferencesList } from "@/components/references/VerifiedReferencesList";
 
 type DrawerTab = "resumen" | "a-fondo";
 
@@ -177,6 +179,7 @@ function ConceptDrawerBody({
     .map((id) => getConceptById(id))
     .filter((item): item is ConceptDefinition => Boolean(item));
   const relatedCases = getCasesForConcept(concept.id);
+  const citations = getCitationsForConcept(concept.id);
 
   return (
     <div
@@ -455,6 +458,17 @@ function ConceptDrawerBody({
               </Link>
             ))}
           </div>
+        </section>
+      )}
+
+      {citations.length > 0 && (
+        <section className="border-t border-line/70 pt-5">
+          <VerifiedReferencesList
+            citations={citations}
+            title="Fuentes de referencia"
+            compact
+            onNavigate={onClose}
+          />
         </section>
       )}
     </div>

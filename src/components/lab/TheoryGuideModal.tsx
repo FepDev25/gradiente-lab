@@ -14,6 +14,8 @@ import type { GuideDefinition } from "@/data/guides";
 import { MathFormula } from "@/components/ui/MathFormula";
 import { ConceptChip } from "@/components/concepts/ConceptChip";
 import { GuideDiagram, hasGuideDiagram } from "@/components/lab/GuideDiagram";
+import { VerifiedReferencesList } from "@/components/references/VerifiedReferencesList";
+import { getCitationsForTopic } from "@/data/references";
 import { useConceptStore } from "@/store/useConceptStore";
 
 interface TheoryGuideModalProps {
@@ -37,6 +39,7 @@ export function TheoryGuideModal({
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   const showDiagram = Boolean(guide.diagramId && hasGuideDiagram(guide.diagramId));
+  const citations = useMemo(() => getCitationsForTopic(guide.slug), [guide.slug]);
 
   const sections = useMemo(() => {
     const items = [
@@ -51,8 +54,11 @@ export function TheoryGuideModal({
       { id: "guia-errores", label: "Errores" },
       { id: "guia-laboratorio", label: "Al laboratorio" },
     );
+    if (citations.length > 0) {
+      items.push({ id: "guia-referencias", label: "Referencias" });
+    }
     return items;
-  }, [showDiagram]);
+  }, [showDiagram, citations.length]);
 
   useEffect(() => {
     if (!open) return;
@@ -395,6 +401,18 @@ export function TheoryGuideModal({
                   </div>
                 )}
               </section>
+
+              {citations.length > 0 && (
+                <section
+                  id="guia-referencias"
+                  className="scroll-mt-4 border-t border-line pt-6"
+                >
+                  <VerifiedReferencesList
+                    citations={citations}
+                    onNavigate={onClose}
+                  />
+                </section>
+              )}
             </div>
           </motion.div>
         </div>
