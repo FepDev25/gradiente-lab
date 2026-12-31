@@ -731,6 +731,61 @@ export const TOPIC_CITATIONS: Record<string, CitationEntry[]> = {
       note: "Formula los árboles de aislamiento, el factor de normalización c(n) y la puntuación de anomalía s(x, n) en Isolation Forest.",
     },
   ],
+
+  // Módulo 6: Redes Neuronales (4 temas)
+  perceptron: [
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 4, §4.5.1, pp. 130–132",
+      note: "Presenta el algoritmo de aprendizaje del perceptrón de Rosenblatt, su regla de actualización por error y su convergencia en datos separables.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.6.4, pp. 682–684",
+      note: "Explica los clasificadores lineales con umbral duro y la imposibilidad de resolver patrones no separables como XOR.",
+    },
+  ],
+  "funciones-activacion": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 3, §3.1 y notas, pp. 25–26, 37–38 · Cap. 5, §5.4–5.5, pp. 64–69",
+      note: "Contrasta ReLU, Sigmoid, Tanh, Leaky ReLU, GELU y Softmax, mostrando tanto su geometría como su uso en capas ocultas y de salida.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 21, §21.1–21.2, pp. 751–759",
+      note: "Analiza el papel de las activaciones no lineales en redes profundas y las capas de salida asociadas a cada pérdida.",
+    },
+  ],
+  mlp: [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 3, §3.1–3.5, pp. 25–36 · Cap. 4, §4.1–4.5, pp. 41–52",
+      note: "Muestra visualmente cómo las redes superficiales y profundas combinan activaciones ReLU para doblar el espacio y aproximar funciones complejas.",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 10, §10.1–10.2, pp. 400–406",
+      note: "Introduce las redes neuronales de una y múltiples capas ocultas desde una perspectiva estadística clara.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 21, §21.1, pp. 751–756",
+      note: "Describe cómo una red multicapa compone funciones simples para superar la limitación lineal del perceptrón.",
+    },
+  ],
+  backpropagation: [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 7, §7.1–7.5, pp. 96–111 · Cap. 9, §9.1 y §9.3.3, pp. 138–141, 147–149",
+      note: "Deriva paso a paso la retropropagación por regla de la cadena, el desvanecimiento del gradiente, la regularización L2 y Dropout.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 21, §21.4.1 y §21.5.3–21.5.4, pp. 766–768, 771–772",
+      note: "Explica el cálculo de gradientes en grafos computacionales, weight decay y Dropout durante el entrenamiento.",
+    },
+  ],
 };
 
 /**
