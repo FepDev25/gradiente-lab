@@ -1,0 +1,364 @@
+export type SourceKind = "book" | "web-book" | "paper";
+
+export type SourceId =
+  | "aima-4e"
+  | "islp-2023"
+  | "esl-2e"
+  | "udl-2023"
+  | "sutton-barto-2e"
+  | "fpp3"
+  | "kingma-ba-2014"
+  | "chen-guestrin-2016"
+  | "ke-2017"
+  | "arthur-vassilvitskii-2007"
+  | "ester-1996"
+  | "mcinnes-2017"
+  | "vandermaaten-hinton-2008"
+  | "mcinnes-2018"
+  | "liu-2008"
+  | "mikolov-2013"
+  | "vaswani-2017"
+  | "hochreiter-schmidhuber-1997";
+
+export interface ReferenceSource {
+  id: SourceId;
+  kind: SourceKind;
+  shortLabel: string;
+  title: string;
+  authors: string;
+  year: string;
+  edition?: string;
+  publisherOrVenue: string;
+  url?: string;
+  doi?: string;
+  isbn?: string;
+  accessNote?: string;
+  summary: string;
+}
+
+export interface CitationEntry {
+  sourceId: SourceId;
+  location: string;
+  note: string;
+  url?: string;
+}
+
+export interface ResolvedCitation extends CitationEntry {
+  source: ReferenceSource;
+}
+
+export const SOURCES: ReferenceSource[] = [
+  // Libros de texto base (5)
+  {
+    id: "aima-4e",
+    kind: "book",
+    shortLabel: "Russell & Norvig (2020)",
+    title: "Artificial Intelligence: A Modern Approach",
+    authors: "Stuart Russell & Peter Norvig",
+    year: "2020",
+    edition: "4ª edición",
+    publisherOrVenue: "Pearson",
+    url: "https://aima.cs.berkeley.edu/",
+    accessNote: "Libro de texto comercial (auditoría sobre copia local).",
+    summary:
+      "Referencia integral de IA: agentes racionales, aprendizaje supervisado base, Naive Bayes, árboles, SVM, ensembles, EM/GMM, redes neuronales, NLP y aprendizaje por refuerzo.",
+  },
+  {
+    id: "islp-2023",
+    kind: "book",
+    shortLabel: "James et al. (2023)",
+    title:
+      "An Introduction to Statistical Learning: with Applications in Python",
+    authors:
+      "Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani & Jonathan Taylor",
+    year: "2023",
+    edition: "1ª impresión (edición Python)",
+    publisherOrVenue: "Springer Texts in Statistics",
+    doi: "10.1007/978-3-031-38747-0",
+    url: "https://www.statlearning.com/",
+    accessNote: "Acceso oficial gratuito publicado por los autores.",
+    summary:
+      "Exposición clara y rigurosa de Bias–Variance, validación cruzada, métricas de clasificación, regresión lineal y polinómica, Ridge/Lasso, regresión logística, LDA/QDA, KNN, árboles, Bagging, Random Forest, SVM, PCA, K-Means y clustering jerárquico.",
+  },
+  {
+    id: "esl-2e",
+    kind: "book",
+    shortLabel: "Hastie et al. (2009/2017)",
+    title:
+      "The Elements of Statistical Learning: Data Mining, Inference, and Prediction",
+    authors: "Trevor Hastie, Robert Tibshirani & Jerome Friedman",
+    year: "2009",
+    edition: "2ª edición (12ª impresión corregida, 2017)",
+    publisherOrVenue: "Springer Series in Statistics",
+    url: "https://hastie.su.domains/ElemStatLearn/",
+    accessNote: "PDF oficial gratuito publicado por los autores en Stanford.",
+    summary:
+      "Tratado matemático de referencia para regularización, Elastic Net, SVR, kernels, AdaBoost, Gradient Boosting, Stacking, algoritmo EM y mezclas gaussianas.",
+  },
+  {
+    id: "udl-2023",
+    kind: "book",
+    shortLabel: "Prince (2023)",
+    title: "Understanding Deep Learning",
+    authors: "Simon J.D. Prince",
+    year: "2023",
+    edition: "1ª edición (PDF web revisado feb. 2026)",
+    publisherOrVenue: "The MIT Press",
+    url: "https://udlbook.github.io/udlbook/",
+    accessNote: "PDF oficial gratuito publicado por el autor (CC BY-NC-ND).",
+    summary:
+      "Texto moderno y visual de Deep Learning: funciones de pérdida, optimizadores (SGD, Momentum, Adam), activaciones (ReLU, Sigmoid, Tanh, GELU), MLP, backpropagation, Dropout, CNN y Transformers.",
+  },
+  {
+    id: "sutton-barto-2e",
+    kind: "book",
+    shortLabel: "Sutton & Barto (2018/2020)",
+    title: "Reinforcement Learning: An Introduction",
+    authors: "Richard S. Sutton & Andrew G. Barto",
+    year: "2018",
+    edition: "2ª edición (revisión 2020)",
+    publisherOrVenue: "The MIT Press",
+    isbn: "978-0-262-03924-6",
+    url: "http://incompleteideas.net/book/the-book-2nd.html",
+    accessNote: "PDF oficial gratuito publicado por Richard Sutton.",
+    summary:
+      "Obra fundacional del aprendizaje por refuerzo: bandidos multibrazo (ε-greedy, UCB), procesos de decisión de Markov, políticas, factor de descuento γ y Q-Learning.",
+  },
+
+  // Libro web de acceso abierto (1)
+  {
+    id: "fpp3",
+    kind: "web-book",
+    shortLabel: "Hyndman & Athanasopoulos (2021)",
+    title: "Forecasting: Principles and Practice",
+    authors: "Rob J. Hyndman & George Athanasopoulos",
+    year: "2021",
+    edition: "3ª edición",
+    publisherOrVenue: "OTexts",
+    url: "https://otexts.com/fpp3/",
+    accessNote: "Libro web abierto de consulta libre.",
+    summary:
+      "Referencia aplicada de pronóstico de series temporales: autocorrelación, descomposición (tendencia, estacionalidad y residuo), métricas de error como RMSE, suavizado exponencial (ETS), estacionariedad y modelos ARIMA.",
+  },
+
+  // Papers fundacionales (12)
+  {
+    id: "kingma-ba-2014",
+    kind: "paper",
+    shortLabel: "Kingma & Ba (2015)",
+    title: "Adam: A Method for Stochastic Optimization",
+    authors: "Diederik P. Kingma & Jimmy Lei Ba",
+    year: "2015",
+    publisherOrVenue: "ICLR 2015 (arXiv:1412.6980)",
+    url: "https://arxiv.org/abs/1412.6980",
+    accessNote: "Preprint abierto en arXiv.",
+    summary:
+      "Introduce el optimizador Adam, que combina estimaciones adaptativas de primer y segundo momento del gradiente con corrección de sesgo en la inicialización.",
+  },
+  {
+    id: "chen-guestrin-2016",
+    kind: "paper",
+    shortLabel: "Chen & Guestrin (2016)",
+    title: "XGBoost: A Scalable Tree Boosting System",
+    authors: "Tianqi Chen & Carlos Guestrin",
+    year: "2016",
+    publisherOrVenue: "KDD 2016 (arXiv:1603.02754)",
+    url: "https://arxiv.org/abs/1603.02754",
+    accessNote: "Preprint abierto en arXiv.",
+    summary:
+      "Define el objetivo regularizado de boosting con árboles (penalización sobre hojas y pesos), cortes aproximados por cuantiles ponderados y manejo nativo de datos dispersos.",
+  },
+  {
+    id: "ke-2017",
+    kind: "paper",
+    shortLabel: "Ke et al. (2017)",
+    title: "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
+    authors:
+      "Guolin Ke, Qi Meng, Thomas Finley, Taifeng Wang, Wei Chen, Weidong Ma, Qiwei Ye & Tie-Yan Liu",
+    year: "2017",
+    publisherOrVenue: "NeurIPS 2017",
+    url: "https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html",
+    accessNote: "Publicación abierta en las actas de NeurIPS.",
+    summary:
+      "Propone cortes basados en histogramas junto con GOSS y EFB para acelerar Gradient Boosting en grandes volúmenes de datos.",
+  },
+  {
+    id: "arthur-vassilvitskii-2007",
+    kind: "paper",
+    shortLabel: "Arthur & Vassilvitskii (2007)",
+    title: "k-means++: The Advantages of Careful Seeding",
+    authors: "David Arthur & Sergei Vassilvitskii",
+    year: "2007",
+    publisherOrVenue: "SODA 2007",
+    url: "https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf",
+    accessNote: "PDF abierto publicado por los autores.",
+    summary:
+      "Propone la inicialización probabilística proporcional a la distancia al cuadrado en K-Means, ofreciendo garantía teórica O(log k) frente al óptimo.",
+  },
+  {
+    id: "ester-1996",
+    kind: "paper",
+    shortLabel: "Ester et al. (1996)",
+    title:
+      "A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise",
+    authors: "Martin Ester, Hans-Peter Kriegel, Jörg Sander & Xiaowei Xu",
+    year: "1996",
+    publisherOrVenue: "KDD 1996 (AAAI)",
+    url: "https://cdn.aaai.org/KDD/1996/KDD96-037.pdf",
+    accessNote: "PDF abierto en el archivo de AAAI.",
+    summary:
+      "Define formalmente DBSCAN: puntos núcleo, borde y ruido a partir de los parámetros ε y MinPts para descubrir clústeres de forma arbitraria.",
+  },
+  {
+    id: "mcinnes-2017",
+    kind: "paper",
+    shortLabel: "McInnes, Healy & Astels (2017)",
+    title: "hdbscan: Hierarchical density based clustering",
+    authors: "Leland McInnes, John Healy & Steve Astels",
+    year: "2017",
+    publisherOrVenue: "Journal of Open Source Software (JOSS)",
+    doi: "10.21105/joss.00205",
+    url: "https://joss.theoj.org/papers/10.21105/joss.00205",
+    accessNote: "Artículo abierto en JOSS.",
+    summary:
+      "Presenta la extensión jerárquica HDBSCAN para detectar clústeres de densidad variable sin fijar un único radio ε global.",
+  },
+  {
+    id: "vandermaaten-hinton-2008",
+    kind: "paper",
+    shortLabel: "van der Maaten & Hinton (2008)",
+    title: "Visualizing Data using t-SNE",
+    authors: "Laurens van der Maaten & Geoffrey Hinton",
+    year: "2008",
+    publisherOrVenue: "Journal of Machine Learning Research 9:2579–2605",
+    url: "https://www.jmlr.org/papers/volume9/vandermaaten08a/vandermaaten08a.pdf",
+    accessNote: "PDF abierto en JMLR.",
+    summary:
+      "Introduce t-SNE usando distribución t de Student en baja dimensión para mitigar el problema de aglomeración (crowding problem) y documenta sus limitaciones.",
+  },
+  {
+    id: "mcinnes-2018",
+    kind: "paper",
+    shortLabel: "McInnes, Healy & Melville (2018)",
+    title:
+      "UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction",
+    authors: "Leland McInnes, John Healy & James Melville",
+    year: "2018",
+    publisherOrVenue: "arXiv:1802.03426",
+    url: "https://arxiv.org/abs/1802.03426",
+    accessNote: "Preprint abierto en arXiv (v3, sep. 2020).",
+    summary:
+      "Construye un grafo difuso de vecinos locales para proyectar datos de alta dimensión preservando tanto estructura local como parte de la global.",
+  },
+  {
+    id: "liu-2008",
+    kind: "paper",
+    shortLabel: "Liu, Ting & Zhou (2008)",
+    title: "Isolation Forest",
+    authors: "Fei Tony Liu, Kai Ming Ting & Zhi-Hua Zhou",
+    year: "2008",
+    publisherOrVenue: "ICDM 2008 (IEEE)",
+    url: "https://cs.nju.edu.cn/zhouzh/zhouzh.files/publication/icdm08b.pdf",
+    accessNote: "PDF abierto publicado por los autores.",
+    summary:
+      "Propone detectar anomalías aislando observaciones mediante particiones aleatorias en árboles, explotando que los puntos atípicos requieren caminos más cortos.",
+  },
+  {
+    id: "mikolov-2013",
+    kind: "paper",
+    shortLabel: "Mikolov et al. (2013)",
+    title: "Efficient Estimation of Word Representations in Vector Space",
+    authors: "Tomas Mikolov, Kai Chen, Greg Corrado & Jeffrey Dean",
+    year: "2013",
+    publisherOrVenue: "arXiv:1301.3781",
+    url: "https://arxiv.org/abs/1301.3781",
+    accessNote: "Preprint abierto en arXiv.",
+    summary:
+      "Introduce las arquitecturas CBOW y Skip-gram (Word2Vec) para aprender embeddings densos de palabras donde la similitud semántica se mide con distancia coseno.",
+  },
+  {
+    id: "vaswani-2017",
+    kind: "paper",
+    shortLabel: "Vaswani et al. (2017)",
+    title: "Attention Is All You Need",
+    authors:
+      "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser & Illia Polosukhin",
+    year: "2017",
+    publisherOrVenue: "NeurIPS 2017 (arXiv:1706.03762)",
+    url: "https://arxiv.org/abs/1706.03762",
+    accessNote: "Preprint abierto en arXiv (v7, ago. 2023).",
+    summary:
+      "Define la arquitectura Transformer basada únicamente en mecanismos de atención escalada por producto punto (Query, Key, Value), atención multicabeza y codificación posicional.",
+  },
+  {
+    id: "hochreiter-schmidhuber-1997",
+    kind: "paper",
+    shortLabel: "Hochreiter & Schmidhuber (1997)",
+    title: "Long Short-Term Memory",
+    authors: "Sepp Hochreiter & Jürgen Schmidhuber",
+    year: "1997",
+    publisherOrVenue: "Neural Computation 9(8): 1735–1780 (MIT Press)",
+    doi: "10.1162/neco.1997.9.8.1735",
+    url: "https://direct.mit.edu/neco/article/9/8/1735/6109/Long-Short-Term-Memory",
+    accessNote:
+      "Ficha y DOI verificados; contenido auditado en paralelo con AIMA (4ª ed.) §21.6.2 y §24.2.3.",
+    summary:
+      "Artículo original de las celdas LSTM, diseñadas para conservar información a largo plazo y mitigar el desvanecimiento y explosión del gradiente en secuencias.",
+  },
+];
+
+const SOURCE_MAP = new Map<SourceId, ReferenceSource>(
+  SOURCES.map((source) => [source.id, source])
+);
+
+/**
+ * Citas verificadas por laboratorio (`/tema/[slug]`).
+ * Se puebla durante las sub-fases 6.2 (Módulos 1–4) y 6.3 (Módulos 5–8).
+ */
+export const TOPIC_CITATIONS: Record<string, CitationEntry[]> = {};
+
+/**
+ * Citas verificadas por concepto del Léxico Visual (`src/data/concepts.ts`).
+ * Se puebla durante la sub-fase 6.4.
+ */
+export const CONCEPT_CITATIONS: Record<string, CitationEntry[]> = {};
+
+export function getSourceById(id: SourceId): ReferenceSource | undefined {
+  return SOURCE_MAP.get(id);
+}
+
+export function getSourcesByKind(kind: SourceKind): ReferenceSource[] {
+  return SOURCES.filter((source) => source.kind === kind);
+}
+
+function resolveCitations(entries: CitationEntry[] | undefined): ResolvedCitation[] {
+  if (!entries || entries.length === 0) return [];
+  const resolved: ResolvedCitation[] = [];
+  for (const entry of entries) {
+    const source = SOURCE_MAP.get(entry.sourceId);
+    if (source) {
+      resolved.push({ ...entry, source });
+    }
+  }
+  return resolved;
+}
+
+export function getCitationsForTopic(slug: string): ResolvedCitation[] {
+  return resolveCitations(TOPIC_CITATIONS[slug]);
+}
+
+export function getCitationsForConcept(conceptId: string): ResolvedCitation[] {
+  return resolveCitations(CONCEPT_CITATIONS[conceptId]);
+}
+
+export function getTopicSlugsForSource(sourceId: SourceId): string[] {
+  return Object.entries(TOPIC_CITATIONS)
+    .filter(([, entries]) => entries.some((entry) => entry.sourceId === sourceId))
+    .map(([slug]) => slug);
+}
+
+export function getConceptIdsForSource(sourceId: SourceId): string[] {
+  return Object.entries(CONCEPT_CITATIONS)
+    .filter(([, entries]) => entries.some((entry) => entry.sourceId === sourceId))
+    .map(([conceptId]) => conceptId);
+}
