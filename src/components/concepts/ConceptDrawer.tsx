@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Briefcase, X } from "lucide-react";
 import { useConceptStore } from "@/store/useConceptStore";
+import { useProgressStore } from "@/store/useProgressStore";
 import {
   getConceptById,
   getFamilyById,
@@ -23,6 +24,9 @@ export function ConceptDrawer() {
   const navigateToConcept = useConceptStore((state) => state.navigateToConcept);
   const goBack = useConceptStore((state) => state.goBack);
   const closeConcept = useConceptStore((state) => state.closeConcept);
+  const markConceptExplored = useProgressStore(
+    (state) => state.markConceptExplored
+  );
 
   const concept = activeConceptId ? getConceptById(activeConceptId) : undefined;
   const family = concept ? getFamilyById(concept.family) : undefined;
@@ -31,12 +35,13 @@ export function ConceptDrawer() {
 
   useEffect(() => {
     if (!activeConceptId) return;
+    markConceptExplored(activeConceptId);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeConcept();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeConceptId, closeConcept]);
+  }, [activeConceptId, closeConcept, markConceptExplored]);
 
   return (
     <AnimatePresence>

@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     siteName: "Gradiente Lab",
     title: "Gradiente Lab — Inteligencia Artificial y Machine Learning Visual",
     description:
-      "16 laboratorios interactivos, Modo Versus comparador y Léxico Visual ejecutados 100% en tu navegador.",
+      "38 laboratorios interactivos, 14 casos reales con ejercicios, Modo Versus comparador y Léxico Visual ejecutados 100% en tu navegador.",
   },
 };
 

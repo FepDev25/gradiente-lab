@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, Briefcase, FlaskConical, Layers, Swords } from "lucide-react";
 import { CasesPreview } from "@/components/home/CasesPreview";
+import { ContinueBanner } from "@/components/home/ContinueBanner";
 import { HeroPlayground } from "@/components/home/HeroPlayground";
 import { KnowledgeMap } from "@/components/home/KnowledgeMap";
 import { LexiconPreview } from "@/components/home/LexiconPreview";
@@ -45,6 +46,7 @@ export default function HomePage() {
         </div>
       </section>
       <div className="mx-auto max-w-7xl space-y-18 px-4 py-12 sm:px-6 lg:px-8">
+        <ContinueBanner/>
         <KnowledgeMap/>
         <CasesPreview/>
         <LexiconPreview/>
