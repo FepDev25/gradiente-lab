@@ -397,6 +397,163 @@ export function OctopusPropGraphic({ prop }: { prop: OctopusProp }) {
         </g>
       );
 
+    case "references":
+      return (
+        <g aria-hidden="true">
+          {/* Ficha / paper científico detrás de los libros */}
+          <g className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:-translate-y-2">
+            <rect
+              x="174"
+              y="34"
+              width="46"
+              height="54"
+              rx="5"
+              fill="var(--bg-surface)"
+              stroke="var(--ink-primary)"
+              strokeWidth="2"
+            />
+            <rect
+              x="181"
+              y="42"
+              width="14"
+              height="5"
+              rx="2"
+              fill="var(--data-a)"
+            />
+            <line
+              x1="181"
+              y1="54"
+              x2="213"
+              y2="54"
+              stroke="var(--ink-primary)"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeOpacity="0.65"
+            />
+            <line
+              x1="181"
+              y1="62"
+              x2="209"
+              y2="62"
+              stroke="var(--ink-primary)"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeOpacity="0.5"
+            />
+            <line
+              x1="181"
+              y1="70"
+              x2="203"
+              y2="70"
+              stroke="var(--ink-primary)"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeOpacity="0.5"
+            />
+          </g>
+
+          {/* Libro inferior (azul cobalto) */}
+          <rect
+            x="160"
+            y="98"
+            width="76"
+            height="19"
+            rx="4.5"
+            fill="var(--data-a-soft)"
+            stroke="var(--ink-primary)"
+            strokeWidth="2.1"
+          />
+          <rect
+            x="160"
+            y="98"
+            width="15"
+            height="19"
+            rx="4.5"
+            fill="var(--data-a)"
+            stroke="var(--ink-primary)"
+            strokeWidth="2.1"
+          />
+          <line
+            x1="183"
+            y1="107.5"
+            x2="226"
+            y2="107.5"
+            stroke="var(--data-a)"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeOpacity="0.65"
+          />
+
+          {/* Libro superior (ámbar) */}
+          <rect
+            x="168"
+            y="80"
+            width="66"
+            height="18"
+            rx="4.5"
+            fill="var(--data-b-soft)"
+            stroke="var(--ink-primary)"
+            strokeWidth="2.1"
+          />
+          <rect
+            x="168"
+            y="80"
+            width="14"
+            height="18"
+            rx="4.5"
+            fill="var(--data-b)"
+            stroke="var(--ink-primary)"
+            strokeWidth="2.1"
+          />
+          <line
+            x1="190"
+            y1="89"
+            x2="225"
+            y2="89"
+            stroke="var(--data-b)"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeOpacity="0.65"
+          />
+
+          {/* Marcapáginas carmesí */}
+          <path
+            d="M214 98 L214 111 L218.5 107.5 L223 111 L223 98 Z"
+            fill="var(--data-err)"
+            stroke="var(--ink-primary)"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+
+          {/* Sello esmeralda de verificación */}
+          <g
+            style={{ transformOrigin: "224px 48px" }}
+            className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:rotate-6"
+          >
+            <circle
+              cx="224"
+              cy="48"
+              r="12"
+              fill="var(--data-ok-soft)"
+              stroke="var(--data-ok)"
+              strokeWidth="2.1"
+            />
+            <path
+              d="M218.8 48.2 L222.4 51.8 L229.4 44.6"
+              fill="none"
+              stroke="var(--data-ok)"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
+
+          {/* Destellos editoriales */}
+          <MascotSparkle x={163} y={44} size={4.2} color="var(--data-a)" />
+          <MascotSparkle x={242} y={70} size={3.9} color="var(--data-ok)" />
+        </g>
+      );
+
     /* ─── Fase 2: Diferenciación de laboratorios (15) ─── */
     case "axes":
       return (

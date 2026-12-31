@@ -24,6 +24,7 @@ export type OctopusProp =
   | "compass"
   | "briefcase"
   | "book"
+  | "references"
   // Diferenciación de laboratorios (Fase 2)
   | "axes"
   | "target"
@@ -118,6 +119,7 @@ export const MASCOT_PROP_LABELS: Record<OctopusProp, string> = {
   compass: "Rutas · Mapa y brújula",
   briefcase: "Casos reales · Maletín y métrica",
   book: "Léxico visual · Libro abierto",
+  references: "Referencias · Libros apilados, ficha y sello verificado",
   axes: "Ejes vectoriales",
   target: "Bias vs. Variance · Diana",
   gauge: "Pérdida y métricas · Medidor",

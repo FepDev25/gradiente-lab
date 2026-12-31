@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { OctopusMascot } from "@/components/mascot/OctopusMascot";
 import { ReferencesCatalog } from "@/components/references/ReferencesCatalog";
 import {
   CONCEPT_CITATIONS,
@@ -39,18 +40,26 @@ export default function ReferenciasPage() {
           <span>Inicio</span>
         </Link>
 
-        <div className="max-w-3xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-data-a">
-            Trazabilidad científica
-          </p>
-          <h1 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
-            Referencias y bibliografía verificada
-          </h1>
-          <p className="text-base sm:text-lg leading-relaxed text-ink-secondary text-pretty">
-            Cada laboratorio, guía teórica y concepto del Léxico Visual cita
-            directamente los libros de texto y artículos fundacionales contra los
-            que fue auditado.
-          </p>
+        <div className="group flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-wider text-data-a">
+              Trazabilidad científica
+            </p>
+            <h1 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
+              Referencias y bibliografía verificada
+            </h1>
+            <p className="text-base sm:text-lg leading-relaxed text-ink-secondary text-pretty">
+              Cada laboratorio, guía teórica y concepto del Léxico Visual cita
+              directamente los libros de texto y artículos fundacionales contra
+              los que fue auditado.
+            </p>
+          </div>
+          <OctopusMascot
+            prop="references"
+            followCursor
+            className="hidden h-24 w-40 shrink-0 sm:block"
+            ariaLabel="Mascota pulpito de Referencias con libros y sello de bibliografía verificada"
+          />
         </div>
 
         {/* Resumen numérico */}
