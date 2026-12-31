@@ -244,7 +244,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center px-4 pt-[12vh]"
+      className="fixed inset-0 z-[70] flex items-start justify-center px-3 pt-3 sm:px-4 sm:pt-[12vh]"
       role="dialog"
       aria-modal="true"
       aria-label="Buscador global"
@@ -277,7 +277,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
           </button>
         </div>
 
-        <div className="max-h-[55vh] overflow-y-auto p-2 space-y-1">
+        <div className="max-h-[70dvh] sm:max-h-[55vh] overflow-y-auto p-2 space-y-1">
           {results.length === 0 ? (
             <div className="px-4 py-8 text-center text-sm text-ink-muted">
               No se encontraron resultados para «{query}».
@@ -333,7 +333,7 @@ export function GlobalSearchModal({ open, onClose }: GlobalSearchModalProps) {
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-line bg-canvas px-4 py-2 text-[11px] text-ink-muted font-mono-tabular">
+        <div className="hidden sm:flex items-center justify-between border-t border-line bg-canvas px-4 py-2 text-[11px] text-ink-muted font-mono-tabular">
           <span>↑↓ navegar · Enter abrir · Esc cerrar</span>
           <span>⌘K / Ctrl+K</span>
         </div>

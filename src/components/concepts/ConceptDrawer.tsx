@@ -72,7 +72,7 @@ export function ConceptDrawer() {
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             className="lexicon relative z-10 flex h-full w-full max-w-xl flex-col border-l border-line bg-surface shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
+            <div className="flex items-start justify-between gap-4 border-b border-line px-4 py-3.5 sm:px-6 sm:py-5">
               <div className="min-w-0">
                 {previousConcept && (
                   <button
@@ -93,7 +93,7 @@ export function ConceptDrawer() {
                 )}
                 <h2
                   id="concept-drawer-title"
-                  className="mt-1 font-editorial text-3xl font-semibold text-ink leading-tight"
+                  className="mt-1 font-editorial text-2xl sm:text-3xl font-semibold text-ink leading-tight"
                 >
                   {concept.term}
                 </h2>
@@ -105,7 +105,7 @@ export function ConceptDrawer() {
                 type="button"
                 onClick={closeConcept}
                 aria-label="Cerrar panel de concepto"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line text-ink-secondary hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-a"
+                className="inline-flex h-9 w-9 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-lg border border-line text-ink-secondary hover:bg-subtle hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-a"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -118,7 +118,7 @@ export function ConceptDrawer() {
               onClose={closeConcept}
             />
 
-            <div className="border-t border-line bg-canvas px-6 py-3.5 flex items-center justify-between">
+            <div className="border-t border-line bg-canvas px-4 py-3 sm:px-6 sm:py-3.5 flex items-center justify-between">
               <Link
                 href="/conceptos"
                 onClick={closeConcept}
@@ -126,7 +126,7 @@ export function ConceptDrawer() {
               >
                 Abrir Léxico Visual completo →
               </Link>
-              <span className="font-mono-tabular text-[11px] text-ink-muted">
+              <span className="hidden sm:inline font-mono-tabular text-[11px] text-ink-muted">
                 Esc
               </span>
             </div>
@@ -184,7 +184,7 @@ function ConceptDrawerBody({
   return (
     <div
       ref={scrollRef}
-      className="flex-1 overflow-y-auto px-6 py-5 space-y-6"
+      className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5 space-y-6"
     >
       {hasDeepDive && (
         <div

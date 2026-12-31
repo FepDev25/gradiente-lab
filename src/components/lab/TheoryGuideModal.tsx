@@ -95,7 +95,7 @@ export function TheoryGuideModal({
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="theory-guide-title"
@@ -132,30 +132,19 @@ export function TheoryGuideModal({
               duration: prefersReducedMotion ? 0 : 0.28,
               ease: EASE_EDITORIAL,
             }}
-            className="relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+            className="relative z-10 flex h-dvh sm:h-auto sm:max-h-[90dvh] w-full max-w-3xl flex-col overflow-hidden rounded-none sm:rounded-2xl border-0 sm:border border-line bg-surface shadow-2xl"
           >
-            {/* Cabecera sticky */}
-            <div className="shrink-0 border-b border-line bg-surface px-5 pt-4 pb-3 sm:px-7 sm:pt-5">
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="font-semibold uppercase tracking-wider text-data-a">
-                      {moduleLabel} · Guía teórica
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono-tabular text-xs text-ink-secondary">
-                      <Clock className="h-3 w-3 text-ink-muted" aria-hidden="true" />
-                      ~{guide.readingMinutes} min
-                    </span>
-                  </div>
-                  <h2
-                    id="theory-guide-title"
-                    className="mt-1.5 font-editorial text-2xl sm:text-3xl font-semibold text-ink leading-tight text-balance"
-                  >
-                    {topicTitle}
-                  </h2>
-                  <p className="mt-1 text-sm text-ink-secondary leading-relaxed">
-                    {guide.subtitle}
-                  </p>
+            {/* Cabecera fija compacta */}
+            <div className="shrink-0 border-b border-line bg-surface px-4 pt-3 pb-2 sm:px-7 sm:pt-4">
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2 text-xs">
+                  <span className="truncate font-semibold uppercase tracking-wider text-data-a">
+                    {moduleLabel} · Guía teórica
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono-tabular text-xs text-ink-secondary">
+                    <Clock className="h-3 w-3 text-ink-muted" aria-hidden="true" />
+                    ~{guide.readingMinutes} min
+                  </span>
                 </div>
 
                 <button
@@ -170,7 +159,7 @@ export function TheoryGuideModal({
 
               <nav
                 aria-label="Secciones de la guía"
-                className="-mx-1 mt-4 flex items-center gap-1 overflow-x-auto px-1 pb-0.5"
+                className="-mx-1 mt-2.5 flex items-center gap-1 overflow-x-auto px-1 pb-0.5"
               >
                 {sections.map((section, index) => (
                   <button
@@ -191,8 +180,19 @@ export function TheoryGuideModal({
             {/* Cuerpo scrollable */}
             <div
               ref={scrollContainerRef}
-              className="flex-1 overflow-y-auto px-5 py-6 sm:px-7 space-y-10"
+              className="flex-1 overflow-y-auto px-4 py-5 sm:px-7 sm:py-6 space-y-8 sm:space-y-10"
             >
+              <header className="border-b border-line pb-5 space-y-2">
+                <h2
+                  id="theory-guide-title"
+                  className="font-editorial text-2xl sm:text-4xl font-semibold text-ink leading-tight text-balance"
+                >
+                  {topicTitle}
+                </h2>
+                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed text-pretty">
+                  {guide.subtitle}
+                </p>
+              </header>
               {/* Sección 1: ¿Qué problema resuelve? */}
               <section id="guia-problema" className="scroll-mt-4 space-y-3">
                 <h3 className="font-editorial text-xl sm:text-2xl font-semibold text-ink">
@@ -233,11 +233,11 @@ export function TheoryGuideModal({
                         </h4>
                       </div>
                       {step.latex && (
-                        <div className="rounded-lg border border-line bg-canvas px-3 py-2 text-ink">
+                        <div className="overflow-x-auto rounded-lg border border-line bg-canvas px-3 py-2 text-ink">
                           <MathFormula latex={step.latex} display />
                         </div>
                       )}
-                      <p className="text-sm leading-relaxed text-ink-secondary pl-9 text-pretty">
+                      <p className="text-sm leading-relaxed text-ink-secondary sm:pl-9 text-pretty">
                         {step.detail}
                       </p>
                     </li>
@@ -259,7 +259,7 @@ export function TheoryGuideModal({
                   3. La fórmula desarmada pieza por pieza
                 </h3>
 
-                <div className="rounded-2xl border border-line bg-canvas px-4 py-5 sm:px-6 text-ink">
+                <div className="overflow-x-auto rounded-2xl border border-line bg-canvas px-4 py-5 sm:px-6 text-ink">
                   <MathFormula latex={guide.formulaBreakdown.mainLatex} display />
                 </div>
 

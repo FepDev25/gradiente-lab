@@ -42,7 +42,7 @@ export function Navbar() {
           </svg>
           <span className="font-editorial pt-1 text-[1.55rem] sm:text-[1.7rem] font-semibold tracking-tight whitespace-nowrap">Gradiente <span className="text-data-a">Lab</span></span>
         </Link>
-        <nav aria-label="Principal" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col bg-surface p-4 shadow-md lg:static lg:flex lg:flex-row lg:gap-1 xl:gap-2 lg:p-0 lg:shadow-none`}>
+        <nav aria-label="Principal" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-line bg-surface p-4 shadow-md lg:static lg:flex lg:flex-row lg:gap-1 xl:gap-2 lg:border-b-0 lg:p-0 lg:shadow-none`}>
           {links.map(({href, label, icon: Icon}) => {
             const active =
               href === "/#mapa"
