@@ -315,7 +315,101 @@ const SOURCE_MAP = new Map<SourceId, ReferenceSource>(
  * Citas verificadas por laboratorio (`/tema/[slug]`).
  * Se puebla durante las sub-fases 6.2 (Módulos 1–4) y 6.3 (Módulos 5–8).
  */
-export const TOPIC_CITATIONS: Record<string, CitationEntry[]> = {};
+export const TOPIC_CITATIONS: Record<string, CitationEntry[]> = {
+  // Módulo 1: Fundamentos (6 temas)
+  introduccion: [
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 1, §1.1, pp. 1–4",
+      note: "Define qué es la inteligencia artificial y los enfoques de pensamiento y actuación humana frente a racionalidad.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.1, pp. 651–653",
+      note: "Explica por qué un programa aprende de ejemplos en lugar de codificar reglas fijas y presenta los tipos de aprendizaje.",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 2, §2.1, pp. 15–17",
+      note: "Introduce el marco supervisado y no supervisado junto con la idea de estimar la relación f entre entradas y salida.",
+    },
+  ],
+  "espacio-features": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 2, §2.1, pp. 15–17",
+      note: "Formaliza las observaciones y predictores (features) como entradas numéricas para estimar la función objetivo.",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 6, §6.2.1, p. 242",
+      note: "Justifica por qué estandarizar variables antes de métodos sensibles a la escala evita que las unidades distorsionen el ajuste.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 2, §2.2, pp. 9–11",
+      note: "Presenta la representación vectorial de variables cuantitativas y cualitativas en el espacio de entrada.",
+    },
+  ],
+  "funciones-perdida": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 5, §5.3–5.7, pp. 61–72",
+      note: "Deriva el error cuadrático (regresión) y la entropía cruzada binaria/multiclase, mostrando su equivalencia con la log-verosimilitud negativa.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.4.2, pp. 669–671",
+      note: "Conecta el error empírico con funciones de pérdida (loss) que cuantifican el coste real de cada equivocación.",
+    },
+  ],
+  "descenso-gradiente": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 6, §6.1–6.4, pp. 77–90",
+      note: "Desarrolla descenso de gradiente por lotes, SGD, Momentum y Adam junto con el papel de la tasa de aprendizaje.",
+    },
+    {
+      sourceId: "kingma-ba-2014",
+      location: "Algoritmo 1 y §2–3, pp. 2–3",
+      note: "Define las reglas de actualización adaptativa de primer y segundo momento y la corrección de sesgo en Adam.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.6.2, pp. 677–679",
+      note: "Explica el descenso de gradiente paso a paso aplicado a la minimización de la pérdida cuadrática.",
+    },
+  ],
+  "bias-variance": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 2, §2.2.2, pp. 31–34",
+      note: "Introduce el compromiso entre sesgo al cuadrado, varianza y error irreducible en forma de curva en U.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 7, §7.2–7.3, pp. 219–225",
+      note: "Formaliza la descomposición exacta del error de predicción esperado y la diferencia entre error de entrenamiento y de prueba.",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 5, §5.1.3–5.1.4, pp. 206–209",
+      note: "Analiza la validación cruzada k-fold y su propio compromiso entre sesgo y varianza al estimar el error fuera de muestra.",
+    },
+  ],
+  "metricas-evaluacion": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 4, §4.4.2, Tablas 4.4–4.7 y Fig. 4.8, pp. 152–156",
+      note: "Define matriz de confusión, sensibilidad (Recall), valor predictivo positivo (Precision), trampa de la exactitud en clases desbalanceadas y curva ROC.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.9.3, p. 710",
+      note: "Explica el compromiso entre falsos positivos y falsos negativos, la curva ROC, el resumen AUC y la matriz de confusión.",
+    },
+  ],
+};
 
 /**
  * Citas verificadas por concepto del Léxico Visual (`src/data/concepts.ts`).

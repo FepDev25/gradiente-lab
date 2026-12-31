@@ -196,7 +196,7 @@ export const FUNDAMENTOS_GUIDES: GuideDefinition[] = [
             "Se divide por n para obtener un promedio comparable aunque cambie el tamaño del dataset.",
         },
       ],
-      note: "Al tomar la raíz cuadrada de MSE se obtiene RMSE, que vuelve a estar en las mismas unidades que y (por ejemplo, dólares o grados). En clasificación binaria no se usa MSE sino entropía cruzada (log-loss).",
+      note: "Al tomar la raíz cuadrada de MSE se obtiene RMSE, que vuelve a estar en las mismas unidades que y (por ejemplo, dólares o grados). En clasificación no se usa MSE sino entropía cruzada (log-loss), que equivale a minimizar la log-verosimilitud negativa del modelo.",
     },
     diagramId: "funciones-perdida",
     diagramCaption:
