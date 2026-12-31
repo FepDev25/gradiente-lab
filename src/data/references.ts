@@ -914,7 +914,493 @@ export const TOPIC_CITATIONS: Record<string, CitationEntry[]> = {
  * Citas verificadas por concepto del Léxico Visual (`src/data/concepts.ts`).
  * Se puebla durante la sub-fase 6.4.
  */
-export const CONCEPT_CITATIONS: Record<string, CitationEntry[]> = {};
+export const CONCEPT_CITATIONS: Record<string, CitationEntry[]> = {
+  // 1. Datos y Geometría (10)
+  "dato-feature": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 2, §2.1, pp. 15–17",
+      note: "Distingue entre observaciones, variables predictoras (features) y variable respuesta (etiqueta).",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 2, §2.2, pp. 9–11",
+      note: "Clasifica los tipos de variables de entrada y salida en aprendizaje supervisado.",
+    },
+  ],
+  "vector-espacio": [
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 2, §2.2–2.3, pp. 9–14",
+      note: "Representa cada observación como un punto en el espacio vectorial de características.",
+    },
+    {
+      sourceId: "udl-2023",
+      location: "Apéndice B, §B.3, pp. 443–446",
+      note: "Repasa la notación de vectores, matrices y tensores usada en aprendizaje automático.",
+    },
+  ],
+  "producto-punto": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 12, §12.2, pp. 208–212",
+      note: "Emplea el producto punto como medida de alineación entre vectores en capas de atención.",
+    },
+    {
+      sourceId: "udl-2023",
+      location: "Apéndice B, §B.3, pp. 443–446",
+      note: "Resume la definición algebraica y matricial del producto interno.",
+    },
+  ],
+  "kernel-trick": [
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.7.6, pp. 695–696",
+      note: "Explica cómo evaluar productos punto en espacios de mayor dimensión mediante funciones kernel sin calcular la proyección.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 12, §12.3.3, pp. 428–430",
+      note: "Formaliza el vínculo entre kernels positivos definidos y espacios de características inducidos.",
+    },
+  ],
+  "maldicion-dimensionalidad": [
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 2, §2.5, Fig. 2.6, pp. 22–25",
+      note: "Ilustra cómo la arista del subcubo con 10% del volumen crece como l = 0,1^(1/d) al aumentar la dimensión.",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 3, §3.5, pp. 114–116",
+      note: "Muestra por qué los métodos locales como KNN se degradan rápidamente en espacios de alta dimensión.",
+    },
+  ],
+  "distancia-euclidiana": [
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.7.1, pp. 687–688",
+      note: "Presenta la norma L2 (distancia euclidiana) dentro de la familia de distancias de Minkowski.",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 12, §12.4.1, pp. 521–522",
+      note: "Utiliza la distancia euclidiana al cuadrado para medir disimilitud dentro de cada clúster en K-Means.",
+    },
+  ],
+  "distancia-manhattan": [
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.7.1, pp. 687–688",
+      note: "Define la distancia Manhattan (L1) como caso p = 1 de la métrica de Minkowski y la contrasta con L2.",
+    },
+  ],
+  "similitud-coseno": [
+    {
+      sourceId: "mikolov-2013",
+      location: "§4, p. 5",
+      note: "Aplica distancia coseno para medir cercanía semántica entre embeddings de palabras ignorando su norma.",
+    },
+  ],
+  normalizacion: [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 6, §6.2.1, p. 242 · Cap. 12, §12.2.4, pp. 512–513",
+      note: "Explica por qué estandarizar cada variable evita que las unidades dominen la regularización o PCA.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 3, §3.4.1, p. 63",
+      note: "Indica la necesidad de estandarizar predictores antes de penalizar coeficientes en Ridge.",
+    },
+  ],
+  outlier: [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 3, §3.3.3, pp. 100–105",
+      note: "Analiza el efecto de los valores atípicos y puntos de alto apalancamiento sobre ajustes por mínimos cuadrados.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 10, §10.6, pp. 349–352",
+      note: "Compara la sensibilidad a outliers de las pérdidas cuadrática, absoluta y Huber.",
+    },
+  ],
+
+  // 2. Cálculo y Optimización (6)
+  "derivada-pendiente": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 6, §6.1, pp. 77–83 · Cap. 7, §7.2, pp. 97–100",
+      note: "Define la sensibilidad local de la pérdida respecto a cada parámetro como base de la optimización.",
+    },
+  ],
+  gradiente: [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 6, §6.1, pp. 77–83",
+      note: "Introduce el vector gradiente y la regla de actualización opuesta a su dirección para reducir la pérdida.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.6.2, pp. 677–679",
+      note: "Ilustra el uso del gradiente para minimizar el error empírico en regresión lineal.",
+    },
+  ],
+  "learning-rate": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 6, §6.1–6.5, pp. 78, 84–86, 91",
+      note: "Analiza cómo el tamaño de paso α equilibra velocidad de convergencia frente a oscilación o divergencia.",
+    },
+  ],
+  "funcion-perdida": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 5, §5.1–5.3, pp. 56–64",
+      note: "Deriva funciones de pérdida como MSE desde el principio de máxima verosimilitud.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.4.2, pp. 669–671",
+      note: "Formaliza la pérdida como medida numérica del coste de una predicción incorrecta.",
+    },
+  ],
+  "entropia-cruzada": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 5, §5.4–5.7, pp. 64–72",
+      note: "Deriva la entropía cruzada binaria y multiclase y muestra su equivalencia con la log-verosimilitud negativa.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 9, §9.2.3, p. 309",
+      note: "Define la devianza o entropía cruzada como medida de impureza y error probabilístico en clasificación.",
+    },
+  ],
+  "minimo-local-global": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 6, §6.1, pp. 77–83",
+      note: "Distingue entre funciones convexas (mínimo único) y paisajes no convexos con múltiples mínimos locales y puntos de silla.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 11, §11.5.5, p. 400",
+      note: "Discute la presencia de múltiples mínimos locales al entrenar redes neuronales.",
+    },
+  ],
+
+  // 3. Mecánica de Aprendizaje (9)
+  "parametro-hiperparametro": [
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.4.4, pp. 671–672",
+      note: "Separa los parámetros ajustados con datos de entrenamiento de los hiperparámetros sintonizados en validación.",
+    },
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 8, §8.5, p. 132",
+      note: "Describe la búsqueda de hiperparámetros de arquitectura y entrenamiento fuera del bucle de optimización.",
+    },
+  ],
+  "train-val-test": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 5, §5.1.1, pp. 202–204",
+      note: "Introduce la separación en entrenamiento y validación para estimar el error fuera de muestra.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 7, §7.2, pp. 219–222",
+      note: "Define el rol diferenciado de los conjuntos de entrenamiento, validación y prueba.",
+    },
+  ],
+  "validacion-cruzada": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 5, §5.1.3–5.1.4, pp. 206–209",
+      note: "Explica la validación cruzada k-fold y el compromiso sesgo–varianza según la elección de k.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 7, §7.10, pp. 241–249",
+      note: "Desarrolla propiedades prácticas y errores habituales al aplicar validación cruzada.",
+    },
+  ],
+  bootstrap: [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 5, §5.2, pp. 212–215",
+      note: "Presenta el muestreo con reemplazo para cuantificar incertidumbre y generar conjuntos diversos.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 7, §7.11, pp. 249–254",
+      note: "Formaliza el método bootstrap y la probabilidad asintótica (~36,8%) de observaciones fuera de muestra (OOB).",
+    },
+  ],
+  "overfitting-underfitting": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 2, §2.2.1, pp. 28–31",
+      note: "Contrasta el ajuste insuficiente con la memorización del ruido cuando crece la flexibilidad del modelo.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.3.4, pp. 663–664",
+      note: "Ilustra cómo el sobreajuste aparece al capturar coincidencias espurias en datos de entrenamiento.",
+    },
+  ],
+  "sesgo-varianza": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 2, §2.2.2, pp. 31–34",
+      note: "Explica la descomposición del error de prueba en sesgo², varianza y error irreducible.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 7, §7.3, pp. 223–225",
+      note: "Deriva formalmente el compromiso sesgo–varianza bajo pérdida cuadrática.",
+    },
+  ],
+  "frontera-decision": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 2, §2.2.3, pp. 34–40 · Cap. 9, §9.1–9.3, pp. 367–381",
+      note: "Muestra fronteras lineales y no lineales (KNN, Bayes óptimo y SVM) separando regiones de clase.",
+    },
+  ],
+  "sigmoide-softmax": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 5, §5.4–5.6, pp. 64–69",
+      note: "Define la sigmoide logística (binaria) y softmax (multiclase) para mapear logits a probabilidades válidas.",
+    },
+  ],
+  regularizacion: [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 6, §6.2, pp. 240–248",
+      note: "Compara penalizaciones L2 (Ridge) y L1 (Lasso) para controlar la magnitud de los coeficientes.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.4.3, p. 671",
+      note: "Introduce la penalización de complejidad añadida a la función de pérdida para mejorar generalización.",
+    },
+  ],
+
+  // 4. Probabilidad y Estadística (5)
+  "distribucion-normal": [
+    {
+      sourceId: "udl-2023",
+      location: "Apéndice C, §C.3, pp. 457–460",
+      note: "Presenta la densidad gaussiana univariada y multivariada junto con el papel de μ y σ².",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 4, §4.4.1, pp. 147–149",
+      note: "Aplica la distribución normal para modelar densidades condicionales por clase en LDA.",
+    },
+  ],
+  "varianza-desviacion": [
+    {
+      sourceId: "udl-2023",
+      location: "Apéndice C, §C.2, pp. 453–457",
+      note: "Define esperanza, varianza y desviación estándar como medidas de dispersión de una variable aleatoria.",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 2, §2.2.2, pp. 31–34",
+      note: "Relaciona la varianza de una estimación con la sensibilidad al conjunto de entrenamiento.",
+    },
+  ],
+  "covarianza-correlacion": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 4, §4.4.2, pp. 149–150 · Cap. 12, §12.4.3, pp. 526–529",
+      note: "Define la matriz de covarianza multivariada y compara disimilitud basada en correlación frente a distancia.",
+    },
+  ],
+  "probabilidad-bayes": [
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 12, §12.5, pp. 399–402",
+      note: "Deriva el Teorema de Bayes y explica cómo combinar evidencia previa y verosimilitud.",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 4, §4.4, pp. 145–147",
+      note: "Aplica el Teorema de Bayes para convertir densidades por clase en probabilidades posteriores.",
+    },
+  ],
+  "entropia-gini": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 8, §8.1.2, pp. 337–340",
+      note: "Define impureza de Gini y entropía cruzada para medir la mezcla de clases en nodos de árboles.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 9, §9.2.3, pp. 308–311",
+      note: "Compara geométricamente el índice de Gini, la entropía y el error de clasificación en nodos binarios.",
+    },
+  ],
+
+  // 5. Métricas de Evaluación (5)
+  "matriz-confusion": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 4, §4.4.2, Tablas 4.4–4.6, pp. 152–156",
+      note: "Desglosa verdaderos/falsos positivos y negativos y muestra qué oculta la exactitud global.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.9.3, p. 710",
+      note: "Presenta la matriz de confusión como herramienta de diagnóstico por clase.",
+    },
+  ],
+  "precision-recall-f1": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 4, Tabla 4.7, p. 156",
+      note: "Define formalmente sensibilidad (Recall = TP/P) y valor predictivo positivo (Precision = TP/P*).",
+    },
+  ],
+  "roc-auc": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 4, Fig. 4.8, p. 155",
+      note: "Explica la curva ROC recorriendo todos los umbrales posibles y su área bajo la curva (AUC).",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.9.3, p. 710",
+      note: "Resume el uso de AUC como métrica única para comparar clasificadores antes de elegir el umbral.",
+    },
+  ],
+  "rmse-r2": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 3, §3.1.3, pp. 75–80",
+      note: "Define el error estándar residual (RSE) y el coeficiente de determinación R² como proporción de varianza explicada.",
+    },
+    {
+      sourceId: "fpp3",
+      location: "Cap. 5, §5.8",
+      url: "https://otexts.com/fpp3/toolbox.html#sec-accuracy",
+      note: "Define RMSE (raíz del error cuadrático medio) y MAE para evaluar errores puntuales en las mismas unidades de la serie.",
+    },
+  ],
+  "inercia-silueta": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 12, §12.4.1, pp. 521–524",
+      note: "Define la variación total interna (inercia / WCSS) minimizada por K-Means (nota: el coeficiente de silueta no se trata en este libro).",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 14, §14.3.6, pp. 509–510",
+      note: "Analiza la caída monótona de la suma de cuadrados intra-clúster al aumentar K (no incluye coeficiente de silueta).",
+    },
+  ],
+
+  // 6. Redes, Secuencias y Agentes (8)
+  "regla-cadena": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 7, §7.2–7.4, pp. 101–107",
+      note: "Muestra cómo encadenar derivadas locales mediante la regla de la cadena para calcular gradientes en redes profundas.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 21, §21.1.2, pp. 754–756",
+      note: "Deriva los gradientes de una red neuronal aplicando la regla de la cadena paso a paso.",
+    },
+  ],
+  "epoca-batch": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 6, §6.2 y §6.4, pp. 85–86, 90",
+      note: "Define el concepto de época y mini-batch dentro del entrenamiento por descenso de gradiente estocástico.",
+    },
+  ],
+  "vanishing-gradient": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 7, §7.5, pp. 108–110",
+      note: "Explica por qué los gradientes se encogen o explotan al retroceder por múltiples capas.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 21, §21.6.1, pp. 773–774",
+      note: "Analiza el desvanecimiento del gradiente a través del tiempo en redes recurrentes.",
+    },
+  ],
+  "convolucion-filtro": [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 10, §10.2–10.3, pp. 163–171",
+      note: "Define la operación de convolución con kernels compartidos en 1D y 2D y su interpretación geométrica.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 21, §21.3, pp. 760–763",
+      note: "Describe filtros locales deslizantes que reducen parámetros y preservan estructura espacial.",
+    },
+  ],
+  "atencion-qkv": [
+    {
+      sourceId: "vaswani-2017",
+      location: "§3.2.1, pp. 3–4",
+      note: "Formula la atención escalada por producto punto con matrices Query, Key, Value y divisor √d_k.",
+    },
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 12, §12.2, pp. 208–213",
+      note: "Ilustra visualmente cómo las similitudes QKᵀ ponderan los vectores Value mediante Softmax.",
+    },
+  ],
+  "exploracion-explotacion": [
+    {
+      sourceId: "sutton-barto-2e",
+      location: "Cap. 2, §2.1–2.2 y §2.7, pp. 25–28, 35–36",
+      note: "Introduce el dilema exploración–explotación y las reglas ε-greedy y UCB en bandidos.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 22, §22.3.1, pp. 797–799",
+      note: "Analiza cómo equilibrar exploración de acciones inciertas con explotación de la mejor estimación.",
+    },
+  ],
+  "politica-recompensa-gamma": [
+    {
+      sourceId: "sutton-barto-2e",
+      location: "Cap. 3, §3.2–3.5, pp. 53–62",
+      note: "Define recompensa, retorno descontado G_t, factor γ y política π en procesos de decisión de Markov.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 17, §17.1.1–17.1.2, pp. 564–569",
+      note: "Formaliza las utilidades descontadas a lo largo del tiempo y el concepto de política óptima.",
+    },
+  ],
+  "estacionariedad-autocorrelacion": [
+    {
+      sourceId: "fpp3",
+      location: "Cap. 2, §2.8",
+      url: "https://otexts.com/fpp3/graphics.html#sec-acf",
+      note: "Define la autocorrelación (ACF) para medir la dependencia entre observaciones separadas por rezagos.",
+    },
+    {
+      sourceId: "fpp3",
+      location: "Cap. 9, §9.1",
+      url: "https://otexts.com/fpp3/arima.html#sec-stationarity",
+      note: "Explica qué es una serie estacionaria y cómo la diferenciación Δy_t = y_t − y_{t−1} estabiliza la media.",
+    },
+  ],
+};
 
 export function getSourceById(id: SourceId): ReferenceSource | undefined {
   return SOURCE_MAP.get(id);
