@@ -570,6 +570,83 @@ export const TOPIC_CITATIONS: Record<string, CitationEntry[]> = {
       note: "Deriva las funciones discriminantes gaussianas y explica la cancelación de términos cuadráticos cuando Σ es común.",
     },
   ],
+
+  // Módulo 4: Ensembles (5 temas)
+  bagging: [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 8, §8.2.1, pp. 343–346",
+      note: "Explica Bootstrap Aggregating para reducir varianza de árboles profundos y la estimación gratuita Out-of-Bag (OOB).",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 8, §8.7, pp. 282–285",
+      note: "Formaliza cómo el promedio de muestras bootstrap estabiliza predictores inestables de alta varianza.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.8.1, p. 697",
+      note: "Resume la idea de promediar comités independientes entrenados con remuestreo.",
+    },
+  ],
+  "random-forest": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 8, §8.2.2, pp. 346–347",
+      note: "Describe la selección aleatoria de predictores en cada nodo para descorrelacionar los árboles respecto al Bagging puro.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 15, §15.2, §15.3.1 y §15.4.1, pp. 587–593, 597–600",
+      note: "Deriva la fórmula de varianza ρσ² + ((1 − ρ)/B)σ² del bosque, el error OOB y el efecto de descorrelación.",
+    },
+  ],
+  adaboost: [
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 10, §10.1–10.5, pp. 337–346",
+      note: "Presenta AdaBoost.M1, los pesos de voto α_m, la reponderación de ejemplos mal clasificados y su relación con la pérdida exponencial.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.8.4, pp. 699–701",
+      note: "Explica paso a paso cómo AdaBoost encadena clasificadores débiles ajustando el peso de cada ejemplo.",
+    },
+  ],
+  "gradient-boosting": [
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 10, §10.10–10.12, pp. 358–366",
+      note: "Formula Gradient Boosting como descenso de gradiente en el espacio de funciones y analiza la regularización por tasa de aprendizaje (shrinkage).",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 8, §8.2.3, pp. 347–350",
+      note: "Presenta de forma accesible el ajuste secuencial a residuos y el papel conjunto de λ (tasa) y número de árboles.",
+    },
+  ],
+  "xgboost-stacking": [
+    {
+      sourceId: "chen-guestrin-2016",
+      location: "§2.1–2.3 y §3.1–3.4, pp. 2–4",
+      note: "Deriva la ganancia regularizada de segundo orden (λ, γ, G, H) de XGBoost, submuestreo de columnas y búsqueda aproximada de cortes.",
+    },
+    {
+      sourceId: "ke-2017",
+      location: "§2.1 y §3.1–3.2, pp. 2–4",
+      note: "Introduce los cortes basados en histogramas, GOSS y EFB en LightGBM para acelerar GBDT a gran escala.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 8, §8.8, pp. 288–290",
+      note: "Explica el apilamiento (Stacking) usando predicciones fuera de muestra para evitar premiar al modelo base sobreajustado.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.8.3, p. 699",
+      note: "Resume el uso de un meta-aprendiz para combinar modelos base heterogéneos.",
+    },
+  ],
 };
 
 /**
