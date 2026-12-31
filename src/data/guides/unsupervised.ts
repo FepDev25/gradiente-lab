@@ -438,9 +438,9 @@ export const UNSUPERVISED_GUIDES: GuideDefinition[] = [
         {
           title: "Contrasta la profundidad de corte en Isolation Forest",
           latex:
-            "\\text{Anómalo } (h=2) \\implies s \\approx \\textcolor{#DC2626}{0{,}81} \\qquad \\text{Normal } (h=9) \\implies s \\approx \\textcolor{#2563EB}{0{,}42}",
+            "\\text{Anómalo } (h=2) \\implies s \\approx \\textcolor{#DC2626}{0{,}85} \\qquad \\text{Normal } (h=9) \\implies s \\approx \\textcolor{#2563EB}{0{,}47}",
           detail:
-            "Con 100 puntos, la profundidad media esperada es c(100) ≈ 7,25. Un punto lejano queda aislado en la raíz en solo 2 cortes y recibe una puntuación cercana a 1 (anomalía).",
+            "Con 100 puntos, la longitud media de camino esperada es c(100) = 2H(99) − 2(99)/100 ≈ 8,37. Un punto lejano queda aislado en solo 2 cortes y recibe una puntuación cercana a 1 (anomalía).",
         },
       ],
       conclusion:

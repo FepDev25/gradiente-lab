@@ -647,6 +647,90 @@ export const TOPIC_CITATIONS: Record<string, CitationEntry[]> = {
       note: "Resume el uso de un meta-aprendiz para combinar modelos base heterogéneos.",
     },
   ],
+
+  // Módulo 5: No Supervisado (6 temas)
+  kmeans: [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 12, §12.4.1, pp. 521–525",
+      note: "Describe la alternancia entre asignación y recálculo de centroides para minimizar la variación interna (inercia / WCSS).",
+    },
+    {
+      sourceId: "arthur-vassilvitskii-2007",
+      location: "§1–3, pp. 1–4",
+      note: "Introduce la inicialización probabilística K-Means++ que mejora la estabilidad y ofrece garantía O(log k) frente al óptimo.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 14, §14.3.6, pp. 509–510",
+      note: "Formaliza el objetivo de K-Means y su interpretación geométrica mediante regiones de Voronoi.",
+    },
+  ],
+  dbscan: [
+    {
+      sourceId: "ester-1996",
+      location: "§3–4, pp. 2–5",
+      note: "Define los conceptos de vecindad ε, MinPts, puntos núcleo, borde y ruido, y el algoritmo completo DBSCAN.",
+    },
+    {
+      sourceId: "mcinnes-2017",
+      location: "Resumen, pp. 1–2",
+      note: "Presenta HDBSCAN como extensión jerárquica para detectar clústeres de densidades variables sin un radio ε global.",
+    },
+  ],
+  "clustering-jerarquico": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 12, §12.4.2, pp. 525–532",
+      note: "Explica el algoritmo aglomerativo, la lectura de dendrogramas y los criterios de enlace (single, complete, average).",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 14, §14.3.12, pp. 520–528",
+      note: "Analiza formalmente los distintos criterios de fusión, el efecto cadena en single linkage y el método de Ward.",
+    },
+  ],
+  gmm: [
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 20, §20.3.1 y §20.3.4, pp. 738–741, 744–745",
+      note: "Presenta las mezclas de gaussianas como clustering blando y deriva los pasos E y M del algoritmo EM.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 8, §8.5, pp. 272–278 · Cap. 14, §14.3.7, pp. 510–512",
+      note: "Desarrolla el algoritmo EM general y muestra cómo GMM generaliza a K-Means con covarianzas elípticas.",
+    },
+  ],
+  pca: [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 12, §12.2, pp. 505–515",
+      note: "Introduce los componentes principales, la proporción de varianza explicada y la importancia de estandarizar las variables.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 14, §14.5.1, pp. 534–541",
+      note: "Formaliza PCA mediante descomposición de la matriz de covarianza (autovectores y autovalores) y su propiedad de mejor proyección lineal.",
+    },
+  ],
+  "tsne-umap": [
+    {
+      sourceId: "vandermaaten-hinton-2008",
+      location: "§2–3 y §6.2, pp. 3–10, 20–21",
+      note: "Define las afinidades gaussianas por perplejidad, la solución al crowding problem en t-SNE y advierte sus limitaciones sobre distancias globales.",
+    },
+    {
+      sourceId: "mcinnes-2018",
+      location: "§3 y §4.3, pp. 13–17, 22–25",
+      note: "Describe la construcción del grafo de vecinos, su proyección y el papel de los hiperparámetros clave en UMAP.",
+    },
+    {
+      sourceId: "liu-2008",
+      location: "§2–4, pp. 2–6",
+      note: "Formula los árboles de aislamiento, el factor de normalización c(n) y la puntuación de anomalía s(x, n) en Isolation Forest.",
+    },
+  ],
 };
 
 /**
