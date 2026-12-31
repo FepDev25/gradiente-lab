@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { ConceptChip } from "@/components/concepts/ConceptChip";
+import { OctopusMascot } from "@/components/mascot/OctopusMascot";
 import { TheoryGuideModal } from "@/components/lab/TheoryGuideModal";
 import { getGuideBySlug } from "@/data/guides";
 import { getTopicBySlug, type DifficultyLevel } from "@/data/curriculum";
@@ -204,11 +205,22 @@ export function LabLayout({
       {/* CAPA 3: Retos guiados ("¿Qué pasa si...?") */}
       {challenges.length > 0 && (
         <section className="space-y-4">
-          <div className="flex items-center gap-2">
-            <Lightbulb className="size-6 shrink-0 text-data-b" />
-            <h2 className="font-editorial text-3xl font-semibold text-ink">
-              Retos guiados: ¿Qué pasa si…?
-            </h2>
+          <div className="group flex items-center gap-2.5">
+            <OctopusMascot
+              pose={activeChallengeId ? "eureka" : "thinking"}
+              className="h-14 w-16 shrink-0"
+              ariaLabel={
+                activeChallengeId
+                  ? "Mascota celebrando idea del reto"
+                  : "Mascota pensando en los retos guiados"
+              }
+            />
+            <div className="flex items-center gap-2">
+              <Lightbulb className="size-6 shrink-0 text-data-b" />
+              <h2 className="font-editorial text-3xl font-semibold text-ink">
+                Retos guiados: ¿Qué pasa si…?
+              </h2>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -360,16 +372,27 @@ export function LabLayout({
       {/* Progreso local + siguiente tema recomendado */}
       {resolvedGuideSlug && (
         <section className="grid grid-cols-1 gap-4 border-t border-line pt-6 md:grid-cols-2">
-          <div className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center">
-            <div className="space-y-1">
-              <p className="text-sm font-semibold text-ink">
-                {isCompleted ? "Tema comprendido" : "¿Dominas este laboratorio?"}
-              </p>
-              <p className="text-xs text-ink-secondary">
-                {recommendation?.path
-                  ? `Paso ${recommendation.stepIndex} de ${recommendation.totalSteps} · Ruta: ${recommendation.path.title}`
-                  : "Se guarda localmente en este navegador."}
-              </p>
+          <div className="group flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3">
+              <OctopusMascot
+                pose={isCompleted ? "celebrate" : "side"}
+                className="h-14 w-16 shrink-0"
+                ariaLabel={
+                  isCompleted
+                    ? "Mascota celebrando tema comprendido"
+                    : "Mascota saludando"
+                }
+              />
+              <div className="space-y-1">
+                <p className="text-sm font-semibold text-ink">
+                  {isCompleted ? "Tema comprendido" : "¿Dominas este laboratorio?"}
+                </p>
+                <p className="text-xs text-ink-secondary">
+                  {recommendation?.path
+                    ? `Paso ${recommendation.stepIndex} de ${recommendation.totalSteps} · Ruta: ${recommendation.path.title}`
+                    : "Se guarda localmente en este navegador."}
+                </p>
+              </div>
             </div>
             <button
               type="button"

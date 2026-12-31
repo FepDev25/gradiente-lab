@@ -11,6 +11,8 @@ import {
   getLearningPathById,
 } from "@/data/learning-paths";
 import { ConceptChip } from "@/components/concepts/ConceptChip";
+import { OctopusMascot } from "@/components/mascot/OctopusMascot";
+import { getMascotPropForTopic } from "@/lib/mascot";
 import { useHasHydrated, useProgressStore } from "@/store/useProgressStore";
 
 function normalize(value: string) {
@@ -289,7 +291,12 @@ export function KnowledgeMap() {
       </div>
 
       {!results.length && (
-        <div className="rounded-xl border border-line bg-surface p-8 text-center">
+        <div className="group rounded-xl border border-line bg-surface p-8 text-center">
+          <OctopusMascot
+            pose="search"
+            className="mx-auto mb-3 h-24 w-28"
+            ariaLabel="Mascota buscando laboratorios"
+          />
           <p>No hay temas que coincidan con estos filtros.</p>
           <button
             type="button"
@@ -318,7 +325,7 @@ export function KnowledgeMap() {
           return (
             <article
               key={topic.id}
-              className={`relative flex flex-col rounded-2xl border bg-surface p-6 transition-colors has-[a:hover]:border-data-a/50 ${
+              className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-surface p-6 transition-colors has-[a:hover]:border-data-a/50 ${
                 isCompleted ? "border-data-ok/35" : "border-line"
               }`}
             >
@@ -353,7 +360,7 @@ export function KnowledgeMap() {
               <p className="mt-2 leading-relaxed text-ink-secondary">
                 {topic.shortDescription}
               </p>
-              <div className="mb-5 mt-4 flex flex-wrap gap-2 [&>button]:relative [&>button]:z-10">
+              <div className="mb-5 mt-4 flex max-w-[66%] flex-wrap gap-2 [&>button]:relative [&>button]:z-10">
                 {topic.conceptIds.slice(0, 3).map((id) => (
                   <ConceptChip key={id} id={id} />
                 ))}
@@ -362,13 +369,24 @@ export function KnowledgeMap() {
                 <Link
                   href={`/tema/${topic.slug}`}
                   aria-label={`Abrir laboratorio: ${topic.title}`}
-                  className="mt-auto flex items-center gap-2 font-medium text-data-a after:absolute after:inset-0"
+                  className="mt-auto flex w-fit items-center gap-2 font-medium text-data-a after:absolute after:inset-0"
                 >
                   Abrir laboratorio <ArrowRight size={17} />
                 </Link>
               ) : (
                 <p className="mt-auto text-ink-muted">Próximamente</p>
               )}
+              <div
+                aria-hidden="true"
+                className={`pointer-events-none absolute right-2 bottom-2 flex h-24 w-36 select-none items-end justify-end motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:-translate-y-1 ${
+                  available ? "" : "opacity-60"
+                }`}
+              >
+                <OctopusMascot
+                  prop={getMascotPropForTopic(topic.slug, topic.moduleId)}
+                  className="h-full w-full"
+                />
+              </div>
             </article>
           );
         })}

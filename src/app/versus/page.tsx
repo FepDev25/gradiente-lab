@@ -16,6 +16,7 @@ import {
   type CanvasMode,
   type ProbeCoord,
 } from "@/components/lab/InteractiveCanvas2D";
+import { OctopusMascot } from "@/components/mascot/OctopusMascot";
 import { DATASET_PRESETS, generateDataset } from "@/lib/ml/datasets";
 import { predictKnn } from "@/lib/ml/knn";
 import { computeClassificationMetrics } from "@/lib/ml/math";
@@ -329,29 +330,37 @@ export default function VersusPage() {
   return (
     <div className="comparison mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 sm:py-10 space-y-6">
       {/* Header */}
-      <header className="space-y-3">
-        <div className="flex flex-wrap items-center gap-3 text-xs">
-          <Link
-            href="/#mapa"
-            className="inline-flex items-center gap-1.5 font-medium text-ink-secondary hover:text-ink"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Laboratorios</span>
-          </Link>
-          <span className="text-line-strong">/</span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-data-b/12 px-2.5 py-0.5 font-semibold text-data-b">
-            <Swords className="h-3 w-3" />
-            Comparador 2 a 2
-          </span>
+      <header className="group flex flex-wrap items-end justify-between gap-6">
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-3 text-xs">
+            <Link
+              href="/#mapa"
+              className="inline-flex items-center gap-1.5 font-medium text-ink-secondary hover:text-ink"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Laboratorios</span>
+            </Link>
+            <span className="text-line-strong">/</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-data-b/12 px-2.5 py-0.5 font-semibold text-data-b">
+              <Swords className="h-3 w-3" />
+              Comparador 2 a 2
+            </span>
+          </div>
+
+          <h1 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
+            Modo Versus
+          </h1>
+          <p className="max-w-3xl sm:text-lg text-ink-secondary leading-relaxed text-pretty">
+            Compara dos modelos con los mismos datos. Mueve la sonda por una gráfica
+            para ver si ambos predicen la misma clase.
+          </p>
         </div>
 
-        <h1 className="font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
-          Modo Versus
-        </h1>
-        <p className="max-w-3xl sm:text-lg text-ink-secondary leading-relaxed text-pretty">
-          Compara dos modelos con los mismos datos. Mueve la sonda por una gráfica
-          para ver si ambos predicen la misma clase.
-        </p>
+        <OctopusMascot
+          prop="referee"
+          className="hidden h-24 w-40 shrink-0 sm:block"
+          ariaLabel="Mascota árbitro del Modo Versus"
+        />
       </header>
 
       {/* Shared dataset & interaction bar */}

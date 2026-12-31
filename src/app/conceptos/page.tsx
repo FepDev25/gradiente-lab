@@ -11,6 +11,7 @@ import {
 import { getTopicBySlug } from "@/data/curriculum";
 import { useConceptStore } from "@/store/useConceptStore";
 import { MathFormula } from "@/components/ui/MathFormula";
+import { OctopusMascot } from "@/components/mascot/OctopusMascot";
 import { ConceptWidgetRenderer } from "@/components/concepts/widgets/ConceptWidgetRenderer";
 
 export default function ConceptosPage() {
@@ -154,7 +155,12 @@ export default function ConceptosPage() {
 
       {/* Results */}
       {filtered.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-line bg-surface p-12 text-center">
+        <div className="group mt-10 rounded-2xl border border-line bg-surface p-12 text-center">
+          <OctopusMascot
+            pose="search"
+            className="mx-auto mb-3 h-24 w-28"
+            ariaLabel="Mascota buscando conceptos"
+          />
           <p className="font-editorial text-xl font-semibold text-ink">
             No encontramos conceptos con ese filtro
           </p>
