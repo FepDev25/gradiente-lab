@@ -786,6 +786,71 @@ export const TOPIC_CITATIONS: Record<string, CitationEntry[]> = {
       note: "Explica el cálculo de gradientes en grafos computacionales, weight decay y Dropout durante el entrenamiento.",
     },
   ],
+
+  // Módulo 7: Deep Learning (4 temas)
+  cnn: [
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 10, §10.1–10.4, pp. 161–174",
+      note: "Explica invariancia y equivariancia, convoluciones 1D/2D con pesos compartidos, stride, padding y downsampling (pooling).",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 10, §10.3, pp. 406–412",
+      note: "Presenta capas convolucionales, mapas de características y pooling en clasificación de imágenes.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 21, §21.3, pp. 760–764",
+      note: "Resume filtros convolucionales locales, operaciones tensoriales y reducción espacial en CNNs.",
+    },
+  ],
+  "rnn-lstm": [
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 21, §21.6, pp. 772–775 · Cap. 24, §24.2, pp. 860–864",
+      note: "Analiza la recurrencia temporal, el desvanecimiento del gradiente y cómo las compuertas de LSTM retienen contexto largo.",
+    },
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 10, §10.5, pp. 417–424",
+      note: "Introduce las redes recurrentes para secuencias de texto y series temporales con pesos compartidos en el tiempo.",
+    },
+    {
+      sourceId: "hochreiter-schmidhuber-1997",
+      location: "Neural Computation 9(8), pp. 1735–1780",
+      note: "Artículo fundacional de las celdas de memoria LSTM (ficha y DOI verificados; auditoría técnica apoyada en AIMA).",
+    },
+  ],
+  embeddings: [
+    {
+      sourceId: "mikolov-2013",
+      location: "§3–5, pp. 4–10",
+      note: "Propone CBOW y Skip-gram (Word2Vec), la similitud coseno en el espacio vectorial y las analogías lineales entre palabras.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 24, §24.1 y §24.5.1, pp. 856–860, 871–873",
+      note: "Contrasta representaciones dispersas frente a embeddings densos y explica el uso de embeddings preentrenados.",
+    },
+  ],
+  "attention-transformers": [
+    {
+      sourceId: "vaswani-2017",
+      location: "§3–4, pp. 2–7",
+      note: "Define la atención escalada por producto punto (Q, K, V y factor √d_k), multi-head attention, codificación posicional y su ventaja frente a RNNs.",
+    },
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 12, §12.1–12.5, pp. 207–219",
+      note: "Desarrolla de manera visual la auto-atención, el enmascaramiento causal, los bloques Transformer y su aplicación en texto.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 24, §24.3–24.4, pp. 864–871",
+      note: "Conecta los mecanismos de atención en secuencias con la arquitectura Transformer completa.",
+    },
+  ],
 };
 
 /**
