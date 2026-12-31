@@ -13,13 +13,17 @@ import {
   Lightbulb,
   Swords,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ConceptChip } from "@/components/concepts/ConceptChip";
 import { TheoryGuideModal } from "@/components/lab/TheoryGuideModal";
 import type { DifficultyLevel } from "@/data/curriculum";
 import { getGuideBySlug } from "@/data/guides";
 import { getNextTopicRecommendation } from "@/data/learning-paths";
-import { getCasesForTopic, isVersusClassifier } from "@/lib/curriculum-links";
+import {
+  getCasesForTopic,
+  getVersusHrefForTopic,
+  isVersusClassifier,
+} from "@/lib/curriculum-links";
 import { useHasHydrated, useProgressStore } from "@/store/useProgressStore";
 
 export interface GuidedChallenge {
@@ -66,6 +70,16 @@ export function LabLayout({
   const completedSlugs = useProgressStore((state) => state.completedSlugs);
   const activePathId = useProgressStore((state) => state.activePathId);
   const toggleCompleted = useProgressStore((state) => state.toggleCompleted);
+  const recordLastVisited = useProgressStore((state) => state.recordLastVisited);
+
+  useEffect(() => {
+    if (!hydrated || !resolvedGuideSlug) return;
+    recordLastVisited({
+      type: "lab",
+      slug: resolvedGuideSlug,
+      title,
+    });
+  }, [hydrated, resolvedGuideSlug, title, recordLastVisited]);
 
   const isCompleted =
     hydrated && resolvedGuideSlug
@@ -302,9 +316,9 @@ export function LabLayout({
             </div>
           ) : null}
 
-          {isVersus && (
+          {isVersus && resolvedGuideSlug && (
             <Link
-              href="/versus"
+              href={getVersusHrefForTopic(resolvedGuideSlug)}
               className="inline-flex items-center gap-2 text-xs font-medium text-data-a hover:underline"
             >
               <Swords className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

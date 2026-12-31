@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -281,6 +281,33 @@ export default function VersusPage() {
 
   const [mode, setMode] = useState<CanvasMode>("probe");
   const [probe, setProbe] = useState<ProbeCoord | null>({ x: 0.06, y: 0.06 });
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const a = params.get("a") as AlgoId | null;
+    const b = params.get("b") as AlgoId | null;
+    const ds = params.get("dataset") as DatasetId | null;
+
+    const validAlgo = (id: AlgoId | null): id is AlgoId =>
+      Boolean(id && ALGOS.some((meta) => meta.id === id));
+    const validDataset = (id: DatasetId | null): id is DatasetId =>
+      Boolean(id && DATASET_PRESETS.some((p) => p.id === id));
+
+    const timer = window.setTimeout(() => {
+      if (validAlgo(a)) {
+        setLeftAlgo(a);
+        setLeftParam(getAlgoMeta(a).defaultParam);
+      }
+      if (validAlgo(b)) {
+        setRightAlgo(b);
+        setRightParam(getAlgoMeta(b).defaultParam);
+      }
+      if (validDataset(ds)) {
+        setDatasetId(ds);
+      }
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const points = useMemo(() => {
     if (datasetId === "custom") return customPoints;

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
@@ -22,6 +23,7 @@ import {
 } from "@/data/cases";
 import {
   getAvailableTopicsForCase,
+  getVersusHrefForCase,
   hasVersusClassifierInCase,
 } from "@/lib/curriculum-links";
 import { useHasHydrated, useProgressStore } from "@/store/useProgressStore";
@@ -58,6 +60,18 @@ export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
   const toggleCompletedCase = useProgressStore(
     (state) => state.toggleCompletedCase
   );
+  const recordLastVisited = useProgressStore(
+    (state) => state.recordLastVisited
+  );
+
+  useEffect(() => {
+    if (!hydrated) return;
+    recordLastVisited({
+      type: "case",
+      slug: caseStudy.slug,
+      title: caseStudy.title,
+    });
+  }, [hydrated, caseStudy.slug, caseStudy.title, recordLastVisited]);
 
   const isCompleted = hydrated && completedCases.includes(caseStudy.slug);
   const totalExercises = getCaseTotalExercises(caseStudy.slug);
@@ -347,7 +361,7 @@ export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
             </div>
             {showVersusLink && (
               <Link
-                href="/versus"
+                href={getVersusHrefForCase(caseStudy)}
                 className="inline-flex items-center gap-2 pt-1 text-xs font-medium text-data-a hover:underline"
               >
                 <Swords className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

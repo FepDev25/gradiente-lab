@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BookOpen, Briefcase, FlaskConical, Menu, Search, Swords, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { GlobalSearchModal } from "./GlobalSearchModal";
 
 const links = [
   { href: "/#mapa", label: "Laboratorios", icon: FlaskConical },
@@ -15,6 +16,19 @@ const links = [
 export function Navbar() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface">
       <div className="mx-auto flex h-17 max-w-7xl items-center justify-between gap-2 px-4 sm:px-6 lg:h-19 lg:px-8">
@@ -44,16 +58,27 @@ export function Navbar() {
           })}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
-          <Link href="/conceptos#buscar" aria-label="Buscar concepto" onClick={() => setOpen(false)} className="flex size-11 items-center justify-center gap-2 rounded-xl border border-line text-ink-secondary hover:border-line-strong sm:w-auto sm:px-3 xl:px-4 whitespace-nowrap">
+          <button
+            type="button"
+            aria-label="Buscar en Gradiente Lab"
+            onClick={() => {
+              setOpen(false);
+              setSearchOpen(true);
+            }}
+            className="flex size-11 items-center justify-center gap-2 rounded-xl border border-line text-ink-secondary hover:border-line-strong sm:w-auto sm:px-3 xl:px-4 whitespace-nowrap transition-colors"
+          >
             <Search size={18} className="shrink-0"/>
-            <span className="hidden xl:inline">Buscar concepto</span>
-            <span className="hidden sm:inline xl:hidden">Buscar</span>
-          </Link>
+            <span className="hidden sm:inline text-sm">Buscar</span>
+            <kbd className="hidden xl:inline rounded border border-line bg-canvas px-1.5 py-0.5 font-mono-tabular text-[11px] text-ink-muted">
+              ⌘K
+            </kbd>
+          </button>
           <button className="grid size-11 place-items-center lg:hidden" aria-expanded={open} aria-label={open ? "Cerrar menú" : "Abrir menú"} onClick={() => setOpen(!open)}>
             {open ? <X/> : <Menu/>}
           </button>
         </div>
       </div>
+      <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }
