@@ -2,6 +2,8 @@ import type { CaseStudyDefinition } from "./types";
 
 export type {
   BusinessMetric,
+  CaseQuizOption,
+  CaseQuizQuestion,
   CaseStudyDefinition,
   FeatureExplanation,
   IndustryId,
@@ -9,6 +11,13 @@ export type {
   SampleColumn,
   SampleRow,
 } from "./types";
+export {
+  CASE_LIVE_MISSION_IDS,
+  CASE_QUIZZES,
+  getCaseQuizQuestions,
+  getCaseSolvedCount,
+  getCaseTotalExercises,
+} from "./exercises";
 export { INDUSTRIES } from "./types";
 
 export const CASE_STUDIES: CaseStudyDefinition[] = [

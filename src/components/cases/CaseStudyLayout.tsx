@@ -5,19 +5,29 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  CheckCircle2,
+  Circle,
   FlaskConical,
   Swords,
 } from "lucide-react";
 import { ConceptChip } from "@/components/concepts/ConceptChip";
 import { ConceptTerm } from "@/components/concepts/ConceptTerm";
 import { MathFormula } from "@/components/ui/MathFormula";
-import { getAdjacentCases, type CaseStudyDefinition } from "@/data/cases";
+import {
+  getAdjacentCases,
+  getCaseSolvedCount,
+  getCaseTotalExercises,
+  type CaseStudyDefinition,
+} from "@/data/cases";
 import {
   getAvailableTopicsForCase,
   hasVersusClassifierInCase,
 } from "@/lib/curriculum-links";
+import { useHasHydrated, useProgressStore } from "@/store/useProgressStore";
 import { CaseDatasetPreview } from "./CaseDatasetPreview";
+import { CaseModelVisual } from "./CaseModelVisual";
 import { CasePreparationVisual } from "./CasePreparationVisual";
+import { CaseProductionQuiz } from "./CaseProductionQuiz";
 import { CaseSimulatorRenderer } from "./CaseSimulatorRenderer";
 
 interface CaseStudyLayoutProps {
@@ -38,6 +48,21 @@ export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
   const { prev, next } = getAdjacentCases(caseStudy.slug);
   const relatedLabs = getAvailableTopicsForCase(caseStudy);
   const showVersusLink = hasVersusClassifierInCase(caseStudy);
+
+  const hydrated = useHasHydrated();
+  const completedCases = useProgressStore((state) => state.completedCases);
+  const caseChallenges = useProgressStore(
+    (state) => state.completedCaseChallenges[caseStudy.slug]
+  );
+  const toggleCompletedCase = useProgressStore(
+    (state) => state.toggleCompletedCase
+  );
+
+  const isCompleted = hydrated && completedCases.includes(caseStudy.slug);
+  const totalExercises = getCaseTotalExercises(caseStudy.slug);
+  const solvedExercises = hydrated
+    ? getCaseSolvedCount(caseStudy.slug, caseChallenges)
+    : 0;
 
   return (
     <article className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-10 lg:px-8 space-y-12">
@@ -82,6 +107,20 @@ export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
               Caso {String(caseStudy.order).padStart(2, "0")} / 08
             </span>
           </div>
+          {totalExercises > 0 && (
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-canvas px-3 py-2 text-xs">
+              <span className="text-ink-secondary">Ejercicios resueltos</span>
+              <span
+                className={`font-mono-tabular font-semibold ${
+                  solvedExercises === totalExercises
+                    ? "text-data-ok"
+                    : "text-ink"
+                }`}
+              >
+                {solvedExercises} / {totalExercises}
+              </span>
+            </div>
+          )}
           {caseStudy.conceptIds.length > 0 && (
             <div className="space-y-2 pt-1">
               <p className="text-xs font-medium text-ink-secondary">
@@ -222,6 +261,8 @@ export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
             })}
           </div>
         </div>
+
+        <CaseModelVisual caseStudy={caseStudy} />
       </section>
 
       {/* Paso 4: Simulador de predicción en vivo */}
@@ -271,6 +312,8 @@ export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
             </div>
           ))}
         </div>
+
+        <CaseProductionQuiz caseSlug={caseStudy.slug} />
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="rounded-2xl border border-line bg-surface p-5 space-y-3">
@@ -328,6 +371,42 @@ export function CaseStudyLayout({ caseStudy }: CaseStudyLayoutProps) {
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Progreso local del caso */}
+      <section className="flex flex-col justify-between gap-3 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-center">
+        <div className="space-y-1">
+          <p className="text-sm font-semibold text-ink">
+            {isCompleted
+              ? "Caso real completado"
+              : "¿Terminaste de explorar este caso?"}
+          </p>
+          <p className="text-xs text-ink-secondary">
+            {totalExercises > 0
+              ? `${solvedExercises} / ${totalExercises} ejercicios resueltos · `
+              : ""}
+            El progreso se guarda localmente en este navegador.
+          </p>
+        </div>
+        <button
+          type="button"
+          aria-pressed={isCompleted}
+          onClick={() => toggleCompletedCase(caseStudy.slug)}
+          className={`inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-data-ok ${
+            isCompleted
+              ? "border-data-ok bg-data-ok/10 text-data-ok hover:bg-data-ok/15"
+              : "border-line-strong bg-canvas text-ink hover:border-data-ok/50 hover:text-data-ok"
+          }`}
+        >
+          {isCompleted ? (
+            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+          ) : (
+            <Circle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          )}
+          <span>
+            {isCompleted ? "Caso completado" : "Marcar caso como completado"}
+          </span>
+        </button>
       </section>
 
       {/* Navegación anterior / siguiente */}

@@ -49,6 +49,19 @@ export interface ProductionLimit {
   description: string;
 }
 
+export interface CaseQuizOption {
+  id: string;
+  label: string;
+}
+
+export interface CaseQuizQuestion {
+  id: string;
+  prompt: string;
+  options: CaseQuizOption[];
+  correctOptionId: string;
+  explanation: string;
+}
+
 export interface CaseStudyDefinition {
   slug: string;
   order: number;

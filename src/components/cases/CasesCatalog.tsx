@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight, Briefcase, Search } from "lucide-react";
+import { ArrowRight, Briefcase, CheckCircle2, Search } from "lucide-react";
 import {
   CASE_STUDIES,
   INDUSTRIES,
+  getCaseSolvedCount,
+  getCaseTotalExercises,
   type IndustryId,
 } from "@/data/cases";
 import { MODULES } from "@/data/curriculum";
+import { useHasHydrated, useProgressStore } from "@/store/useProgressStore";
 
 export function CasesCatalog() {
   const [query, setQuery] = useState("");
@@ -16,6 +19,13 @@ export function CasesCatalog() {
     "todas"
   );
   const [moduleFilter, setModuleFilter] = useState<string>("todos");
+
+  const hydrated = useHasHydrated();
+  const completedCases = useProgressStore((state) => state.completedCases);
+  const completedCaseChallenges = useProgressStore(
+    (state) => state.completedCaseChallenges
+  );
+  const effectiveCompletedCount = hydrated ? completedCases.length : 0;
 
   const availableModules = useMemo(() => {
     const usedIds = new Set(CASE_STUDIES.map((c) => c.moduleId));
@@ -52,9 +62,19 @@ export function CasesCatalog() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
       {/* Encabezado */}
       <header className="max-w-3xl">
-        <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
-          <Briefcase className="h-3.5 w-3.5 text-data-a" aria-hidden="true" />
-          <span>Aplicaciones guiadas · {CASE_STUDIES.length} casos reales</span>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
+            <Briefcase className="h-3.5 w-3.5 text-data-a" aria-hidden="true" />
+            <span>Aplicaciones guiadas · {CASE_STUDIES.length} casos reales</span>
+          </div>
+          {effectiveCompletedCount > 0 && (
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-data-ok/35 bg-data-ok/10 px-3 py-1 text-xs font-medium font-mono-tabular text-data-ok">
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {effectiveCompletedCount} / {CASE_STUDIES.length} completados
+              </span>
+            </div>
+          )}
         </div>
         <h1 className="mt-4 font-editorial text-4xl sm:text-5xl font-semibold tracking-tight text-ink text-balance">
           Casos reales
@@ -165,11 +185,21 @@ export function CasesCatalog() {
           aria-label="Listado de casos reales"
           className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
         >
-          {filtered.map((c) => (
+          {filtered.map((c) => {
+            const isDone = hydrated && completedCases.includes(c.slug);
+            const totalEx = getCaseTotalExercises(c.slug);
+            const solvedEx = hydrated
+              ? getCaseSolvedCount(c.slug, completedCaseChallenges[c.slug])
+              : 0;
+            return (
             <Link
               key={c.slug}
               href={`/casos/${c.slug}`}
-              className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-5 transition-colors duration-200 hover:border-line-strong"
+              className={`group flex h-full flex-col rounded-2xl border bg-surface p-5 transition-colors duration-200 ${
+                isDone
+                  ? "border-data-ok/40 hover:border-data-ok/60"
+                  : "border-line hover:border-line-strong"
+              }`}
             >
               <div className="flex items-center justify-between gap-2 text-xs">
                 <span className="inline-flex items-center gap-1.5 font-medium text-ink-secondary">
@@ -179,9 +209,17 @@ export function CasesCatalog() {
                   <span className="text-line-strong">·</span>
                   <span>{c.industryLabel}</span>
                 </span>
-                <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-medium text-ink-secondary">
-                  {c.difficulty}
-                </span>
+                <div className="flex items-center gap-1.5">
+                  {isDone && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-data-ok/35 bg-data-ok/10 px-2 py-0.5 text-[11px] font-medium text-data-ok">
+                      <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                      Completado
+                    </span>
+                  )}
+                  <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-medium text-ink-secondary">
+                    {c.difficulty}
+                  </span>
+                </div>
               </div>
 
               <h2 className="mt-3 font-editorial text-2xl font-semibold leading-snug text-ink group-hover:text-data-a transition-colors">
@@ -207,11 +245,14 @@ export function CasesCatalog() {
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span className="font-mono-tabular text-ink-muted">
-                  5 pasos
+                  {solvedEx > 0
+                    ? `${solvedEx}/${totalEx} ejercicios`
+                    : `${totalEx} ejercicios`}
                 </span>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </section>
       )}
     </div>
