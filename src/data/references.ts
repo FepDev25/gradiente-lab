@@ -851,6 +851,63 @@ export const TOPIC_CITATIONS: Record<string, CitationEntry[]> = {
       note: "Conecta los mecanismos de atención en secuencias con la arquitectura Transformer completa.",
     },
   ],
+
+  // Módulo 8: Refuerzo y Series Temporales (3 temas)
+  bandits: [
+    {
+      sourceId: "sutton-barto-2e",
+      location: "Cap. 2, §2.1–2.7, pp. 25–36",
+      note: "Formula el problema de bandidos multibrazo, ε-greedy, actualización incremental y selección de acciones por límite superior de confianza (UCB).",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 17, §17.3, pp. 581–587",
+      note: "Analiza la tensión exploración–explotación y políticas óptimas aproximadas en bandidos.",
+    },
+  ],
+  "q-learning": [
+    {
+      sourceId: "sutton-barto-2e",
+      location: "Cap. 3, §3.1–3.6, pp. 47–63 · Cap. 6, §6.5, pp. 131–133",
+      note: "Define los procesos de decisión de Markov, el factor de descuento γ, las ecuaciones de Bellman y el algoritmo off-policy Q-learning.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 22, §22.3.1–22.3.3, pp. 797–803",
+      note: "Presenta el aprendizaje por refuerzo activo, la exploración y Q-learning por diferencias temporales en entornos tipo Gridworld.",
+    },
+    {
+      sourceId: "udl-2023",
+      location: "Cap. 19, §19.3, pp. 382–386",
+      note: "Conecta el aprendizaje por refuerzo tabular con las variantes modernas basadas en redes neuronales.",
+    },
+  ],
+  "series-temporales": [
+    {
+      sourceId: "fpp3",
+      location: "Cap. 3, §3.2",
+      url: "https://otexts.com/fpp3/decomposition.html#sec-components",
+      note: "Explica la descomposición de una serie temporal en tendencia, estacionalidad y componente residual.",
+    },
+    {
+      sourceId: "fpp3",
+      location: "Cap. 8, §8.1–8.3",
+      url: "https://otexts.com/fpp3/exponential-smoothing.html#sec-holt-winters",
+      note: "Desarrolla el suavizado exponencial simple, Holt (tendencia) y Holt-Winters (estacionalidad).",
+    },
+    {
+      sourceId: "fpp3",
+      location: "Cap. 9, §9.1 y §9.5",
+      url: "https://otexts.com/fpp3/arima.html#sec-stationarity",
+      note: "Define estacionariedad, diferenciación d y la formulación de modelos ARIMA(p, d, q).",
+    },
+    {
+      sourceId: "fpp3",
+      location: "Cap. 5, §5.10",
+      url: "https://otexts.com/fpp3/toolbox.html#sec-tscv",
+      note: "Justifica la validación cronológica (time series cross-validation) para evitar fuga de datos del futuro hacia el pasado.",
+    },
+  ],
 };
 
 /**
