@@ -471,6 +471,105 @@ export const TOPIC_CITATIONS: Record<string, CitationEntry[]> = {
       note: "Define la pérdida ε-insensible, las variables de holgura fuera del tubo, los vectores de soporte y su extensión no lineal mediante kernels.",
     },
   ],
+
+  // Módulo 3: Clasificación (6 temas)
+  "regresion-logistica": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 4, §4.3, pp. 139–145",
+      note: "Introduce la función logística (sigmoide), la estimación por máxima verosimilitud y la extensión multinomial.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 4, §4.4, pp. 119–122",
+      note: "Formaliza el modelo log-odds lineal y el ajuste numérico de los parámetros.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.6.5, pp. 684–686",
+      note: "Explica la clasificación lineal probabilística con sigmoide y la actualización por descenso de gradiente.",
+    },
+  ],
+  knn: [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 2, §2.2.3, pp. 39–40 · Cap. 3, §3.5, pp. 111–116",
+      note: "Muestra el efecto de K en la frontera de decisión (sobreajuste con K = 1) y el impacto de la maldición de la dimensionalidad.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 13, §13.3, pp. 463–466",
+      note: "Analiza la geometría de vecindarios, la sensibilidad a la escala y el comportamiento del clasificador k-NN.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.7.1, pp. 687–688",
+      note: "Compara métricas de distancia (euclidiana y Manhattan / Minkowski) para buscar los vecinos más cercanos.",
+    },
+  ],
+  "naive-bayes": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 4, §4.4.4, pp. 158–161",
+      note: "Presenta el supuesto de independencia condicional dentro de cada clase y su uso en clasificación práctica.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 12, §12.6, pp. 402–404",
+      note: "Deriva la regla probabilística de Naive Bayes y su aplicación a clasificación de texto con suavizado.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 20, §20.2.2, p. 727",
+      note: "Conecta Naive Bayes con el aprendizaje de parámetros por máxima verosimilitud en modelos generativos.",
+    },
+  ],
+  svm: [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 9, §9.1–9.3, pp. 367–381",
+      note: "Desarrolla paso a paso hiperplanos separadores, margen máximo, margen blando (C), vectores de soporte y kernels no lineales.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 12, §12.2–12.3, pp. 417–427",
+      note: "Formaliza el problema de optimización con holguras ξ y la formulación dual con funciones kernel.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.7.5–19.7.6, pp. 692–696",
+      note: "Explica intuitivamente el truco del kernel para separar datos no lineales en espacios transformados.",
+    },
+  ],
+  "arboles-decision": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 8, §8.1.2–8.1.4, pp. 337–342",
+      note: "Compara impureza de Gini y entropía en árboles de clasificación y resume ventajas, limitaciones e inestabilidad.",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 9, §9.2.3, pp. 308–311",
+      note: "Define formalmente las medidas de impureza de nodos y la partición en rectángulos paralelos a los ejes.",
+    },
+    {
+      sourceId: "aima-4e",
+      location: "Cap. 19, §19.3.2–19.3.4, pp. 658–664",
+      note: "Describe la inducción recursiva de árboles por ganancia de información y el control del sobreajuste mediante poda.",
+    },
+  ],
+  "lda-qda": [
+    {
+      sourceId: "islp-2023",
+      location: "Cap. 4, §4.4.1–4.4.3, pp. 147–158",
+      note: "Contrasta el supuesto de covarianza compartida (LDA, fronteras lineales) frente a covarianza propia por clase (QDA, fronteras cuadráticas).",
+    },
+    {
+      sourceId: "esl-2e",
+      location: "Cap. 4, §4.3, pp. 106–112",
+      note: "Deriva las funciones discriminantes gaussianas y explica la cancelación de términos cuadráticos cuando Σ es común.",
+    },
+  ],
 };
 
 /**
